@@ -23,6 +23,11 @@
 #include "sd_card_filesystem.h"
 #include "state_serializer.h"
 
+static bool is_valid_file_name(const std::string& file_name)
+{
+    return (file_name.find_first_of("/\\:") == std::string::npos) && (file_name != "..");
+}
+
 ElCheapoSD::ElCheapoSD()
 {
     m_file_system = CreateSdCardFileSystem();
@@ -174,6 +179,12 @@ void ElCheapoSD::ExecuteNew()
     std::string host_path;
     bool directory = false;
     u32 existing_size = 0;
+
+    if (!is_valid_file_name(file_name))
+    {
+        SetResponse("ERROR!");
+        return;
+    }
 
     if (ResolveExistingPath(file_name, host_path, directory, existing_size))
     {
@@ -375,6 +386,9 @@ std::string ElCheapoSD::GetMailboxFileName(u32 offset) const
 
 bool ElCheapoSD::ResolveExistingPath(const std::string& file_name, std::string& host_path, bool& directory, u32& size)
 {
+    if (!is_valid_file_name(file_name))
+        return false;
+
     BuildHostPath(file_name, host_path);
     if (m_file_system->GetFileInfo(host_path.c_str(), directory, size))
         return true;
