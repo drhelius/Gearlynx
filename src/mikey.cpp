@@ -959,6 +959,10 @@ void Mikey::LoadState(std::istream& stream, int version)
     StateSerializer serializer(stream);
     Serialize(serializer, version);
     m_state.timer_source_phase &= 1023;
+    for (int i = 0; i < 8; i++)
+        m_state.timers[i].internal_pending_ticks = MIN(m_state.timers[i].internal_pending_ticks, 0x00FFFFFFU);
+    for (int i = 0; i < 4; i++)
+        m_state.audio[i].internal_pending_ticks = MIN(m_state.audio[i].internal_pending_ticks, 0x00FFFFFFU);
     RebuildTimerCaches();
 
     m_lcd_screen->LoadState(stream);
