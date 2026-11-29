@@ -594,5 +594,41 @@ void GameDrive::Serialize(StateSerializer& serializer, int version)
 
         if (m_output_offset > m_output.size())
             m_output_offset = (u32)m_output.size();
+
+        u32 input_size = (u32)m_input.size();
+        bool valid_command = (m_command == NO_COMMAND);
+
+        switch (m_command)
+        {
+            case CMD_OPEN_DIR:
+            case CMD_OPEN_FILE:
+                valid_command = (m_expected_input == std::numeric_limits<u32>::max());
+                break;
+            case CMD_SEEK:
+            case CMD_CLEAR_BLOCKS:
+                valid_command = (m_expected_input == 4) && (input_size < 4);
+                break;
+            case CMD_READ:
+                valid_command = (m_expected_input == 2) && (input_size < 2);
+                break;
+            case CMD_PROGRAM_FILE:
+                valid_command = (m_expected_input == 5) && (input_size < 5);
+                break;
+            case CMD_WRITE:
+                if (input_size < 2)
+                    valid_command = (m_expected_input == 2);
+                else
+                    valid_command = (m_expected_input == (u32)(2 + InputWord(0))) && (input_size < m_expected_input);
+                break;
+            default:
+                break;
+        }
+
+        if (!valid_command)
+        {
+            m_command = NO_COMMAND;
+            m_expected_input = 0;
+            m_input.clear();
+        }
     }
 }

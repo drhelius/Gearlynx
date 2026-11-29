@@ -464,6 +464,7 @@ void Suzy::LoadState(std::istream& stream, int version)
 {
     StateSerializer serializer(stream);
     Serialize(serializer, version);
+    m_state.spr_quadrant &= 3;
 #if !defined(GLYNX_DISABLE_DISASSEMBLER)
     ResetTraceEventPairing();
 #endif

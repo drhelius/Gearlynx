@@ -188,7 +188,7 @@ void LcdScreen::LoadState(std::istream& stream)
     StateSerializer serializer(stream);
     Serialize(serializer);
 
-    if (m_state.line_dst_offset >= GLYNX_SCREEN_WIDTH * GLYNX_SCREEN_HEIGHT)
+    if (m_state.line_dst_offset > GLYNX_SCREEN_WIDTH * (GLYNX_SCREEN_HEIGHT - 1))
         m_state.line_dst_offset = 0;
     if (m_state.pixel_count > GLYNX_SCREEN_WIDTH)
         m_state.pixel_count = GLYNX_SCREEN_WIDTH;
@@ -196,6 +196,8 @@ void LcdScreen::LoadState(std::istream& stream)
         m_state.pixel_buffer_read_pos = 0;
     if (m_state.dma_buffer_half != 0 && m_state.dma_buffer_half != 16)
         m_state.dma_buffer_half = 0;
+    for (int i = 0; i < 32; i++)
+        m_state.dma_buffer[i] &= 0x0F;
 }
 
 void LcdScreen::Serialize(StateSerializer& s)

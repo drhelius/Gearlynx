@@ -431,6 +431,7 @@ void EEPROM::LoadState(std::istream& stream)
 {
     StateSerializer serializer(stream);
     Serialize(serializer);
+    m_addr &= (u16)((1 << m_addr_bits) - 1);
 #if !defined(GLYNX_DISABLE_DISASSEMBLER)
     m_trace_programming = false;
 #endif

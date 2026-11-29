@@ -958,6 +958,7 @@ void Mikey::LoadState(std::istream& stream, int version)
 {
     StateSerializer serializer(stream);
     Serialize(serializer, version);
+    m_state.timer_source_phase &= 1023;
     RebuildTimerCaches();
 
     m_lcd_screen->LoadState(stream);
