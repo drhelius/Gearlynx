@@ -73,6 +73,7 @@ public:
         bool frame_ready;
         u16 dispadr_latch;
         bool rest;
+        bool rest_released;
         u32 refresh_cycle_counter;
         u32 timer_source_phase;
         char debug_msg_buffer[GLYNX_DEBUG_MSG_MAX_SIZE];
@@ -171,6 +172,7 @@ private:
     bool UartWireLevel() const;
     void UartReceiveWire(bool level, bool peer_low);
     template<bool turbo> void UartClock();
+    bool IsRestForcedLow();
     void HorizontalBlank();
     void UpdateVideo(u32 cycles);
     void Serialize(StateSerializer& s, int version);

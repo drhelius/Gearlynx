@@ -308,6 +308,9 @@ INLINE void Mikey::Write(u16 address, u8 value)
             DebugMikey("Setting IODIR to %02X (was %02X)", value, m_state.IODIR);
             m_state.IODIR = value;
 
+            if (!IsRestForcedLow())
+                m_state.rest_released = true;
+
             if (IS_SET_BIT(m_state.IODIR, 4))
                 m_media->SetAudinValue(IS_SET_BIT(m_state.IODAT, 4));
             else
@@ -328,6 +331,9 @@ INLINE void Mikey::Write(u16 address, u8 value)
             DebugMikey("Setting IODAT to %02X (was %02X)", value, m_state.IODAT);
             m_media->ShiftRegisterBit(IS_SET_BIT(value, 1));
             m_state.IODAT = value;
+
+            if (!IsRestForcedLow())
+                m_state.rest_released = true;
 
             if (IS_SET_BIT(m_state.IODIR, 4))
                 m_media->SetAudinValue(IS_SET_BIT(m_state.IODAT, 4));
@@ -549,6 +555,11 @@ INLINE bool Mikey::IsPoweredOn()
 INLINE LcdScreen* Mikey::GetLcdScreen()
 {
     return m_lcd_screen;
+}
+
+INLINE bool Mikey::IsRestForcedLow()
+{
+    return IS_SET_BIT(m_state.IODIR, 3) && !IS_SET_BIT(m_state.IODAT, 3);
 }
 
 INLINE bool Mikey::IsUartTurbo() const

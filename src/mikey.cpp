@@ -630,6 +630,7 @@ void Mikey::Reset(bool is_lynx2)
 
     memset(&m_state, 0, sizeof(Mikey_State));
     m_state.suzy_done_pending = true;
+    m_state.rest_released = true;
     m_cpu_read_cycles = 0;
 
     m_is_lynx2 = is_lynx2;
@@ -861,6 +862,13 @@ void Mikey::HorizontalBlank()
             }
         }
 
+        if (!m_is_lynx2 && !m_state.rest_released)
+        {
+            for (int line = 0; line < GLYNX_SCREEN_HEIGHT; line++)
+                m_lcd_screen->ClearLine(line);
+        }
+
+        m_state.rest_released = !IsRestForcedLow();
         m_state.frame_ready = true;
     }
     // Start of vblank 1
@@ -1142,6 +1150,11 @@ void Mikey::Serialize(StateSerializer& s, int version)
         m_uart_rx_wire_parity = false;
         m_uart_rx_wire_link = false;
     }
+
+    if (version >= 30)
+        G_SERIALIZE(s, m_state.rest_released);
+    else if (s.IsLoading())
+        m_state.rest_released = true;
 }
 
 void Mikey::LogDebugMessageEvent(u16 address, u8 value)
