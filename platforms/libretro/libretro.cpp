@@ -66,6 +66,10 @@ static float aspect_ratio = 0.0f;
 static float current_fps = 60.0f;
 
 static bool allow_up_down = false;
+static bool select_rotation = false;
+static GLYNX_Rotation rotation_option = GLYNX_ROTATION_AUTO;
+static GLYNX_Rotation rotation_select[MAX_PADS];
+static int select_old[MAX_PADS];
 static bool categories_supported = false;
 static bool content_info_ext_supported = false;
 
@@ -103,7 +107,10 @@ static const retro_vfs_interface* vfs_interface = NULL;
 static std::vector<std::string> libretro_cheats;
 
 static void set_controller_info(void);
+static void set_input_descriptors(void);
 static void clear_input_state(void);
+static void clear_rotation_select(void);
+static void rotate_screen(unsigned index);
 static void reset_controller_devices(void);
 static void apply_controller_device(unsigned port, unsigned device, bool log_device);
 static void update_input(void);
@@ -651,6 +658,7 @@ void retro_unload_game(void)
     current_aspect_ratio = 0.0f;
     current_fps = 60.0f;
     clear_input_state();
+    clear_rotation_select();
 }
 
 unsigned retro_get_region(void)
@@ -804,6 +812,11 @@ static void set_controller_info(void)
 
     environ_cb(RETRO_ENVIRONMENT_SET_CONTROLLER_INFO, (void*)ports);
 
+    set_input_descriptors();
+}
+
+static void set_input_descriptors(void)
+{
     struct retro_input_descriptor joypad[] = {
         { 0, RETRO_DEVICE_JOYPAD, 0, RETRO_DEVICE_ID_JOYPAD_UP,     "Up" },
         { 0, RETRO_DEVICE_JOYPAD, 0, RETRO_DEVICE_ID_JOYPAD_DOWN,   "Down" },
@@ -841,8 +854,15 @@ static void set_controller_info(void)
         { 3, RETRO_DEVICE_JOYPAD, 0, RETRO_DEVICE_ID_JOYPAD_L,      "Option 1" },
         { 3, RETRO_DEVICE_JOYPAD, 0, RETRO_DEVICE_ID_JOYPAD_R,      "Option 2" },
         { 3, RETRO_DEVICE_JOYPAD, 0, RETRO_DEVICE_ID_JOYPAD_START,  "Pause" },
+        { 0, RETRO_DEVICE_JOYPAD, 0, RETRO_DEVICE_ID_JOYPAD_SELECT, "Rotate Screen" },
+        { 1, RETRO_DEVICE_JOYPAD, 0, RETRO_DEVICE_ID_JOYPAD_SELECT, "Rotate Screen" },
+        { 2, RETRO_DEVICE_JOYPAD, 0, RETRO_DEVICE_ID_JOYPAD_SELECT, "Rotate Screen" },
+        { 3, RETRO_DEVICE_JOYPAD, 0, RETRO_DEVICE_ID_JOYPAD_SELECT, "Rotate Screen" },
         { 0, 0, 0, 0, NULL }
     };
+
+    if (!select_rotation)
+        joypad[MAX_PADS * JOYPAD_BUTTONS].description = NULL;
 
     environ_cb(RETRO_ENVIRONMENT_SET_INPUT_DESCRIPTORS, joypad);
 }
@@ -856,7 +876,37 @@ static void clear_input_state(void)
             joypad_current[i][j] = 0;
             joypad_old[i][j] = 0;
         }
+        select_old[i] = 0;
     }
+}
+
+static void clear_rotation_select(void)
+{
+    for (int i = 0; i < MAX_PADS; i++)
+        rotation_select[i] = GLYNX_ROTATION_AUTO;
+}
+
+static void rotate_screen(unsigned index)
+{
+    GLYNX_Rotation rotation = GLYNX_ROTATION_DISABLED;
+
+    switch (instances[index].core->GetMedia()->GetRotation())
+    {
+        case GLYNX_ROTATION_DISABLED:
+            rotation = GLYNX_ROTATION_LEFT;
+            break;
+        case GLYNX_ROTATION_LEFT:
+            rotation = GLYNX_ROTATION_180;
+            break;
+        case GLYNX_ROTATION_180:
+            rotation = GLYNX_ROTATION_RIGHT;
+            break;
+        default:
+            break;
+    }
+
+    rotation_select[index] = rotation;
+    instances[index].core->GetMedia()->ForceRotation(rotation);
 }
 
 static void reset_controller_devices(void)
@@ -992,6 +1042,11 @@ static void update_input(void)
         joypad_current[j][6] = IsButtonPressed(joypad_bits[j], RETRO_DEVICE_ID_JOYPAD_L);
         joypad_current[j][7] = IsButtonPressed(joypad_bits[j], RETRO_DEVICE_ID_JOYPAD_R);
         joypad_current[j][8] = IsButtonPressed(joypad_bits[j], RETRO_DEVICE_ID_JOYPAD_START);
+
+        int select_pressed = IsButtonPressed(joypad_bits[j], RETRO_DEVICE_ID_JOYPAD_SELECT);
+        if (select_rotation && select_pressed && !select_old[j])
+            rotate_screen(j);
+        select_old[j] = select_pressed;
     }
 
     for (int j = 0; j < (int)instance_count; j++)
@@ -1024,6 +1079,36 @@ static void check_variables(void)
         else if (strcmp(var.value, "16:10 DAR") == 0)
             aspect_ratio = 16.0f / 10.0f;
     }
+
+    var.key = "gearlynx_rotation";
+    var.value = NULL;
+    GLYNX_Rotation rotation = GLYNX_ROTATION_AUTO;
+
+    if (environ_cb(RETRO_ENVIRONMENT_GET_VARIABLE, &var) && var.value)
+    {
+        if (strcmp(var.value, "Left") == 0)
+            rotation = GLYNX_ROTATION_LEFT;
+        else if (strcmp(var.value, "Right") == 0)
+            rotation = GLYNX_ROTATION_RIGHT;
+        else if (strcmp(var.value, "Disabled") == 0)
+            rotation = GLYNX_ROTATION_DISABLED;
+        else if (strcmp(var.value, "180") == 0)
+            rotation = GLYNX_ROTATION_180;
+    }
+
+    var.key = "gearlynx_select_rotation";
+    var.value = NULL;
+    bool select = environ_cb(RETRO_ENVIRONMENT_GET_VARIABLE, &var) && var.value && strcmp(var.value, "Enabled") == 0;
+
+    if (select != select_rotation)
+    {
+        select_rotation = select;
+        set_input_descriptors();
+    }
+
+    if (!select_rotation || (rotation != rotation_option))
+        clear_rotation_select();
+    rotation_option = rotation;
 
     var.key = "gearlynx_link_enable";
     var.value = NULL;
@@ -1089,33 +1174,16 @@ static void check_variables(void)
     }
 
     for (unsigned i = 0; i < instance_count; i++)
+    {
         apply_variables(instances[i].core);
+        GLYNX_Rotation forced = (rotation_select[i] != GLYNX_ROTATION_AUTO) ? rotation_select[i] : rotation_option;
+        instances[i].core->GetMedia()->ForceRotation(forced);
+    }
 }
 
 static void apply_variables(GearlynxCore* core)
 {
     struct retro_variable var = {};
-
-    var.key = "gearlynx_rotation";
-    var.value = NULL;
-
-    if (environ_cb(RETRO_ENVIRONMENT_GET_VARIABLE, &var) && var.value)
-    {
-        GLYNX_Rotation rotation = GLYNX_ROTATION_AUTO;
-
-        if (strcmp(var.value, "Auto") == 0)
-            rotation = GLYNX_ROTATION_AUTO;
-        else if (strcmp(var.value, "Left") == 0)
-            rotation = GLYNX_ROTATION_LEFT;
-        else if (strcmp(var.value, "Right") == 0)
-            rotation = GLYNX_ROTATION_RIGHT;
-        else if (strcmp(var.value, "Disabled") == 0)
-            rotation = GLYNX_ROTATION_DISABLED;
-        else if (strcmp(var.value, "180") == 0)
-            rotation = GLYNX_ROTATION_180;
-
-        core->GetMedia()->ForceRotation(rotation);
-    }
 
     var.key = "gearlynx_console_type";
     var.value = NULL;

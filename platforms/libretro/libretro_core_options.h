@@ -173,6 +173,20 @@ struct retro_core_option_v2_definition option_defs_us[] = {
         },
         "Auto"
     },
+    {
+        "gearlynx_select_rotation",
+        "Select Button Rotates Screen",
+        NULL,
+        "Use the Select button to rotate the screen while playing. Each press cycles through 'Disabled', 'Left', '180' and 'Right', and the D-pad follows the new orientation. Changing 'Screen Rotation' or loading content restores the configured rotation.",
+        NULL,
+        "video",
+        {
+            { "Disabled", NULL },
+            { "Enabled",  NULL },
+            { NULL, NULL },
+        },
+        "Disabled"
+    },
 
     /* Audio */
 
