@@ -199,6 +199,8 @@ Gearlynx provides [Agent Skills](https://agentskills.io/) that teach AI assistan
 
 Install with `npx skills add drhelius/gearlynx`. See the [skills README](skills/README.md) for details.
 
+To install the skills together with the MCP server in Claude Code, Codex or GitHub Copilot CLI, use the [Gearlynx plugin](MCP_README.md#plugin).
+
 ## Hardware Accuracy 
 
 Gearlynx passes all tests from [Atari Lynx Hardware Test ROMs](https://github.com/drhelius/lynx-tests).

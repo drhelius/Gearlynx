@@ -140,6 +140,34 @@ Get a desktop build of Gearlynx from the [downloads](README.md#downloads) or [bu
 - **Linux:** `/path/to/gearlynx`
 - **Windows:** `C:/path/to/gearlynx.exe`
 
+### Plugin
+
+The Gearlynx plugin sets up the MCP server and installs the [Agent Skills](skills/README.md) in one step. It finds
+Gearlynx by itself, see the [plugin requirements](https://github.com/drhelius/agent-plugins#requirements).
+
+- **Claude Code:**
+
+  ```bash
+  claude plugin marketplace add drhelius/agent-plugins
+  claude plugin install gearlynx@drhelius
+  ```
+
+- **Codex:**
+
+  ```bash
+  codex plugin marketplace add drhelius/agent-plugins
+  codex plugin add gearlynx@drhelius
+  ```
+
+- **GitHub Copilot CLI:**
+
+  ```bash
+  copilot plugin marketplace add drhelius/agent-plugins
+  copilot plugin install gearlynx@drhelius
+  ```
+
+Use the manual setup below for HTTP mode, options such as `--headless` or `--mcp-router`, or other clients.
+
 ### STDIO Mode with Claude Code
 
 1. **Add the Gearlynx MCP server** using the CLI:
