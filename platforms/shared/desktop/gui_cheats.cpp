@@ -318,7 +318,7 @@ static bool cheats_import_handler(const gui_CheatImport& entry, std::string& cod
     int bytes = (size == 4) ? 2 : 1;
     int mask = (size == 4) ? 0xFFFF : 0xFF;
     bool big_endian = (entry.big_endian == "true") || (entry.big_endian == "1");
-    char part[16];
+    char part[20];
 
     code.clear();
 
