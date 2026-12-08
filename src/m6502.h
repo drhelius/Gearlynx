@@ -175,7 +175,6 @@ private:
     bool m_debug_brk_trigger_irq;
     bool m_skip_irq_on_step;
     std::stack<GLYNX_CallStackEntry> m_disassembler_call_stack;
-    int m_disassembler_call_stack_size;
     GLYNX_Disassembler_Syntax m_disassembler_syntax;
     bool m_stream_open;
     u16 m_prev_opcode_address;

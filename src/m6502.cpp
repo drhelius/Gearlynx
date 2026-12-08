@@ -67,7 +67,6 @@ M6502::M6502(Bus* bus, Random* random)
     m_debug_brk_value = 0;
     m_debug_brk_trigger_irq = false;
     m_skip_irq_on_step = false;
-    m_disassembler_call_stack_size = 0;
     m_disassembler_syntax = GLYNX_Disassembler_Syntax_Gearlynx;
     m_prev_opcode_address = 0xFFFF;
     m_stream_open = false;
@@ -392,7 +391,6 @@ void M6502::ClearDisassemblerCallStack()
 {
     while(!m_disassembler_call_stack.empty())
         m_disassembler_call_stack.pop();
-    m_disassembler_call_stack_size = 0;
 }
 
 void M6502::ResetDebuggerExecutionState()

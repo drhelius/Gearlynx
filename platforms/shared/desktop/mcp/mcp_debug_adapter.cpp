@@ -159,31 +159,39 @@ static bool MemoryAreaContainsDisplayAddress(const MemoryAreaInfo& info, u32 add
 
 void DebugAdapter::Pause()
 {
+    emu_debug_enable();
     emu_debug_break();
 }
 
 void DebugAdapter::Resume()
 {
-    emu_debug_continue();
+    if (config_debug.debug)
+        emu_debug_continue();
+    else
+        emu_resume();
 }
 
 void DebugAdapter::StepInto()
 {
+    emu_debug_enable();
     emu_debug_step_into();
 }
 
 void DebugAdapter::StepOver()
 {
+    emu_debug_enable();
     emu_debug_step_over();
 }
 
 void DebugAdapter::StepOut()
 {
+    emu_debug_enable();
     emu_debug_step_out();
 }
 
 void DebugAdapter::StepFrame(int frames)
 {
+    emu_debug_enable();
     emu_debug_step_frames(frames);
 }
 
@@ -202,7 +210,6 @@ void DebugAdapter::OverrideStart(const json& stop_at_start)
     if (!stop_at_start.is_boolean())
         return;
 
-    config_debug.debug = true;
     emu_debug_override_start(stop_at_start.get<bool>());
 }
 
@@ -213,7 +220,7 @@ void DebugAdapter::FinishStart(const json& stop_at_start, json& result)
     if (result.contains("error"))
         return;
 
-    if (stop_at_start.is_boolean())
+    if (stop_at_start.is_boolean() && config_debug.debug)
         emu_resume();
 
     result["paused"] = emu_is_debug_idle() || emu_is_paused();
@@ -229,7 +236,7 @@ json DebugAdapter::GetDebugStatus()
         return result;
     }
 
-    bool is_paused = emu_is_debug_idle();
+    bool is_paused = emu_is_debug_idle() || emu_is_paused();
 
     result["paused"] = is_paused;
     result["total_cycles"] = m_core->GetTotalCycles();
@@ -259,16 +266,21 @@ void DebugAdapter::SetBreakpoint(u16 address, bool read, bool write, bool execut
 {
     M6502* cpu = m_core->GetM6502();
 
+    bool added;
+
     if (execute && !read && !write)
     {
-        cpu->AddBreakpoint(address);
+        added = cpu->AddBreakpoint(address);
     }
     else
     {
         char buffer[16];
         snprintf(buffer, sizeof(buffer), "%04X", address);
-        cpu->AddBreakpoint(buffer, read, write, execute);
+        added = cpu->AddBreakpoint(buffer, read, write, execute);
     }
+
+    if (added)
+        emu_debug_enable();
 }
 
 void DebugAdapter::SetBreakpointRange(u16 start_address, u16 end_address, bool read, bool write, bool execute)
@@ -278,7 +290,8 @@ void DebugAdapter::SetBreakpointRange(u16 start_address, u16 end_address, bool r
     char buffer[16];
     snprintf(buffer, sizeof(buffer), "%04X-%04X", start_address, end_address);
 
-    cpu->AddBreakpoint(buffer, read, write, execute);
+    if (cpu->AddBreakpoint(buffer, read, write, execute))
+        emu_debug_enable();
 }
 
 void DebugAdapter::ClearBreakpointByAddress(u16 address, u16 end_address)
@@ -329,7 +342,10 @@ std::vector<BreakpointInfo> DebugAdapter::ListBreakpoints()
 void DebugAdapter::SetBreakpointOnIRQ(int irq)
 {
     if (irq >= 0 && irq < 8)
+    {
         emu_debug_irq_breakpoints[irq] = true;
+        emu_debug_enable();
+    }
 }
 
 void DebugAdapter::ClearBreakpointOnIRQ(int irq)
@@ -2344,6 +2360,7 @@ json DebugAdapter::RunToAddress(u16 address)
         return result;
     }
 
+    emu_debug_enable();
     gui_debug_runto_address(address);
 
     result["success"] = true;
@@ -3821,11 +3838,7 @@ json DebugAdapter::SetProfiler(const std::string& action)
 
     if (action == "start")
     {
-        if (!config_debug.debug)
-        {
-            config_debug.debug = true;
-            emu_debug_continue();
-        }
+        emu_debug_enable();
         gui_debug_profiler_show(true);
     }
     else if (action == "stop")

@@ -59,7 +59,8 @@ int application_headless_init(const ApplicationParams& params)
         return 2;
     }
 
-    config_debug.debug = true;
+    if (params.debug_monitor_port > 0)
+        config_debug.debug = true;
 
     emu_force_rotation(config_video.rotation);
     emu_force_console_type(config_emulator.console_type);

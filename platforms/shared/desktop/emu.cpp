@@ -1091,6 +1091,25 @@ void emu_debug_continue(void)
     emu_debug_command = Debug_Command_Continue;
 }
 
+void emu_debug_enable(void)
+{
+    if (config_debug.debug)
+        return;
+
+    config_debug.debug = true;
+    emu_debug_step_frames_pending = 0;
+    emu_set_sprite_bounding_box(config_debug.sprite_bounding_box_mode, config_debug.sprite_bounding_box_decay);
+    emu_set_debug_output(config_debug.debug_output_enabled);
+
+    if (emu_is_paused())
+    {
+        core->Pause(false);
+        emu_debug_command = Debug_Command_None;
+    }
+    else
+        emu_debug_command = Debug_Command_Continue;
+}
+
 void emu_debug_override_start(bool paused)
 {
     debug_start_override = true;
@@ -1102,10 +1121,14 @@ void emu_debug_clear_start_override(void)
     debug_start_override = false;
 }
 
+bool emu_get_start_paused(void)
+{
+    return debug_start_override ? debug_start_override_paused : config_emulator.start_paused;
+}
+
 static void set_debug_start_state(void)
 {
-    bool paused = emu_debug_monitor_is_running() || (debug_start_override ? debug_start_override_paused :
-        config_emulator.start_paused);
+    bool paused = emu_debug_monitor_is_running() || emu_get_start_paused();
 
     emu_debug_command = (config_debug.debug && !paused) ? Debug_Command_Continue : Debug_Command_None;
     emu_debug_step_frames_pending = 0;
