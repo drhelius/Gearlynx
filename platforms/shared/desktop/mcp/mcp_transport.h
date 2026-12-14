@@ -831,7 +831,7 @@ public:
                 continue;
             }
 
-            Log("[MCP] HTTP client connected");
+            Debug("[MCP] HTTP client connected");
 
             {
                 std::lock_guard<std::mutex> lock(m_mutex);
@@ -951,7 +951,7 @@ public:
 
             if (connection_closed)
             {
-                Log("[MCP] Client disconnected, cleaning up");
+                Debug("[MCP] Client disconnected, cleaning up");
                 close_current_client();
                 continue;
             }
