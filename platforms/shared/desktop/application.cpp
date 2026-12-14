@@ -140,7 +140,8 @@ int application_init(const ApplicationParams& params)
         Log("Rom file argument: %s", params.rom_file);
         if (symbol_file_argument)
             Log("Symbol file argument: %s", params.symbol_file);
-        gui_load_rom(params.rom_file, params.symbol_file);
+        gui_load_rom(params.rom_file, params.symbol_file,
+            params.debug_monitor_port > 0 ? gui_RomLoadNoAutoState : gui_RomLoadNormal);
     }
 
     if (!rom_file_argument && symbol_file_argument)
