@@ -843,6 +843,11 @@ static void menu_video(void)
                 }
 
                 display_use_vsync_if_enabled();
+
+#if defined(_WIN32)
+                if (config_video.sync_mode == config_VideoSync_VRR && display_is_drr_enabled())
+                    gui_notify(gui_NotificationWarning, NULL, "Turn off Windows Dynamic Refresh Rate for VRR");
+#endif
             }
             ImGui::PopItemWidth();
 

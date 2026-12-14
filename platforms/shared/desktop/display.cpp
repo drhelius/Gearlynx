@@ -32,6 +32,16 @@
 #define DISPLAY_IMPORT
 #include "display.h"
 
+#if defined(_WIN32)
+#include <windows.h>
+#ifndef QDC_VIRTUAL_REFRESH_RATE_AWARE
+#define QDC_VIRTUAL_REFRESH_RATE_AWARE 0x00000040
+#endif
+#ifndef DISPLAYCONFIG_PATH_BOOST_REFRESH_RATE
+#define DISPLAYCONFIG_PATH_BOOST_REFRESH_RATE 0x00000010
+#endif
+#endif
+
 static const double k_display_max_rate_skew = 0.01;
 static const double k_display_min_divided_rate = 45.0;
 static const double k_display_catch_up_decay = 4.0;
@@ -342,6 +352,53 @@ bool display_is_vsync_forced_off(void)
 {
     return config_debug.debug && config_debug.multi_viewport && multi_monitor_mixed_refresh;
 }
+
+#if defined(_WIN32)
+bool display_is_drr_enabled(void)
+{
+    SDL_PropertiesID properties = SDL_GetWindowProperties(application_sdl_window);
+    HWND window = (HWND)SDL_GetPointerProperty(properties, SDL_PROP_WINDOW_WIN32_HWND_POINTER, NULL);
+    MONITORINFOEXW monitor = {};
+    monitor.cbSize = sizeof(monitor);
+    if (!window || !GetMonitorInfoW(MonitorFromWindow(window, MONITOR_DEFAULTTONULL), &monitor))
+        return false;
+
+    const UINT32 flags = QDC_ONLY_ACTIVE_PATHS | QDC_VIRTUAL_MODE_AWARE | QDC_VIRTUAL_REFRESH_RATE_AWARE;
+    UINT32 path_count = 0;
+    UINT32 mode_count = 0;
+    if (GetDisplayConfigBufferSizes(flags, &path_count, &mode_count) != ERROR_SUCCESS)
+        return false;
+
+    DISPLAYCONFIG_PATH_INFO* paths = new DISPLAYCONFIG_PATH_INFO[path_count];
+    DISPLAYCONFIG_MODE_INFO* modes = new DISPLAYCONFIG_MODE_INFO[mode_count];
+    bool enabled = false;
+
+    if (QueryDisplayConfig(flags, &path_count, paths, &mode_count, modes, NULL) == ERROR_SUCCESS)
+    {
+        for (UINT32 i = 0; i < path_count; i++)
+        {
+            if (!(paths[i].flags & DISPLAYCONFIG_PATH_BOOST_REFRESH_RATE))
+                continue;
+
+            DISPLAYCONFIG_SOURCE_DEVICE_NAME source = {};
+            source.header.type = DISPLAYCONFIG_DEVICE_INFO_GET_SOURCE_NAME;
+            source.header.size = sizeof(source);
+            source.header.adapterId = paths[i].sourceInfo.adapterId;
+            source.header.id = paths[i].sourceInfo.id;
+            if (DisplayConfigGetDeviceInfo(&source.header) == ERROR_SUCCESS &&
+                lstrcmpiW(source.viewGdiDeviceName, monitor.szDevice) == 0)
+            {
+                enabled = true;
+                break;
+            }
+        }
+    }
+
+    delete[] modes;
+    delete[] paths;
+    return enabled;
+}
+#endif
 
 bool display_is_vsync_pacing(void)
 {
