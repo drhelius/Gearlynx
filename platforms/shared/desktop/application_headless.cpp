@@ -53,7 +53,7 @@ int application_headless_init(const ApplicationParams& params)
         return 1;
     }
 
-    if (!emu_init())
+    if (!emu_init(false))
     {
         Error("Failed to initialize emulator");
         return 2;
@@ -66,9 +66,6 @@ int application_headless_init(const ApplicationParams& params)
     emu_force_console_type(config_emulator.console_type);
     emu_force_eeprom(config_emulator.eeprom);
     emu_force_cartridge_hardware(config_emulator.cartridge_hardware);
-
-    if (params.debug_monitor_port <= 0)
-        emu_audio_mute(true);
 
     gui_debug_init();
 

@@ -47,6 +47,7 @@
 
 static GearlynxCore* core;
 static s16* audio_buffer;
+static bool host_audio_enabled;
 static McpManager* mcp_manager;
 static ComLynxManager* comlynx_manager;
 static bool comlynx_cable_applied;
@@ -102,7 +103,7 @@ static void comlynx_sync_callback(u64 cycles, u32 promise_cycles, void* user_dat
 static bool comlynx_turbo_sample_callback(u64 cycle, void* user_data);
 static void comlynx_turbo_sync_callback(u64 cycles, void* user_data);
 
-bool emu_init(void)
+bool emu_init(bool host_audio)
 {
     emu_collision_palette[0]  = 0xFF000000; // 0: Black
     emu_collision_palette[1]  = 0xFF800000; // 1: Blue
@@ -138,7 +139,9 @@ bool emu_init(void)
     core->SetComLynxTurboCallbacks(comlynx_turbo_sample_callback,
         comlynx_turbo_sync_callback, comlynx_manager);
 
-    sound_queue_init();
+    host_audio_enabled = host_audio;
+    if (host_audio_enabled)
+        sound_queue_init();
 
     for (int i = 0; i < 5; i++)
         InitPointer(emu_savestates_screenshots[i].data);
@@ -762,6 +765,9 @@ void emu_audio_reset(void)
 
 void emu_audio_restart(void)
 {
+    if (!host_audio_enabled)
+        return;
+
     sound_queue_stop();
     sound_queue_start(GLYNX_AUDIO_SAMPLE_RATE, 2, GLYNX_AUDIO_QUEUE_SIZE, config_audio.buffer_count);
 }
