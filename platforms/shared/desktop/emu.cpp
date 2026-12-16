@@ -79,6 +79,7 @@ static bool loading_softpatching;
 
 static void save_ram(void);
 static void load_ram(void);
+static void reset_mcp_audio(void);
 static void reset_buffers(void);
 static void set_debug_start_state(void);
 static const char* get_configurated_dir(int option, const char* path);
@@ -420,6 +421,10 @@ void emu_update(void)
             emu_video_frame_counter++;
         }
         rewind_push();
+
+        if (emu_mcp_is_running())
+            mcp_manager->GetAudio().Push(audio_buffer, sampleCount, emu_frame_counter, frame_completed);
+
         if (video_recorder_is_recording())
         {
             video_recorder_add_audio(audio_buffer, sampleCount);
@@ -787,6 +792,8 @@ void emu_load_ram(const char* file_path)
 {
     if (!emu_is_empty())
     {
+        reset_mcp_audio();
+
         gui_debug_trace_logger_reset("media_change");
         emu_comlynx_stop();
         save_ram();
@@ -1034,6 +1041,8 @@ GearlynxCore* emu_get_core(void)
 
 void emu_debug_state_restored(void)
 {
+    reset_mcp_audio();
+
     emu_get_core()->GetM6502()->ResetDebuggerExecutionState();
     emu_debug_command = Debug_Command_None;
     emu_debug_step_frames_pending = 0;
@@ -1275,8 +1284,16 @@ static void load_ram(void)
     core->LoadRam(dir);
 }
 
+static void reset_mcp_audio(void)
+{
+    if (emu_mcp_is_running())
+        mcp_manager->GetAudio().Reset();
+}
+
 static void reset_buffers(void)
 {
+    reset_mcp_audio();
+
     emu_clear_frame_buffer();
 
     for (int i = 0; i < GLYNX_AUDIO_BUFFER_SIZE; i++)

@@ -228,7 +228,7 @@ static const McpToolCategory kMcpToolCategories[] =
     {"hardware_uart", "Inspect Atari Lynx UART and ComLynx serial/link-port status."},
     {"hardware_cartridge", "Inspect Atari Lynx cartridge address generation, banks, AUDIN, EEPROM, and save hardware state."},
     {"media", "Load ROMs or BIOS files, list recent media, load symbols, and inspect loaded cartridge/media information."},
-    {"capture", "Capture current screenshots, record AVI video, and Lynx debug frame buffers such as VIDBAS and DISPADR."},
+    {"capture", "Capture screenshots, audio samples, AVI video, and Lynx debug frame buffers such as VIDBAS and DISPADR."},
     {"state", "List save slots, select a slot, save emulator state, and load emulator state."},
     {"rewind", "Inspect rewind buffer status and seek to rewind snapshots for time-travel debugging."},
     {"input", "Inspect, press, release, tap, or macro Atari Lynx input."},
@@ -308,7 +308,7 @@ static const char* const kMcpMediaTools[] =
 
 static const char* const kMcpCaptureTools[] =
 {
-    "get_screenshot", "start_video_recording", "stop_video_recording", "get_frame_buffer"
+    "get_screenshot", "get_audio_samples", "start_video_recording", "stop_video_recording", "get_frame_buffer"
 };
 
 static const char* const kMcpStateTools[] =
@@ -346,7 +346,7 @@ static const char* const kMcpDirectTools[] =
 {
     "load_media", "get_media_info", "debug_pause", "debug_continue", "debug_step_into", "debug_get_status",
     "get_6502_status", "get_cpu_status", "get_z80_status", "get_huc6280_status", "read_memory", "write_memory",
-    "get_disassembly", "set_breakpoint", "get_screenshot", "controller_button"
+    "get_disassembly", "set_breakpoint", "get_screenshot", "get_audio_samples", "controller_button"
 };
 
 static const McpToolCategoryTools kMcpToolCategoryTools[] =
