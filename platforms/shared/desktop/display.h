@@ -39,8 +39,7 @@ EXTERN void display_update_vsync_state(void);
 EXTERN void display_use_vsync_if_enabled(void);
 EXTERN void display_disable_vsync(void);
 EXTERN void display_update_frame_pacing(void);
-EXTERN void display_recreate_gl_context(void);
-EXTERN void display_request_gl_context_recreate(void);
+EXTERN bool display_recreate_gl_context(void);
 EXTERN void display_check_mixed_refresh_rates(void);
 #if defined(_WIN32)
 EXTERN bool display_is_drr_enabled(void);
