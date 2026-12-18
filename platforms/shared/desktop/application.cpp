@@ -602,15 +602,12 @@ static void sdl_events(void)
             if (!gui_in_use && !file_dialog_active)
                 events_emu(&event);
 
-            if (!file_dialog_active && !ImGui::GetIO().WantCaptureKeyboard)
+            if ((event.type == SDL_EVENT_KEY_UP) || (!file_dialog_active && !ImGui::GetIO().WantCaptureKeyboard))
                 events_shortcuts(&event);
         }
     }
 
-    if (!gui_in_use)
-    {
-        gamepad_check_shortcuts();
-    }
+    gamepad_check_shortcuts();
 }
 
 static void sdl_events_quit(const SDL_Event* event)
@@ -649,6 +646,7 @@ static void sdl_events_app(const SDL_Event* event)
         }
         case SDL_EVENT_WINDOW_FOCUS_LOST:
         {
+            events_release_rewind();
             display_disable_vsync();
             if (config_emulator.pause_when_inactive && !emu_comlynx_is_active() && !emu_mcp_is_running())
             {
