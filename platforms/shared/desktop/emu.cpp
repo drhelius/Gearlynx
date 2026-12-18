@@ -2226,8 +2226,8 @@ bool emu_start_video_recording(const char* file_path)
     if (!core->GetMedia()->IsReady())
         return false;
 
-    if (video_recorder_is_recording())
-        emu_stop_video_recording();
+    if (video_recorder_is_recording() && !emu_stop_video_recording())
+        return false;
 
     GLYNX_Runtime_Info runtime;
     emu_get_runtime(runtime);
@@ -2252,14 +2252,17 @@ bool emu_start_video_recording(const char* file_path)
     return true;
 }
 
-void emu_stop_video_recording(void)
+bool emu_stop_video_recording(void)
 {
-    if (video_recorder_is_recording())
-    {
-        ogl_renderer_flush_recording();
-        video_recorder_stop();
-        Log("Video recording stopped");
-    }
+    if (!video_recorder_is_recording())
+        return false;
+
+    ogl_renderer_flush_recording();
+    if (!video_recorder_stop())
+        return false;
+
+    Log("Video recording stopped");
+    return true;
 }
 
 bool emu_is_video_recording(void)
