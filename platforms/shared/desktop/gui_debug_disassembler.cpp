@@ -125,8 +125,8 @@ static bool goto_back_requested = false;
 static int goto_back = 0;
 static int pc_pos = 0;
 static int goto_address_pos = 0;
-static bool add_bookmark_open = false;
-static bool add_symbol_open = false;
+static gui_PopupAnchor bookmark_popup;
+static gui_PopupAnchor symbol_popup;
 
 static void draw_controls(void);
 static void draw_breakpoints(void);
@@ -165,8 +165,7 @@ static void write_assembler_header(FILE* file);
 static void write_assembler_label_definitions(FILE* file, const std::vector<AssemblerLabelDefinition>& definitions);
 static void draw_instruction_name(DisassemblerLine* line, bool is_pc);
 static void disassembler_menu(void);
-static void add_bookmark_popup(void);
-static void add_symbol_popup(void);
+static void draw_address_popup(bool symbol);
 static void save_full_disassembler(FILE* file);
 static void save_current_disassembler(FILE* file);
 static bool symbol_sort_address_asc(const SymbolEntry& a, const SymbolEntry& b);
@@ -331,12 +330,12 @@ void gui_debug_toggle_breakpoint(void)
 
 void gui_debug_add_bookmark(void)
 {
-    add_bookmark_open = true;
+    gui_request_entry_popup(bookmark_popup);
 }
 
 void gui_debug_add_symbol(void)
 {
-    add_symbol_open = true;
+    gui_request_entry_popup(symbol_popup);
 }
 
 void gui_debug_runtocursor(void)
@@ -392,8 +391,8 @@ void gui_debug_window_disassembler(void)
         ImGui::TextWrapped("%s", symbol_message);
     draw_disassembly();
 
-    add_bookmark_popup();
-    add_symbol_popup();
+    draw_address_popup(false);
+    draw_address_popup(true);
 
     ImGui::End();
     ImGui::PopStyleVar();
@@ -2381,145 +2380,54 @@ static void disassembler_menu(void)
     ImGui::EndMenuBar();
 }
 
-static void add_bookmark_popup(void)
+static void draw_address_popup(bool symbol)
 {
-    if (add_bookmark_open)
+    gui_PopupAnchor& popup = symbol ? symbol_popup : bookmark_popup;
+    if (!gui_begin_entry_popup(symbol ? "Add Symbol" : "Add Bookmark", popup))
+        return;
+
+    static char name[32] = "";
+    static char address[16] = "";
+    if (ImGui::IsWindowAppearing())
     {
-        ImGui::OpenPopup("Add Bookmark");
-        add_bookmark_open = false;
-    }
-
-    gui_center_next_window();
-
-    if (ImGui::BeginPopupModal("Add Bookmark", NULL, ImGuiWindowFlags_AlwaysAutoResize))
-    {
-        static char address_bookmark[5] = "";
-        static char name_bookmark[32] = "";
-        static bool bookmark_modified = false;
-        u16 bookmark_address = (u16)selected_address;
-
-        if (!bookmark_modified && selected_address >= 0)
-            snprintf(address_bookmark, 5, "%04X", bookmark_address);
-
-        ImGui::Text("Name:");
-        ImGui::PushItemWidth(200);ImGui::SetItemDefaultFocus();
-        ImGui::InputText("##name", name_bookmark, IM_ARRAYSIZE(name_bookmark));
-
-        ImGui::Text("Address:");
-        ImGui::PushItemWidth(50);
-        if (ImGui::InputTextWithHint("##bookaddr", "XXXX", address_bookmark, IM_ARRAYSIZE(address_bookmark), ImGuiInputTextFlags_AutoSelectAll | ImGuiInputTextFlags_CharsHexadecimal | ImGuiInputTextFlags_CharsUppercase))
-        {
-            bookmark_modified = true;
-        }
-
-        ImGui::Separator();
-
-        if (ImGui::Button("OK", ImVec2(90, 0)))
-        {
-            u16 bookmark_address = 0;
-            if (parse_hex_string(address_bookmark, strlen(address_bookmark), &bookmark_address))
-            {
-                if (strlen(name_bookmark) == 0)
-                {
-                    Memory* memory = emu_get_core()->GetMemory();
-                    GLYNX_Disassembler_Record* record = memory->GetDisassemblerRecord(bookmark_address);
-
-                    if (IsValidPointer(record) && (record->name[0] != 0))
-                    {
-                        std::string instr = record->name;
-                        size_t pos = instr.find("{}");
-                        if (pos != std::string::npos)
-                            instr.replace(pos, 2, "");
-                        snprintf(name_bookmark, 32, "%s", instr.c_str());
-                    }
-                    else
-                    {
-                        snprintf(name_bookmark, 32, "Bookmark_%04X", bookmark_address);
-                    }
-                }
-
-                DisassemblerBookmark bookmark;
-                bookmark.address = bookmark_address;
-                snprintf(bookmark.name, 32, "%s", name_bookmark);
-                bookmarks.push_back(bookmark);
-                ImGui::CloseCurrentPopup();
-
-                address_bookmark[0] = 0;
-                name_bookmark[0] = 0;
-                bookmark_modified = false;
-            }
-        }
-
-        ImGui::SameLine();
-        if (ImGui::Button("Cancel", ImVec2(90, 0)))
-        {
-            address_bookmark[0] = 0;
-            name_bookmark[0] = 0;
-            bookmark_modified = false;
-            ImGui::CloseCurrentPopup();
-        }
-
-        ImGui::EndPopup();
-    }
-}
-
-static void add_symbol_popup(void)
-{
-    if (add_symbol_open)
-    {
-        ImGui::OpenPopup("Add Symbol");
-        add_symbol_open = false;
-    }
-
-    gui_center_next_window();
-
-    if (ImGui::BeginPopupModal("Add Symbol", NULL, ImGuiWindowFlags_AlwaysAutoResize))
-    {
-        static char address[16] = "";
-        static char name[32] = "";
-        static bool symbol_modified = false;
-
-        if (!symbol_modified && selected_address >= 0)
+        name[0] = 0;
+        address[0] = 0;
+        if (selected_address >= 0)
             snprintf(address, sizeof(address), "%04X", selected_address);
+    }
 
+    float address_width = symbol ? 72.0f : 50.0f;
+    if (symbol && strpbrk(name, " \t;"))
+        ImGui::TextColored(orange, "No spaces or semicolons");
+    else
         ImGui::Text("Name:");
-        ImGui::PushItemWidth(200);ImGui::SetItemDefaultFocus();
-        ImGui::InputText("##symname", name, IM_ARRAYSIZE(name));
+    ImGui::SetNextItemWidth(gui_entry_text_width(address_width));
+    if (ImGui::IsWindowAppearing())
+        ImGui::SetKeyboardFocusHere();
+    ImGui::InputTextWithHint("##name", symbol ? "Required" : "Optional", name, IM_ARRAYSIZE(name));
 
-        ImGui::Text("Address:");
-        ImGui::PushItemWidth(50);
-        if (ImGui::InputTextWithHint("##symaddr", "XXXX", address, IM_ARRAYSIZE(address), ImGuiInputTextFlags_AutoSelectAll | ImGuiInputTextFlags_CharsUppercase))
-        {
-            symbol_modified = true;
-        }
+    ImGui::Text("Address:");
+    ImGui::SetNextItemWidth(address_width);
+    ImGuiInputTextFlags flags = ImGuiInputTextFlags_AutoSelectAll | ImGuiInputTextFlags_CharsUppercase;
+    if (!symbol)
+        flags |= ImGuiInputTextFlags_CharsHexadecimal;
+    ImGui::InputTextWithHint("##address", "XXXX", address, symbol ? IM_ARRAYSIZE(address) : 5, flags);
 
-        ImGui::Separator();
-
-        if (ImGui::Button("OK", ImVec2(90, 0)))
-        {
-            if (strlen(name) != 0 && strlen(address) != 0)
-            {
-                char symbol[128] = { };
-                snprintf(symbol, 128, "%s %s", address, name);
-                add_symbol(symbol);
-
-                ImGui::CloseCurrentPopup();
-                address[0] = 0;
-                name[0] = 0;
-                symbol_modified = false;
-            }
-        }
-
+    u16 value = 0;
+    bool valid = parse_symbol_address(address, &value);
+    if (!valid)
+    {
         ImGui::SameLine();
-        if (ImGui::Button("Cancel", ImVec2(90, 0)))
-        {
-            ImGui::CloseCurrentPopup();
-            address[0] = 0;
-            name[0] = 0;
-            symbol_modified = false;
-        }
+        ImGui::TextColored(orange, "Enter a hex address");
+    }
 
-        ImGui::EndPopup();
+    bool valid_name = !symbol || (name[0] && !strpbrk(name, " \t;"));
+    if (gui_end_entry_popup(popup, valid && valid_name))
+    {
+        if (symbol)
+            add_fixed_symbol(value, name);
+        else
+            gui_debug_add_disassembler_bookmark(value, name);
     }
 }
 

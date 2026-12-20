@@ -612,6 +612,9 @@ static void sdl_events(void)
             if (!file_dialog_active)
                 ImGui_ImplSDL3_ProcessEvent(&event);
 
+            if (gui_entry_popup_active && event.type == SDL_EVENT_KEY_DOWN)
+                continue;
+
             if (!gui_in_use && !file_dialog_active)
                 events_emu(&event);
 

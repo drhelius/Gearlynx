@@ -422,7 +422,7 @@ static void sync_directional_input(void)
 
 static bool keyboard_pressed(const bool* keyboard_state, int keyboard_state_count, SDL_Scancode key)
 {
-    if (key == SDL_SCANCODE_UNKNOWN)
+    if (gui_entry_popup_active || key == SDL_SCANCODE_UNKNOWN)
         return false;
     if (!IsValidPointer(keyboard_state))
         return false;
