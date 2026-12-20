@@ -43,6 +43,14 @@ public:
         u8* ram;
     };
 
+    enum DebugRegion
+    {
+        DebugRegionRAM,
+        DebugRegionBIOS,
+        DebugRegionHardware,
+        DebugRegionUnavailable
+    };
+
 public:
     Memory(Media* media, Input* input, Suzy* suzy, Mikey* mikey, M6502* m6502, Bus* bus, Random* random);
     ~Memory();
@@ -56,6 +64,7 @@ public:
     void ClearCheats();
     void ApplyCheats();
     Memory_State* GetState();
+    DebugRegion GetDebugRegion(u16 address) const;
     GLYNX_Disassembler_Record* GetDisassemblerRecord(u16 address);
     GLYNX_Disassembler_Record* GetOrCreateDisassemblerRecord(u16 address);
     void ResetDisassemblerRecords();

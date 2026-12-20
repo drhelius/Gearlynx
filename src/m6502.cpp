@@ -203,6 +203,85 @@ void M6502::SetDisassemblerSyntax(GLYNX_Disassembler_Syntax syntax)
     m_disassembler_syntax = syntax;
 }
 
+int M6502::ReadDisassemblerBytes(u16 address, u8* bytes, bool& rom)
+{
+    Memory::DebugRegion region = m_memory->GetDebugRegion(address);
+    if (region != Memory::DebugRegionRAM && region != Memory::DebugRegionBIOS)
+        return 0;
+
+    rom = region == Memory::DebugRegionBIOS;
+    bytes[0] = m_memory->Read<true>(address);
+    int size = m_opcode_sizes[bytes[0]];
+    if (address + size > 0x10000)
+        return 0;
+
+    for (int i = 1; i < size; i++)
+    {
+        u16 next = address + i;
+        Memory::DebugRegion next_region = m_memory->GetDebugRegion(next);
+        if (next_region != Memory::DebugRegionRAM && next_region != Memory::DebugRegionBIOS)
+            return 0;
+        bytes[i] = m_memory->Read<true>(next);
+    }
+    return size;
+}
+
+bool M6502::ResolveDisassemblerAddress(u16 address, bool decode)
+{
+#if !defined(GLYNX_DISABLE_DISASSEMBLER)
+    GLYNX_Disassembler_Record* record = m_memory->GetDisassemblerRecord(address);
+    if (!decode && (!record || !record->size))
+        return false;
+
+    u8 bytes[3] = {};
+    bool rom = false;
+    int size = ReadDisassemblerBytes(address, bytes, rom);
+    if (!size || (record && record->size && record->rom != rom))
+        return false;
+
+    if (record && record->size == size && record->name[0] && memcmp(record->opcodes, bytes, size) == 0)
+        return true;
+
+    if (!decode)
+        return false;
+
+    GLYNX_Disassembler_Record* stale[4];
+    int stale_count = 0;
+    for (int i = -2; i < size; i++)
+    {
+        if (i == 0)
+            continue;
+        u16 start = (u16)(address + i);
+        GLYNX_Disassembler_Record* other = m_memory->GetDisassemblerRecord(start);
+        if (!other || !other->size || !other->name[0] || i + other->size <= 0)
+            continue;
+        u8 data[3];
+        bool other_rom = false;
+        int length = ReadDisassemblerBytes(start, data, other_rom);
+        if (!length || other_rom != other->rom)
+            continue;
+        if (length == other->size && memcmp(other->opcodes, data, length) == 0)
+            return false;
+        stale[stale_count++] = other;
+    }
+
+    for (int i = 0; i < stale_count; i++)
+    {
+        stale[i]->size = 0;
+        stale[i]->name[0] = 0;
+        stale[i]->bytes[0] = 0;
+    }
+    record = m_memory->GetOrCreateDisassemblerRecord(address);
+    memcpy(record->opcodes, bytes, sizeof(bytes));
+    PopulateDisassemblerRecord(record, bytes[0], address, true);
+    return true;
+#else
+    UNUSED(address);
+    UNUSED(decode);
+    return false;
+#endif
+}
+
 void M6502::EnableBreakpoints(bool enable, u8 irqs)
 {
     m_breakpoints_enabled = enable;

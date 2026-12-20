@@ -639,13 +639,13 @@ INLINE void M6502::FormatDisassemblerDataBytes(char* text, size_t text_size, con
         pos += snprintf(text + pos, text_size - pos, "%s{o}$%02X", (i == 0) ? "" : ",", bytes[i]);
 }
 
-INLINE void M6502::PopulateDisassemblerRecord(GLYNX_Disassembler_Record* record, u8 opcode, u16 address)
+INLINE void M6502::PopulateDisassemblerRecord(GLYNX_Disassembler_Record* record, u8 opcode, u16 address, bool preview)
 {
 #if !defined(GLYNX_DISABLE_DISASSEMBLER)
     u8 opcode_size = m_opcode_sizes[opcode];
 
     record->address = address;
-    record->rom = (address >= 0xFE00) && IS_NOT_SET_BIT(m_memory->GetState()->MAPCTL, 2);
+    record->rom = address >= 0xFE00 && m_memory->GetDebugRegion(address) == Memory::DebugRegionBIOS;
     record->name[0] = 0;
     record->bytes[0] = 0;
     record->segment[0] = 0;
@@ -660,7 +660,7 @@ INLINE void M6502::PopulateDisassemblerRecord(GLYNX_Disassembler_Record* record,
     record->operand_offset = 0;
     record->operand_length = 0;
 
-    if (m_s.debug_next_irq > 0)
+    if (!preview && m_s.debug_next_irq > 0)
     {
         record->irq = m_s.debug_next_irq;
         m_s.debug_next_irq = 0;
@@ -844,7 +844,7 @@ INLINE void M6502::PopulateDisassemblerRecord(GLYNX_Disassembler_Record* record,
         snprintf(record->auto_symbol, 64, k_irq_auto_symbol_format[record->irq], address);
     }
 
-    if (record->jump)
+    if (!preview && record->jump)
     {
         GLYNX_Disassembler_Record* target = m_memory->GetOrCreateDisassemblerRecord(record->jump_address);
         if (IsValidPointer(target))
@@ -869,6 +869,7 @@ INLINE void M6502::PopulateDisassemblerRecord(GLYNX_Disassembler_Record* record,
     UNUSED(record);
     UNUSED(opcode);
     UNUSED(address);
+    UNUSED(preview);
 #endif
 }
 

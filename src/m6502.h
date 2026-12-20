@@ -101,6 +101,7 @@ public:
     void DisassembleNextOPCode();
     void DisassembleAhead(int count);
     void DisassembleAhead(u16 start_address, int count, int depth);
+    bool ResolveDisassemblerAddress(u16 address, bool decode);
     void EnableBreakpoints(bool enable, u8 irqs);
     void SetDebugBRK(bool enable, u8 value, bool trigger_irq);
     void SetSkipIRQOnStep(bool skip);
@@ -230,7 +231,8 @@ private:
     u16 AbsoluteIndirectAddressing();
     u16 AbsoluteIndexedIndirectAddressing();
 
-    void PopulateDisassemblerRecord(GLYNX_Disassembler_Record* record, u8 opcode, u16 address);
+    void PopulateDisassemblerRecord(GLYNX_Disassembler_Record* record, u8 opcode, u16 address, bool preview = false);
+    int ReadDisassemblerBytes(u16 address, u8* bytes, bool& rom);
     void SetDisassemblerOperandText(GLYNX_Disassembler_Record* record, const char* text);
     void SetDisassemblerOperand(GLYNX_Disassembler_Record* record, u16 address, bool is_zp, const char* text);
     void FormatDisassemblerDataBytes(char* text, size_t text_size, const u8* bytes, u8 size);

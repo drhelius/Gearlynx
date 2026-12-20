@@ -101,6 +101,21 @@ void Memory::Reset(bool is_lynx2)
     SetupDefaultMemoryMap();
 }
 
+Memory::DebugRegion Memory::GetDebugRegion(u16 address) const
+{
+    if (address < 0xFC00 || address == 0xFFF8)
+        return DebugRegionRAM;
+    if (address < 0xFD00)
+        return IS_SET_BIT(m_state.MAPCTL, 0) ? DebugRegionRAM : DebugRegionHardware;
+    if (address < 0xFE00)
+        return IS_SET_BIT(m_state.MAPCTL, 1) ? DebugRegionRAM : DebugRegionHardware;
+    if (address == 0xFFF9)
+        return DebugRegionHardware;
+    if (IS_SET_BIT(m_state.MAPCTL, address >= 0xFFFA ? 3 : 2))
+        return DebugRegionRAM;
+    return m_media->IsBiosLoaded() ? DebugRegionBIOS : DebugRegionUnavailable;
+}
+
 GLYNX_Disassembler_Record* Memory::GetDisassemblerRecord(u16 address)
 {
     return m_disassembler[address];

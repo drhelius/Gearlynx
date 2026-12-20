@@ -30,6 +30,7 @@
 
 static MemEditor mem_edit[MEMORY_EDITOR_MAX];
 static int mem_edit_select = -1;
+static bool reveal_memory = false;
 static int current_mem_edit = 0;
 static char set_value_buffer[5] = {0};
 static const int DEBUG_MEMORY_MAX_SETTINGS_RECORDS = 0x10000;
@@ -78,6 +79,8 @@ void gui_debug_memory_destroy(void)
 
 void gui_debug_memory_reset(void)
 {
+    mem_edit_select = -1;
+    reveal_memory = false;
     GearlynxCore* core = emu_get_core();
     Memory* memory = core->GetMemory();
     Media* media = core->GetMedia();
@@ -128,6 +131,13 @@ void gui_debug_window_memory(void)
     ImGui::PushStyleVar(ImGuiStyleVar_WindowRounding, 8.0f);
     ImGui::SetNextWindowPos(ImVec2(60, 60), ImGuiCond_FirstUseEver);
     ImGui::SetNextWindowSize(ImVec2(592, 383), ImGuiCond_FirstUseEver);
+
+    if (reveal_memory)
+    {
+        reveal_memory = false;
+        ImGui::SetNextWindowCollapsed(false);
+        ImGui::SetNextWindowFocus();
+    }
 
     ImGui::Begin("Memory Editor", &config_debug.show_memory, ImGuiWindowFlags_MenuBar);
 
@@ -207,6 +217,7 @@ void gui_debug_memory_select_all(void)
 void gui_debug_memory_goto(int editor, int address)
 {
     config_debug.show_memory = true;
+    reveal_memory = true;
     mem_edit_select = editor;
     mem_edit[mem_edit_select].JumpToAddress(address);
 }
@@ -241,7 +252,7 @@ static void draw_tabs(void)
         if (ImGui::BeginTabItem(mem_edit[i].GetTitle(), NULL, mem_edit_select == i ? ImGuiTabItemFlags_SetSelected : ImGuiTabItemFlags_None))
         {
             ImGui::PushFont(gui_default_font);
-                if (mem_edit_select == i)
+            if (mem_edit_select == i)
                 mem_edit_select = -1;
             current_mem_edit = i;
             mem_edit[i].Draw();

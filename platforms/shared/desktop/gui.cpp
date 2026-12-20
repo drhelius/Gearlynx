@@ -341,6 +341,7 @@ bool gui_load_rom(const char* path, const char* symbol_path, gui_RomLoadMode mod
         loading_symbol_path[0] = '\0';
     loading_rom_active = true;
 
+    gui_debug_disassembler_reset();
     emu_load_rom_async(path);
 
     return true;
