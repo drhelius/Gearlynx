@@ -207,6 +207,10 @@ Gearlynx passes all tests from [Atari Lynx Hardware Test ROMs](https://github.co
 
 <img width="500" src="https://github.com/user-attachments/assets/7b009bdd-725d-4518-b2c1-79ed3bc20784" />
 
+## Hardware Guide
+
+The [Atari Lynx Hardware Guide](hardware-guide/README.md) explains how the Lynx I and Lynx II work, with diagrams and worked examples. It’s also available as a [PDF](hardware-guide/Atari-Lynx-Hardware-Guide.pdf).
+
 ## Build Instructions
 
 ### Windows
