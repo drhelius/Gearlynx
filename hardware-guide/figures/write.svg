@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="339" viewBox="0 0 1100 339" role="img"><title>Cartridge write    /    setup, strobe and hold</title>
+<rect x="0" y="0" width="1100" height="339" rx="0" fill="#faf8f0" stroke="none" stroke-width="1.5"/>
+<rect x="0" y="0" width="10" height="339" rx="0" fill="#007968" stroke="none" stroke-width="1.5"/>
+<text x="36" y="41" font-size="25" font-weight="700" text-anchor="start" fill="#142f42" font-family="Arial, Helvetica, sans-serif">Cartridge write    /    setup, strobe and hold</text>
+<polyline points="36,60 1068,60" fill="none" stroke="#b4c6c6" stroke-linejoin="round" stroke-width="1"/>
+<g transform="scale(1.1)"><polyline points="162,100 162,261" fill="none" stroke="#b4c6c6" stroke-linejoin="round" stroke-width="1.3"/>
+<polyline points="227,100 227,261" fill="none" stroke="#b4c6c6" stroke-linejoin="round" stroke-width="1.3"/>
+<polyline points="292,100 292,261" fill="none" stroke="#b4c6c6" stroke-linejoin="round" stroke-width="1.3"/>
+<polyline points="357,100 357,261" fill="none" stroke="#b4c6c6" stroke-linejoin="round" stroke-width="1.3"/>
+<polyline points="422,100 422,261" fill="none" stroke="#b4c6c6" stroke-linejoin="round" stroke-width="1.3"/>
+<polyline points="487,100 487,261" fill="none" stroke="#b4c6c6" stroke-linejoin="round" stroke-width="1.3"/>
+<polyline points="552,100 552,261" fill="none" stroke="#b4c6c6" stroke-linejoin="round" stroke-width="1.3"/>
+<polyline points="617,100 617,261" fill="none" stroke="#b4c6c6" stroke-linejoin="round" stroke-width="1.3"/>
+<polyline points="682,100 682,261" fill="none" stroke="#b4c6c6" stroke-linejoin="round" stroke-width="1.3"/>
+<polyline points="747,100 747,261" fill="none" stroke="#b4c6c6" stroke-linejoin="round" stroke-width="1.3"/>
+<polyline points="812,100 812,261" fill="none" stroke="#b4c6c6" stroke-linejoin="round" stroke-width="1.3"/>
+<polyline points="877,100 877,261" fill="none" stroke="#b4c6c6" stroke-linejoin="round" stroke-width="1.3"/>
+<polyline points="942,100 942,261" fill="none" stroke="#b4c6c6" stroke-linejoin="round" stroke-width="1.3"/>
+<text x="162" y="88" font-size="16" font-weight="500" text-anchor="middle" fill="#536877" font-family="Arial, Helvetica, sans-serif">0</text>
+<text x="227" y="88" font-size="16" font-weight="500" text-anchor="middle" fill="#536877" font-family="Arial, Helvetica, sans-serif">1</text>
+<text x="292" y="88" font-size="16" font-weight="500" text-anchor="middle" fill="#536877" font-family="Arial, Helvetica, sans-serif">2</text>
+<text x="357" y="88" font-size="16" font-weight="500" text-anchor="middle" fill="#536877" font-family="Arial, Helvetica, sans-serif">3</text>
+<text x="422" y="88" font-size="16" font-weight="500" text-anchor="middle" fill="#536877" font-family="Arial, Helvetica, sans-serif">4</text>
+<text x="487" y="88" font-size="16" font-weight="500" text-anchor="middle" fill="#536877" font-family="Arial, Helvetica, sans-serif">5</text>
+<text x="552" y="88" font-size="16" font-weight="500" text-anchor="middle" fill="#536877" font-family="Arial, Helvetica, sans-serif">6</text>
+<text x="617" y="88" font-size="16" font-weight="500" text-anchor="middle" fill="#536877" font-family="Arial, Helvetica, sans-serif">7</text>
+<text x="682" y="88" font-size="16" font-weight="500" text-anchor="middle" fill="#536877" font-family="Arial, Helvetica, sans-serif">8</text>
+<text x="747" y="88" font-size="16" font-weight="500" text-anchor="middle" fill="#536877" font-family="Arial, Helvetica, sans-serif">9</text>
+<text x="812" y="88" font-size="16" font-weight="500" text-anchor="middle" fill="#536877" font-family="Arial, Helvetica, sans-serif">10</text>
+<text x="877" y="88" font-size="16" font-weight="500" text-anchor="middle" fill="#536877" font-family="Arial, Helvetica, sans-serif">11</text>
+<text x="942" y="88" font-size="16" font-weight="500" text-anchor="middle" fill="#536877" font-family="Arial, Helvetica, sans-serif">12</text>
+<text x="34" y="90" font-size="17" font-weight="600" text-anchor="start" fill="#536877" font-family="Arial, Helvetica, sans-serif">Ticks</text>
+<text x="34" y="143" font-size="17" font-weight="600" text-anchor="start" fill="#536877" font-family="Arial, Helvetica, sans-serif">Data bus</text>
+<text x="34" y="221" font-size="17" font-weight="600" text-anchor="start" fill="#536877" font-family="Arial, Helvetica, sans-serif">Enable</text>
+<rect x="162" y="113" width="780" height="46" rx="6" fill="#dae9fa" stroke="none" stroke-width="1.5"/>
+<text x="552" y="142.8" font-size="20" font-weight="700" text-anchor="middle" fill="#225779" font-family="Arial, Helvetica, sans-serif">One stable byte</text>
+<polyline points="162,188 227,188 227,188 292,188 292,232 357,232 357,232 422,232 422,232 487,232 487,232 552,232 552,232 617,232 617,232 682,232 682,232 747,232 747,232 812,232 812,232 877,232 877,188 942,188" fill="none" stroke="#007968" stroke-linejoin="round" stroke-width="4"/>
+<rect x="163" y="251" width="128" height="41" rx="6" fill="#fde2ce" stroke="none" stroke-width="1.5"/>
+<text x="227" y="277.28" font-size="17" font-weight="700" text-anchor="middle" fill="#ac461d" font-family="Arial, Helvetica, sans-serif">Setup</text>
+<rect x="293" y="251" width="583" height="41" rx="6" fill="#c5eee5" stroke="none" stroke-width="1.5"/>
+<text x="584.5" y="277.28" font-size="17" font-weight="700" text-anchor="middle" fill="#007968" font-family="Arial, Helvetica, sans-serif">Active low</text>
+<rect x="878" y="251" width="63" height="41" rx="6" fill="#fde2ce" stroke="none" stroke-width="1.5"/>
+<text x="909.5" y="277.28" font-size="17" font-weight="700" text-anchor="middle" fill="#ac461d" font-family="Arial, Helvetica, sans-serif">Hold</text>
+</g></svg>

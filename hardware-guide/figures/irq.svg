@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="356" viewBox="0 0 1100 356" role="img"><title>From a timer event to the CPU</title>
+<rect x="0" y="0" width="1100" height="356" rx="0" fill="#faf8f0" stroke="none" stroke-width="1.5"/>
+<rect x="0" y="0" width="10" height="356" rx="0" fill="#007968" stroke="none" stroke-width="1.5"/>
+<text x="36" y="41" font-size="25" font-weight="700" text-anchor="start" fill="#142f42" font-family="Arial, Helvetica, sans-serif">From a timer event to the CPU</text>
+<polyline points="36,60 1068,60" fill="none" stroke="#b4c6c6" stroke-linejoin="round" stroke-width="1"/>
+<g transform="scale(1.1)"><rect x="36" y="109" width="146" height="69" rx="6" fill="#c5eee5" stroke="none" stroke-width="1.5"/>
+<text x="109" y="150.3" font-size="20" font-weight="700" text-anchor="middle" fill="#007968" font-family="Arial, Helvetica, sans-serif">Borrow</text>
+<polyline points="182,143 236,143" fill="none" stroke="#007968" stroke-linejoin="round" stroke-width="3"/>
+<polyline points="231,137 242,143 231,149" fill="#007968" stroke="#007968" stroke-linejoin="round" stroke-width="1"/>
+<rect x="242" y="109" width="186" height="69" rx="6" fill="#c5eee5" stroke="none" stroke-width="1.5"/>
+<text x="335" y="150.3" font-size="20" font-weight="700" text-anchor="middle" fill="#007968" font-family="Arial, Helvetica, sans-serif">Enable bit 7</text>
+<polyline points="428,143 477,143" fill="none" stroke="#007968" stroke-linejoin="round" stroke-width="3"/>
+<polyline points="472,137 483,143 472,149" fill="#007968" stroke="#007968" stroke-linejoin="round" stroke-width="1"/>
+<rect x="483" y="109" width="165" height="69" rx="6" fill="#dae9fa" stroke="none" stroke-width="1.5"/>
+<text x="565.5" y="150.3" font-size="20" font-weight="700" text-anchor="middle" fill="#225779" font-family="Arial, Helvetica, sans-serif">Pending bit</text>
+<rect x="483" y="235" width="165" height="53" rx="6" fill="#fde2ce" stroke="none" stroke-width="1.5"/>
+<text x="565.5" y="268.3" font-size="20" font-weight="700" text-anchor="middle" fill="#ac461d" font-family="Arial, Helvetica, sans-serif">INTRST</text>
+<polyline points="566,235 566,184" fill="none" stroke="#ac461d" stroke-linejoin="round" stroke-width="3"/>
+<polyline points="560,189 566,178 572,189" fill="#ac461d" stroke="#ac461d" stroke-linejoin="round" stroke-width="1"/>
+<text x="578" y="215" font-size="16" font-weight="500" text-anchor="start" fill="#ac461d" font-family="Arial, Helvetica, sans-serif">Clear</text>
+<rect x="242" y="235" width="186" height="53" rx="6" fill="#dae9fa" stroke="none" stroke-width="1.5"/>
+<text x="335" y="268.3" font-size="20" font-weight="700" text-anchor="middle" fill="#225779" font-family="Arial, Helvetica, sans-serif">INTSET</text>
+<polyline points="428,262 454,262 454,160" fill="none" stroke="#225779" stroke-linejoin="round" stroke-width="3"/>
+<polyline points="454,160 477,160" fill="none" stroke="#225779" stroke-linejoin="round" stroke-width="3"/>
+<polyline points="472,154 483,160 472,166" fill="#225779" stroke="#225779" stroke-linejoin="round" stroke-width="1"/>
+<polyline points="648,143 693,143" fill="none" stroke="#007968" stroke-linejoin="round" stroke-width="3"/>
+<polyline points="688,137 699,143 688,149" fill="#007968" stroke="#007968" stroke-linejoin="round" stroke-width="1"/>
+<rect x="699" y="109" width="126" height="69" rx="6" fill="#c5eee5" stroke="none" stroke-width="1.5"/>
+<text x="762" y="150.3" font-size="20" font-weight="700" text-anchor="middle" fill="#007968" font-family="Arial, Helvetica, sans-serif">Mask</text>
+<polyline points="335,109 335,82 762,82" fill="none" stroke="#007968" stroke-linejoin="round" stroke-width="3"/>
+<polyline points="762,82 762,103" fill="none" stroke="#007968" stroke-linejoin="round" stroke-width="3"/>
+<polyline points="768,98 762,109 756,98" fill="#007968" stroke="#007968" stroke-linejoin="round" stroke-width="1"/>
+<polyline points="825,143 863,143" fill="none" stroke="#007968" stroke-linejoin="round" stroke-width="3"/>
+<polyline points="858,137 869,143 858,149" fill="#007968" stroke="#007968" stroke-linejoin="round" stroke-width="1"/>
+<rect x="869" y="109" width="102" height="69" rx="6" fill="#142f42" stroke="none" stroke-width="1.5"/>
+<text x="920" y="150.3" font-size="20" font-weight="700" text-anchor="middle" fill="#ffffff" font-family="Arial, Helvetica, sans-serif">IRQ</text>
+<polyline points="920,178 920,205 780,205" fill="none" stroke="#142f42" stroke-linejoin="round" stroke-width="3"/>
+<polyline points="780,205 780,230" fill="none" stroke="#142f42" stroke-linejoin="round" stroke-width="3"/>
+<polyline points="786,225 780,236 774,225" fill="#142f42" stroke="#142f42" stroke-linejoin="round" stroke-width="1"/>
+<polyline points="920,205 920,230" fill="none" stroke="#142f42" stroke-linejoin="round" stroke-width="3"/>
+<polyline points="926,225 920,236 914,225" fill="#142f42" stroke="#142f42" stroke-linejoin="round" stroke-width="1"/>
+<rect x="720" y="236" width="120" height="54" rx="6" fill="#dae9fa" stroke="none" stroke-width="1.5"/>
+<text x="780" y="269.8" font-size="20" font-weight="700" text-anchor="middle" fill="#225779" font-family="Arial, Helvetica, sans-serif">Wake</text>
+<rect x="857" y="236" width="126" height="54" rx="6" fill="#dae9fa" stroke="none" stroke-width="1.5"/>
+<text x="920" y="269.8" font-size="20" font-weight="700" text-anchor="middle" fill="#225779" font-family="Arial, Helvetica, sans-serif">I flag</text>
+</g></svg>

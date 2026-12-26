@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="364" viewBox="0 0 1100 364" role="img"><title>Scaling a row by one and a half</title>
+<rect x="0" y="0" width="1100" height="364" rx="0" fill="#faf8f0" stroke="none" stroke-width="1.5"/>
+<rect x="0" y="0" width="10" height="364" rx="0" fill="#007968" stroke="none" stroke-width="1.5"/>
+<text x="36" y="41" font-size="25" font-weight="700" text-anchor="start" fill="#142f42" font-family="Arial, Helvetica, sans-serif">Scaling a row by one and a half</text>
+<polyline points="36,60 1068,60" fill="none" stroke="#b4c6c6" stroke-linejoin="round" stroke-width="1"/>
+<g transform="scale(1.1)"><text x="33" y="113" font-size="17" font-weight="600" text-anchor="start" fill="#536877" font-family="Arial, Helvetica, sans-serif">Source</text>
+<text x="33" y="187" font-size="17" font-weight="600" text-anchor="start" fill="#536877" font-family="Arial, Helvetica, sans-serif">Copies</text>
+<text x="33" y="265" font-size="17" font-weight="600" text-anchor="start" fill="#536877" font-family="Arial, Helvetica, sans-serif">Output</text>
+<rect x="172" y="81" width="194" height="50" rx="6" fill="#dae9fa" stroke="none" stroke-width="1.5"/>
+<text x="269" y="112.8" font-size="20" font-weight="700" text-anchor="middle" fill="#142f42" font-family="Arial, Helvetica, sans-serif">A</text>
+<rect x="172" y="157" width="194" height="46" rx="6" fill="#e9eef3" stroke="none" stroke-width="1.5"/>
+<text x="269" y="186.8" font-size="20" font-weight="700" text-anchor="middle" fill="#142f42" font-family="Arial, Helvetica, sans-serif">1</text>
+<polyline points="269,205 240.57505481223674,229.11813531082942" fill="none" stroke="#142f42" stroke-linejoin="round" stroke-width="2"/>
+<polyline points="248.2694651782713,230.4583028820907 236,233 240.50573579993014,221.3081932576172" fill="#142f42" stroke="#142f42" stroke-linejoin="round" stroke-width="1"/>
+<rect x="172" y="234" width="128" height="50" rx="6" fill="#dae9fa" stroke="none" stroke-width="1.5"/>
+<text x="236" y="265.8" font-size="20" font-weight="700" text-anchor="middle" fill="#142f42" font-family="Arial, Helvetica, sans-serif">A</text>
+<rect x="370" y="81" width="194" height="50" rx="6" fill="#c5eee5" stroke="none" stroke-width="1.5"/>
+<text x="467" y="112.8" font-size="20" font-weight="700" text-anchor="middle" fill="#142f42" font-family="Arial, Helvetica, sans-serif">B</text>
+<rect x="370" y="157" width="194" height="46" rx="6" fill="#e9eef3" stroke="none" stroke-width="1.5"/>
+<text x="467" y="186.8" font-size="20" font-weight="700" text-anchor="middle" fill="#142f42" font-family="Arial, Helvetica, sans-serif">2</text>
+<polyline points="467,205 373.77352450953174,231.36708397710214" fill="none" stroke="#142f42" stroke-linejoin="round" stroke-width="2"/>
+<polyline points="380.21771095703934,235.77984513421896 368,233 376.9518789112436,224.23279611515554" fill="#142f42" stroke="#142f42" stroke-linejoin="round" stroke-width="1"/>
+<rect x="304" y="234" width="128" height="50" rx="6" fill="#c5eee5" stroke="none" stroke-width="1.5"/>
+<text x="368" y="265.8" font-size="20" font-weight="700" text-anchor="middle" fill="#142f42" font-family="Arial, Helvetica, sans-serif">B</text>
+<polyline points="467,205 495.4249451877632,229.11813531082942" fill="none" stroke="#142f42" stroke-linejoin="round" stroke-width="2"/>
+<polyline points="495.4942642000699,221.3081932576172 500,233 487.7305348217287,230.4583028820907" fill="#142f42" stroke="#142f42" stroke-linejoin="round" stroke-width="1"/>
+<rect x="436" y="234" width="128" height="50" rx="6" fill="#c5eee5" stroke="none" stroke-width="1.5"/>
+<text x="500" y="265.8" font-size="20" font-weight="700" text-anchor="middle" fill="#142f42" font-family="Arial, Helvetica, sans-serif">B</text>
+<rect x="568" y="81" width="194" height="50" rx="6" fill="#fde2ce" stroke="none" stroke-width="1.5"/>
+<text x="665" y="112.8" font-size="20" font-weight="700" text-anchor="middle" fill="#142f42" font-family="Arial, Helvetica, sans-serif">C</text>
+<rect x="568" y="157" width="194" height="46" rx="6" fill="#e9eef3" stroke="none" stroke-width="1.5"/>
+<text x="665" y="186.8" font-size="20" font-weight="700" text-anchor="middle" fill="#142f42" font-family="Arial, Helvetica, sans-serif">1</text>
+<polyline points="665,205 636.5750548122368,229.11813531082942" fill="none" stroke="#142f42" stroke-linejoin="round" stroke-width="2"/>
+<polyline points="644.2694651782713,230.4583028820907 632,233 636.5057357999301,221.3081932576172" fill="#142f42" stroke="#142f42" stroke-linejoin="round" stroke-width="1"/>
+<rect x="568" y="234" width="128" height="50" rx="6" fill="#fde2ce" stroke="none" stroke-width="1.5"/>
+<text x="632" y="265.8" font-size="20" font-weight="700" text-anchor="middle" fill="#142f42" font-family="Arial, Helvetica, sans-serif">C</text>
+<rect x="766" y="81" width="194" height="50" rx="6" fill="#e9eef3" stroke="none" stroke-width="1.5"/>
+<text x="863" y="112.8" font-size="20" font-weight="700" text-anchor="middle" fill="#142f42" font-family="Arial, Helvetica, sans-serif">D</text>
+<rect x="766" y="157" width="194" height="46" rx="6" fill="#e9eef3" stroke="none" stroke-width="1.5"/>
+<text x="863" y="186.8" font-size="20" font-weight="700" text-anchor="middle" fill="#142f42" font-family="Arial, Helvetica, sans-serif">2</text>
+<polyline points="863,205 769.7735245095317,231.36708397710214" fill="none" stroke="#142f42" stroke-linejoin="round" stroke-width="2"/>
+<polyline points="776.2177109570393,235.77984513421896 764,233 772.9518789112435,224.23279611515554" fill="#142f42" stroke="#142f42" stroke-linejoin="round" stroke-width="1"/>
+<rect x="700" y="234" width="128" height="50" rx="6" fill="#e9eef3" stroke="none" stroke-width="1.5"/>
+<text x="764" y="265.8" font-size="20" font-weight="700" text-anchor="middle" fill="#142f42" font-family="Arial, Helvetica, sans-serif">D</text>
+<polyline points="863,205 891.4249451877632,229.11813531082942" fill="none" stroke="#142f42" stroke-linejoin="round" stroke-width="2"/>
+<polyline points="891.4942642000699,221.3081932576172 896,233 883.7305348217287,230.4583028820907" fill="#142f42" stroke="#142f42" stroke-linejoin="round" stroke-width="1"/>
+<rect x="832" y="234" width="128" height="50" rx="6" fill="#e9eef3" stroke="none" stroke-width="1.5"/>
+<text x="896" y="265.8" font-size="20" font-weight="700" text-anchor="middle" fill="#142f42" font-family="Arial, Helvetica, sans-serif">D</text>
+<text x="562" y="314" font-size="18" font-weight="500" text-anchor="middle" fill="#536877" font-family="Arial, Helvetica, sans-serif">Size $0180    /    Initial fraction $7F    /    Six positions from four indices</text>
+</g></svg>

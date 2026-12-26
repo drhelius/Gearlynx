@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="319" viewBox="0 0 1100 319" role="img"><title>Two paths at address $FE20</title>
+<rect x="0" y="0" width="1100" height="319" rx="0" fill="#faf8f0" stroke="none" stroke-width="1.5"/>
+<rect x="0" y="0" width="10" height="319" rx="0" fill="#007968" stroke="none" stroke-width="1.5"/>
+<text x="36" y="41" font-size="25" font-weight="700" text-anchor="start" fill="#142f42" font-family="Arial, Helvetica, sans-serif">Two paths at address $FE20</text>
+<polyline points="36,60 1068,60" fill="none" stroke="#b4c6c6" stroke-linejoin="round" stroke-width="1"/>
+<g transform="scale(1.1)"><text x="234" y="97" font-size="21" font-weight="700" text-anchor="middle" fill="#142f42" font-family="Menlo, monospace">MAPCTL = $00</text>
+<rect x="32" y="147" width="111" height="76" rx="6" fill="#142f42" stroke="none" stroke-width="1.5"/>
+<text x="87.5" y="191.8" font-size="20" font-weight="700" text-anchor="middle" fill="#ffffff" font-family="Arial, Helvetica, sans-serif">CPU</text>
+<rect x="301" y="117" width="175" height="60" rx="6" fill="#dae9fa" stroke="none" stroke-width="1.5"/>
+<text x="388.5" y="153.8" font-size="20" font-weight="700" text-anchor="middle" fill="#225779" font-family="Arial, Helvetica, sans-serif">Boot ROM</text>
+<rect x="301" y="202" width="175" height="60" rx="6" fill="#c5eee5" stroke="none" stroke-width="1.5"/>
+<text x="388.5" y="238.8" font-size="20" font-weight="700" text-anchor="middle" fill="#007968" font-family="Arial, Helvetica, sans-serif">RAM   $37</text>
+<polyline points="301,139 265,139 265,164" fill="none" stroke="#225779" stroke-linejoin="round" stroke-width="3"/>
+<polyline points="265,164 149,164" fill="none" stroke="#225779" stroke-linejoin="round" stroke-width="3"/>
+<polyline points="154,170 143,164 154,158" fill="#225779" stroke="#225779" stroke-linejoin="round" stroke-width="1"/>
+<text x="197" y="154" font-size="17" font-weight="500" text-anchor="middle" fill="#225779" font-family="Arial, Helvetica, sans-serif">Read</text>
+<polyline points="143,208 166,208 166,243" fill="none" stroke="#007968" stroke-linejoin="round" stroke-width="3"/>
+<polyline points="166,243 295,243" fill="none" stroke="#007968" stroke-linejoin="round" stroke-width="3"/>
+<polyline points="290,237 301,243 290,249" fill="#007968" stroke="#007968" stroke-linejoin="round" stroke-width="1"/>
+<text x="214" y="232" font-size="17" font-weight="500" text-anchor="middle" fill="#007968" font-family="Arial, Helvetica, sans-serif">Write</text>
+<text x="723" y="97" font-size="21" font-weight="700" text-anchor="middle" fill="#142f42" font-family="Menlo, monospace">MAPCTL = $04</text>
+<rect x="521" y="147" width="111" height="76" rx="6" fill="#142f42" stroke="none" stroke-width="1.5"/>
+<text x="576.5" y="191.8" font-size="20" font-weight="700" text-anchor="middle" fill="#ffffff" font-family="Arial, Helvetica, sans-serif">CPU</text>
+<rect x="790" y="117" width="175" height="60" rx="6" fill="#e9eef3" stroke="none" stroke-width="1.5"/>
+<text x="877.5" y="153.8" font-size="20" font-weight="700" text-anchor="middle" fill="#536877" font-family="Arial, Helvetica, sans-serif">Boot ROM</text>
+<rect x="790" y="202" width="175" height="60" rx="6" fill="#c5eee5" stroke="none" stroke-width="1.5"/>
+<text x="877.5" y="238.8" font-size="20" font-weight="700" text-anchor="middle" fill="#007968" font-family="Arial, Helvetica, sans-serif">RAM   $37</text>
+<polyline points="790,224 754,224 754,164" fill="none" stroke="#225779" stroke-linejoin="round" stroke-width="3"/>
+<polyline points="754,164 638,164" fill="none" stroke="#225779" stroke-linejoin="round" stroke-width="3"/>
+<polyline points="643,170 632,164 643,158" fill="#225779" stroke="#225779" stroke-linejoin="round" stroke-width="1"/>
+<text x="686" y="154" font-size="17" font-weight="500" text-anchor="middle" fill="#225779" font-family="Arial, Helvetica, sans-serif">Read</text>
+<polyline points="632,208 655,208 655,243" fill="none" stroke="#007968" stroke-linejoin="round" stroke-width="3"/>
+<polyline points="655,243 784,243" fill="none" stroke="#007968" stroke-linejoin="round" stroke-width="3"/>
+<polyline points="779,237 790,243 779,249" fill="#007968" stroke="#007968" stroke-linejoin="round" stroke-width="1"/>
+<text x="703" y="232" font-size="17" font-weight="500" text-anchor="middle" fill="#007968" font-family="Arial, Helvetica, sans-serif">Write</text>
+<polyline points="499,79 499,263" fill="none" stroke="#b4c6c6" stroke-linejoin="round" stroke-width="1"/>
+</g></svg>

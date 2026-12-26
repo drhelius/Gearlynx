@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="370" viewBox="0 0 1100 370" role="img"><title>Control passes from ROM to the cartridge loader</title>
+<rect x="0" y="0" width="1100" height="370" rx="0" fill="#faf8f0" stroke="none" stroke-width="1.5"/>
+<rect x="0" y="0" width="10" height="370" rx="0" fill="#007968" stroke="none" stroke-width="1.5"/>
+<text x="36" y="41" font-size="25" font-weight="700" text-anchor="start" fill="#142f42" font-family="Arial, Helvetica, sans-serif">Control passes from ROM to the cartridge loader</text>
+<polyline points="36,60 1068,60" fill="none" stroke="#b4c6c6" stroke-linejoin="round" stroke-width="1"/>
+<g transform="scale(1.1)"><rect x="36" y="93" width="171" height="91" rx="6" fill="#dae9fa" stroke="none" stroke-width="1.5"/>
+<text x="121.5" y="132.46" font-size="19" font-weight="700" text-anchor="middle" fill="#225779" font-family="Arial, Helvetica, sans-serif">Reset vector</text>
+<text x="121.5" y="157.46" font-size="19" font-weight="500" text-anchor="middle" fill="#225779" font-family="Arial, Helvetica, sans-serif">$FFFC–$FFFD</text>
+<polyline points="207,138 254,138" fill="none" stroke="#142f42" stroke-linejoin="round" stroke-width="3"/>
+<polyline points="249,132 260,138 249,144" fill="#142f42" stroke="#142f42" stroke-linejoin="round" stroke-width="1"/>
+<rect x="260" y="93" width="187" height="91" rx="6" fill="#dae9fa" stroke="none" stroke-width="1.5"/>
+<text x="353.5" y="132.46" font-size="19" font-weight="700" text-anchor="middle" fill="#225779" font-family="Arial, Helvetica, sans-serif">Boot ROM</text>
+<text x="353.5" y="157.46" font-size="19" font-weight="500" text-anchor="middle" fill="#225779" font-family="Arial, Helvetica, sans-serif">$FF80</text>
+<polyline points="447,138 488,138" fill="none" stroke="#142f42" stroke-linejoin="round" stroke-width="3"/>
+<polyline points="483,132 494,138 483,144" fill="#142f42" stroke="#142f42" stroke-linejoin="round" stroke-width="1"/>
+<rect x="494" y="93" width="202" height="91" rx="6" fill="#c5eee5" stroke="none" stroke-width="1.5"/>
+<text x="595" y="132.46" font-size="19" font-weight="700" text-anchor="middle" fill="#007968" font-family="Arial, Helvetica, sans-serif">First loader</text>
+<text x="595" y="157.46" font-size="19" font-weight="500" text-anchor="middle" fill="#007968" font-family="Arial, Helvetica, sans-serif">$0200</text>
+<polyline points="696,138 739,138" fill="none" stroke="#142f42" stroke-linejoin="round" stroke-width="3"/>
+<polyline points="734,132 745,138 734,144" fill="#142f42" stroke="#142f42" stroke-linejoin="round" stroke-width="1"/>
+<rect x="745" y="93" width="223" height="91" rx="6" fill="#c5eee5" stroke="none" stroke-width="1.5"/>
+<text x="856.5" y="132.46" font-size="19" font-weight="700" text-anchor="middle" fill="#007968" font-family="Arial, Helvetica, sans-serif">Application</text>
+<text x="856.5" y="157.46" font-size="19" font-weight="500" text-anchor="middle" fill="#007968" font-family="Arial, Helvetica, sans-serif">Chosen address</text>
+<rect x="232" y="232" width="237" height="74" rx="6" fill="#e9eef3" stroke="none" stroke-width="1.5"/>
+<text x="350.5" y="263.12" font-size="18" font-weight="700" text-anchor="middle" fill="#142f42" font-family="Arial, Helvetica, sans-serif">Work area in RAM</text>
+<text x="350.5" y="287.12" font-size="18" font-weight="500" text-anchor="middle" fill="#142f42" font-family="Arial, Helvetica, sans-serif">$5000–$50FF</text>
+<polyline points="334,184 334,226" fill="none" stroke="#142f42" stroke-linejoin="round" stroke-width="3"/>
+<polyline points="340,221 334,232 328,221" fill="#142f42" stroke="#142f42" stroke-linejoin="round" stroke-width="1"/>
+<polyline points="370,232 370,190" fill="none" stroke="#142f42" stroke-linejoin="round" stroke-width="3"/>
+<polyline points="364,195 370,184 376,195" fill="#142f42" stroke="#142f42" stroke-linejoin="round" stroke-width="1"/>
+<rect x="516" y="232" width="416" height="74" rx="6" fill="#fde2ce" stroke="none" stroke-width="1.5"/>
+<text x="724" y="275.46" font-size="19" font-weight="700" text-anchor="middle" fill="#ac461d" font-family="Arial, Helvetica, sans-serif">Cartridge data through RCART0</text>
+<polyline points="594,232 594,190" fill="none" stroke="#ac461d" stroke-linejoin="round" stroke-width="3"/>
+<polyline points="588,195 594,184 600,195" fill="#ac461d" stroke="#ac461d" stroke-linejoin="round" stroke-width="1"/>
+<polyline points="853,232 853,190" fill="none" stroke="#ac461d" stroke-linejoin="round" stroke-width="3"/>
+<polyline points="847,195 853,184 859,195" fill="#ac461d" stroke="#ac461d" stroke-linejoin="round" stroke-width="1"/>
+</g></svg>

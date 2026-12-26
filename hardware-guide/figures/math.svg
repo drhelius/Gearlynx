@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="348" viewBox="0 0 1100 348" role="img"><title>Arithmetic paths in shared registers</title>
+<rect x="0" y="0" width="1100" height="348" rx="0" fill="#faf8f0" stroke="none" stroke-width="1.5"/>
+<rect x="0" y="0" width="10" height="348" rx="0" fill="#007968" stroke="none" stroke-width="1.5"/>
+<text x="36" y="41" font-size="25" font-weight="700" text-anchor="start" fill="#142f42" font-family="Arial, Helvetica, sans-serif">Arithmetic paths in shared registers</text>
+<polyline points="36,60 1068,60" fill="none" stroke="#b4c6c6" stroke-linejoin="round" stroke-width="1"/>
+<g transform="scale(1.1)"><rect x="36" y="84" width="182" height="70" rx="6" fill="#dae9fa" stroke="none" stroke-width="1.5"/>
+<text x="127" y="126.14" font-size="21" font-weight="700" text-anchor="middle" fill="#225779" font-family="Arial, Helvetica, sans-serif">AB   ×   CD</text>
+<polyline points="218,119 279,119" fill="none" stroke="#007968" stroke-linejoin="round" stroke-width="3"/>
+<polyline points="274,113 285,119 274,125" fill="#007968" stroke="#007968" stroke-linejoin="round" stroke-width="1"/>
+<rect x="285" y="84" width="212" height="70" rx="6" fill="#c5eee5" stroke="none" stroke-width="1.5"/>
+<text x="391" y="112.8" font-size="20" font-weight="700" text-anchor="middle" fill="#007968" font-family="Arial, Helvetica, sans-serif">EFGH</text>
+<text x="391" y="138.8" font-size="20" font-weight="500" text-anchor="middle" fill="#007968" font-family="Arial, Helvetica, sans-serif">Product</text>
+<polyline points="497,119 554,119" fill="none" stroke="#007968" stroke-linejoin="round" stroke-width="3"/>
+<polyline points="549,113 560,119 549,125" fill="#007968" stroke="#007968" stroke-linejoin="round" stroke-width="1"/>
+<rect x="560" y="84" width="180" height="70" rx="6" fill="#fde2ce" stroke="none" stroke-width="1.5"/>
+<text x="650" y="125.46000000000001" font-size="19" font-weight="700" text-anchor="middle" fill="#ac461d" font-family="Arial, Helvetica, sans-serif">Add old JKLM</text>
+<polyline points="740,119 789,119" fill="none" stroke="#007968" stroke-linejoin="round" stroke-width="3"/>
+<polyline points="784,113 795,119 784,125" fill="#007968" stroke="#007968" stroke-linejoin="round" stroke-width="1"/>
+<rect x="795" y="84" width="163" height="70" rx="6" fill="#fde2ce" stroke="none" stroke-width="1.5"/>
+<text x="876.5" y="125.46000000000001" font-size="19" font-weight="700" text-anchor="middle" fill="#ac461d" font-family="Arial, Helvetica, sans-serif">New JKLM</text>
+<text x="760" y="178" font-size="17" font-weight="500" text-anchor="middle" fill="#ac461d" font-family="Arial, Helvetica, sans-serif">Only in accumulate mode</text>
+<rect x="36" y="204" width="182" height="70" rx="6" fill="#dae9fa" stroke="none" stroke-width="1.5"/>
+<text x="127" y="246.14" font-size="21" font-weight="700" text-anchor="middle" fill="#225779" font-family="Arial, Helvetica, sans-serif">EFGH   ÷   NP</text>
+<polyline points="218,239 279,239" fill="none" stroke="#007968" stroke-linejoin="round" stroke-width="3"/>
+<polyline points="274,233 285,239 274,245" fill="#007968" stroke="#007968" stroke-linejoin="round" stroke-width="1"/>
+<rect x="285" y="204" width="212" height="70" rx="6" fill="#c5eee5" stroke="none" stroke-width="1.5"/>
+<text x="391" y="232.8" font-size="20" font-weight="700" text-anchor="middle" fill="#007968" font-family="Arial, Helvetica, sans-serif">ABCD</text>
+<text x="391" y="258.8" font-size="20" font-weight="500" text-anchor="middle" fill="#007968" font-family="Arial, Helvetica, sans-serif">Quotient</text>
+<rect x="560" y="204" width="180" height="70" rx="6" fill="#c5eee5" stroke="none" stroke-width="1.5"/>
+<text x="650" y="232.8" font-size="20" font-weight="700" text-anchor="middle" fill="#007968" font-family="Arial, Helvetica, sans-serif">LM</text>
+<text x="650" y="258.8" font-size="20" font-weight="500" text-anchor="middle" fill="#007968" font-family="Arial, Helvetica, sans-serif">Remainder</text>
+<rect x="795" y="204" width="163" height="70" rx="6" fill="#e9eef3" stroke="none" stroke-width="1.5"/>
+<text x="876.5" y="232.8" font-size="20" font-weight="700" text-anchor="middle" fill="#142f42" font-family="Arial, Helvetica, sans-serif">JK</text>
+<text x="876.5" y="258.8" font-size="20" font-weight="500" text-anchor="middle" fill="#142f42" font-family="Arial, Helvetica, sans-serif">Cleared</text>
+<polyline points="249,239 249,294 652,294" fill="none" stroke="#007968" stroke-linejoin="round" stroke-width="3"/>
+<polyline points="652,294 652,280" fill="none" stroke="#007968" stroke-linejoin="round" stroke-width="3"/>
+<polyline points="646,285 652,274 658,285" fill="#007968" stroke="#007968" stroke-linejoin="round" stroke-width="1"/>
+</g></svg>

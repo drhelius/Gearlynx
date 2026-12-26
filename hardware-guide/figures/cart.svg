@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="373" viewBox="0 0 1100 373" role="img"><title>Addressing a 128 KiB ROM</title>
+<rect x="0" y="0" width="1100" height="373" rx="0" fill="#faf8f0" stroke="none" stroke-width="1.5"/>
+<rect x="0" y="0" width="10" height="373" rx="0" fill="#007968" stroke="none" stroke-width="1.5"/>
+<text x="36" y="41" font-size="25" font-weight="700" text-anchor="start" fill="#142f42" font-family="Arial, Helvetica, sans-serif">Addressing a 128 KiB ROM</text>
+<polyline points="36,60 1068,60" fill="none" stroke="#b4c6c6" stroke-linejoin="round" stroke-width="1"/>
+<g transform="scale(1.1)"><rect x="32" y="90" width="202" height="79" rx="6" fill="#dae9fa" stroke="none" stroke-width="1.5"/>
+<text x="133" y="123.30000000000001" font-size="20" font-weight="700" text-anchor="middle" fill="#225779" font-family="Arial, Helvetica, sans-serif">Page bit</text>
+<text x="133" y="149.3" font-size="20" font-weight="500" text-anchor="middle" fill="#225779" font-family="Arial, Helvetica, sans-serif">Address strobe</text>
+<polyline points="234,129 276,129" fill="none" stroke="#007968" stroke-linejoin="round" stroke-width="3"/>
+<polyline points="271,123 282,129 271,135" fill="#007968" stroke="#007968" stroke-linejoin="round" stroke-width="1"/>
+<rect x="282" y="90" width="231" height="79" rx="6" fill="#c5eee5" stroke="none" stroke-width="1.5"/>
+<text x="397.5" y="123.30000000000001" font-size="20" font-weight="700" text-anchor="middle" fill="#007968" font-family="Arial, Helvetica, sans-serif">8-bit shifter</text>
+<text x="397.5" y="149.3" font-size="20" font-weight="500" text-anchor="middle" fill="#007968" font-family="Arial, Helvetica, sans-serif">All 8 bits used</text>
+<polyline points="513,129 601,129" fill="none" stroke="#007968" stroke-linejoin="round" stroke-width="3"/>
+<polyline points="596,123 607,129 596,135" fill="#007968" stroke="#007968" stroke-linejoin="round" stroke-width="1"/>
+<rect x="607" y="90" width="128" height="79" rx="6" fill="#fde2ce" stroke="none" stroke-width="1.5"/>
+<text x="671" y="135.96" font-size="19" font-weight="700" text-anchor="middle" fill="#ac461d" font-family="Arial, Helvetica, sans-serif">A16–A9</text>
+<polyline points="735,129 784,129" fill="none" stroke="#007968" stroke-linejoin="round" stroke-width="3"/>
+<polyline points="779,123 790,129 779,135" fill="#007968" stroke="#007968" stroke-linejoin="round" stroke-width="1"/>
+<rect x="32" y="215" width="202" height="79" rx="6" fill="#dae9fa" stroke="none" stroke-width="1.5"/>
+<text x="133" y="248.3" font-size="20" font-weight="700" text-anchor="middle" fill="#225779" font-family="Arial, Helvetica, sans-serif">Data strobes</text>
+<text x="133" y="274.3" font-size="20" font-weight="500" text-anchor="middle" fill="#225779" font-family="Arial, Helvetica, sans-serif">RCART0 or 1</text>
+<polyline points="234,254 276,254" fill="none" stroke="#007968" stroke-linejoin="round" stroke-width="3"/>
+<polyline points="271,248 282,254 271,260" fill="#007968" stroke="#007968" stroke-linejoin="round" stroke-width="1"/>
+<rect x="282" y="215" width="231" height="79" rx="6" fill="#c5eee5" stroke="none" stroke-width="1.5"/>
+<text x="397.5" y="248.3" font-size="20" font-weight="700" text-anchor="middle" fill="#007968" font-family="Arial, Helvetica, sans-serif">11-bit counter</text>
+<text x="397.5" y="274.3" font-size="20" font-weight="500" text-anchor="middle" fill="#007968" font-family="Arial, Helvetica, sans-serif">Low 9 bits used</text>
+<polyline points="513,254 601,254" fill="none" stroke="#007968" stroke-linejoin="round" stroke-width="3"/>
+<polyline points="596,248 607,254 596,260" fill="#007968" stroke="#007968" stroke-linejoin="round" stroke-width="1"/>
+<rect x="607" y="215" width="128" height="79" rx="6" fill="#fde2ce" stroke="none" stroke-width="1.5"/>
+<text x="671" y="260.96" font-size="19" font-weight="700" text-anchor="middle" fill="#ac461d" font-family="Arial, Helvetica, sans-serif">A8–A0</text>
+<polyline points="735,254 784,254" fill="none" stroke="#007968" stroke-linejoin="round" stroke-width="3"/>
+<polyline points="779,248 790,254 779,260" fill="#007968" stroke="#007968" stroke-linejoin="round" stroke-width="1"/>
+<rect x="790" y="90" width="179" height="204" rx="6" fill="#142f42" stroke="none" stroke-width="1.5"/>
+<text x="879.5" y="159.8" font-size="20" font-weight="700" text-anchor="middle" fill="#ffffff" font-family="Arial, Helvetica, sans-serif">ROM</text>
+<text x="879.5" y="185.8" font-size="20" font-weight="500" text-anchor="middle" fill="#ffffff" font-family="Arial, Helvetica, sans-serif">256 pages</text>
+<text x="879.5" y="211.8" font-size="20" font-weight="500" text-anchor="middle" fill="#ffffff" font-family="Arial, Helvetica, sans-serif">512 bytes</text>
+<text x="879.5" y="237.8" font-size="20" font-weight="500" text-anchor="middle" fill="#ffffff" font-family="Arial, Helvetica, sans-serif">per page</text>
+<polyline points="256,129 256,193 397,193" fill="none" stroke="#225779" stroke-linejoin="round" stroke-width="3"/>
+<polyline points="397,193 397,209" fill="none" stroke="#225779" stroke-linejoin="round" stroke-width="3"/>
+<polyline points="403,204 397,215 391,204" fill="#225779" stroke="#225779" stroke-linejoin="round" stroke-width="1"/>
+<text x="413" y="199" font-size="16" font-weight="500" text-anchor="start" fill="#225779" font-family="Arial, Helvetica, sans-serif">Reset while strobe high</text>
+<text x="500" y="324" font-size="19" font-weight="600" text-anchor="middle" fill="#536877" font-family="Menlo, monospace">Page $A6    ×    $0200    +    offset $01FC    =    $14DFC</text>
+</g></svg>

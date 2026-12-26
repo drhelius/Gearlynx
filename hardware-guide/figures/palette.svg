@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="357" viewBox="0 0 1100 357" role="img"><title>Two pens in one byte</title>
+<rect x="0" y="0" width="1100" height="357" rx="0" fill="#faf8f0" stroke="none" stroke-width="1.5"/>
+<rect x="0" y="0" width="10" height="357" rx="0" fill="#007968" stroke="none" stroke-width="1.5"/>
+<text x="36" y="41" font-size="25" font-weight="700" text-anchor="start" fill="#142f42" font-family="Arial, Helvetica, sans-serif">Two pens in one byte</text>
+<polyline points="36,60 1068,60" fill="none" stroke="#b4c6c6" stroke-linejoin="round" stroke-width="1"/>
+<g transform="scale(1.1)"><rect x="33" y="136" width="157" height="91" rx="6" fill="#142f42" stroke="none" stroke-width="1.5"/>
+<text x="111.5" y="175.3" font-size="20" font-weight="700" text-anchor="middle" fill="#ffffff" font-family="Arial, Helvetica, sans-serif">RAM</text>
+<text x="111.5" y="201.3" font-size="20" font-weight="500" text-anchor="middle" fill="#ffffff" font-family="Arial, Helvetica, sans-serif">$932A</text>
+<rect x="190" y="136" width="52" height="91" rx="6" fill="#fde2ce" stroke="none" stroke-width="1.5"/>
+<text x="216" y="191.36" font-size="29" font-weight="700" text-anchor="middle" fill="#ac461d" font-family="Arial, Helvetica, sans-serif">3</text>
+<rect x="242" y="136" width="52" height="91" rx="6" fill="#c5eee5" stroke="none" stroke-width="1.5"/>
+<text x="268" y="191.36" font-size="29" font-weight="700" text-anchor="middle" fill="#007968" font-family="Arial, Helvetica, sans-serif">C</text>
+<polyline points="216,136 216,114" fill="none" stroke="#ac461d" stroke-linejoin="round" stroke-width="3"/>
+<polyline points="216,114 351,114" fill="none" stroke="#ac461d" stroke-linejoin="round" stroke-width="3"/>
+<polyline points="346,108 357,114 346,120" fill="#ac461d" stroke="#ac461d" stroke-linejoin="round" stroke-width="1"/>
+<polyline points="268,227 268,254" fill="none" stroke="#007968" stroke-linejoin="round" stroke-width="3"/>
+<polyline points="268,254 351,254" fill="none" stroke="#007968" stroke-linejoin="round" stroke-width="3"/>
+<polyline points="346,248 357,254 346,260" fill="#007968" stroke="#007968" stroke-linejoin="round" stroke-width="1"/>
+<rect x="357" y="79" width="201" height="72" rx="6" fill="#fde2ce" stroke="none" stroke-width="1.5"/>
+<text x="457.5" y="108.96000000000001" font-size="19" font-weight="700" text-anchor="middle" fill="#ac461d" font-family="Arial, Helvetica, sans-serif">$FDA3    08</text>
+<text x="457.5" y="133.96" font-size="19" font-weight="500" text-anchor="middle" fill="#ac461d" font-family="Arial, Helvetica, sans-serif">$FDB3    2F</text>
+<polyline points="558,115 602,115" fill="none" stroke="#ac461d" stroke-linejoin="round" stroke-width="3"/>
+<polyline points="597,109 608,115 597,121" fill="#ac461d" stroke="#ac461d" stroke-linejoin="round" stroke-width="1"/>
+<text x="636" y="95" font-size="16" font-weight="500" text-anchor="middle" fill="#142f42" font-family="Arial, Helvetica, sans-serif">R</text>
+<rect x="615" y="103" width="42" height="49" rx="0" fill="#e9eef3" stroke="none" stroke-width="1.5"/>
+<rect x="615" y="104" width="42" height="48" rx="0" fill="#cb3e2f" stroke="none" stroke-width="1.5"/>
+<text x="636" y="173" font-size="16" font-weight="500" text-anchor="middle" fill="#142f42" font-family="Arial, Helvetica, sans-serif">15</text>
+<text x="693" y="95" font-size="16" font-weight="500" text-anchor="middle" fill="#142f42" font-family="Arial, Helvetica, sans-serif">G</text>
+<rect x="672" y="103" width="42" height="49" rx="0" fill="#e9eef3" stroke="none" stroke-width="1.5"/>
+<rect x="672" y="126.4" width="42" height="25.6" rx="0" fill="#00885a" stroke="none" stroke-width="1.5"/>
+<text x="693" y="173" font-size="16" font-weight="500" text-anchor="middle" fill="#142f42" font-family="Arial, Helvetica, sans-serif">8</text>
+<text x="750" y="95" font-size="16" font-weight="500" text-anchor="middle" fill="#142f42" font-family="Arial, Helvetica, sans-serif">B</text>
+<rect x="729" y="103" width="42" height="49" rx="0" fill="#e9eef3" stroke="none" stroke-width="1.5"/>
+<rect x="729" y="145.6" width="42" height="6.4" rx="0" fill="#3472be" stroke="none" stroke-width="1.5"/>
+<text x="750" y="173" font-size="16" font-weight="500" text-anchor="middle" fill="#142f42" font-family="Arial, Helvetica, sans-serif">2</text>
+<polyline points="789,115 839,115" fill="none" stroke="#ac461d" stroke-linejoin="round" stroke-width="3"/>
+<polyline points="834,109 845,115 834,121" fill="#ac461d" stroke="#ac461d" stroke-linejoin="round" stroke-width="1"/>
+<rect x="845" y="79" width="112" height="72" rx="4" fill="#ff8822" stroke="#142f42" stroke-width="1.5"/>
+<text x="901" y="173" font-size="17" font-weight="500" text-anchor="middle" fill="#142f42" font-family="Arial, Helvetica, sans-serif">x = 20</text>
+<rect x="357" y="218" width="201" height="72" rx="6" fill="#c5eee5" stroke="none" stroke-width="1.5"/>
+<text x="457.5" y="247.95999999999998" font-size="19" font-weight="700" text-anchor="middle" fill="#007968" font-family="Arial, Helvetica, sans-serif">$FDAC    0C</text>
+<text x="457.5" y="272.96" font-size="19" font-weight="500" text-anchor="middle" fill="#007968" font-family="Arial, Helvetica, sans-serif">$FDBC    E1</text>
+<polyline points="558,254 602,254" fill="none" stroke="#007968" stroke-linejoin="round" stroke-width="3"/>
+<polyline points="597,248 608,254 597,260" fill="#007968" stroke="#007968" stroke-linejoin="round" stroke-width="1"/>
+<text x="636" y="234" font-size="16" font-weight="500" text-anchor="middle" fill="#142f42" font-family="Arial, Helvetica, sans-serif">R</text>
+<rect x="615" y="242" width="42" height="49" rx="0" fill="#e9eef3" stroke="none" stroke-width="1.5"/>
+<rect x="615" y="287.8" width="42" height="3.2" rx="0" fill="#cb3e2f" stroke="none" stroke-width="1.5"/>
+<text x="636" y="312" font-size="16" font-weight="500" text-anchor="middle" fill="#142f42" font-family="Arial, Helvetica, sans-serif">1</text>
+<text x="693" y="234" font-size="16" font-weight="500" text-anchor="middle" fill="#142f42" font-family="Arial, Helvetica, sans-serif">G</text>
+<rect x="672" y="242" width="42" height="49" rx="0" fill="#e9eef3" stroke="none" stroke-width="1.5"/>
+<rect x="672" y="252.6" width="42" height="38.400000000000006" rx="0" fill="#00885a" stroke="none" stroke-width="1.5"/>
+<text x="693" y="312" font-size="16" font-weight="500" text-anchor="middle" fill="#142f42" font-family="Arial, Helvetica, sans-serif">12</text>
+<text x="750" y="234" font-size="16" font-weight="500" text-anchor="middle" fill="#142f42" font-family="Arial, Helvetica, sans-serif">B</text>
+<rect x="729" y="242" width="42" height="49" rx="0" fill="#e9eef3" stroke="none" stroke-width="1.5"/>
+<rect x="729" y="246.2" width="42" height="44.800000000000004" rx="0" fill="#3472be" stroke="none" stroke-width="1.5"/>
+<text x="750" y="312" font-size="16" font-weight="500" text-anchor="middle" fill="#142f42" font-family="Arial, Helvetica, sans-serif">14</text>
+<polyline points="789,254 839,254" fill="none" stroke="#007968" stroke-linejoin="round" stroke-width="3"/>
+<polyline points="834,248 845,254 834,260" fill="#007968" stroke="#007968" stroke-linejoin="round" stroke-width="1"/>
+<rect x="845" y="218" width="112" height="72" rx="4" fill="#11ccee" stroke="#142f42" stroke-width="1.5"/>
+<text x="901" y="312" font-size="17" font-weight="500" text-anchor="middle" fill="#142f42" font-family="Arial, Helvetica, sans-serif">x = 21</text>
+</g></svg>

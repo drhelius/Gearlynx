@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="386" viewBox="0 0 1100 386" role="img"><title>One of four sound channels</title>
+<rect x="0" y="0" width="1100" height="386" rx="0" fill="#faf8f0" stroke="none" stroke-width="1.5"/>
+<rect x="0" y="0" width="10" height="386" rx="0" fill="#007968" stroke="none" stroke-width="1.5"/>
+<text x="36" y="41" font-size="25" font-weight="700" text-anchor="start" fill="#142f42" font-family="Arial, Helvetica, sans-serif">One of four sound channels</text>
+<polyline points="36,60 1068,60" fill="none" stroke="#b4c6c6" stroke-linejoin="round" stroke-width="1"/>
+<g transform="scale(1.1)"><rect x="33" y="131" width="148" height="65" rx="6" fill="#c5eee5" stroke="none" stroke-width="1.5"/>
+<text x="107" y="169.96" font-size="19" font-weight="700" text-anchor="middle" fill="#007968" font-family="Arial, Helvetica, sans-serif">Timer</text>
+<rect x="230" y="131" width="173" height="65" rx="6" fill="#c5eee5" stroke="none" stroke-width="1.5"/>
+<text x="316.5" y="169.96" font-size="19" font-weight="700" text-anchor="middle" fill="#007968" font-family="Arial, Helvetica, sans-serif">12-bit shifter</text>
+<rect x="460" y="131" width="147" height="65" rx="6" fill="#c5eee5" stroke="none" stroke-width="1.5"/>
+<text x="533.5" y="169.96" font-size="19" font-weight="700" text-anchor="middle" fill="#007968" font-family="Arial, Helvetica, sans-serif">± volume</text>
+<rect x="672" y="131" width="143" height="65" rx="6" fill="#142f42" stroke="none" stroke-width="1.5"/>
+<text x="743.5" y="169.96" font-size="19" font-weight="700" text-anchor="middle" fill="#ffffff" font-family="Arial, Helvetica, sans-serif">Output</text>
+<rect x="862" y="131" width="104" height="65" rx="6" fill="#c5eee5" stroke="none" stroke-width="1.5"/>
+<text x="914" y="169.96" font-size="19" font-weight="700" text-anchor="middle" fill="#007968" font-family="Arial, Helvetica, sans-serif">Mixer</text>
+<polyline points="181,164 224,164" fill="none" stroke="#007968" stroke-linejoin="round" stroke-width="3"/>
+<polyline points="219,158 230,164 219,170" fill="#007968" stroke="#007968" stroke-linejoin="round" stroke-width="1"/>
+<polyline points="403,164 454,164" fill="none" stroke="#007968" stroke-linejoin="round" stroke-width="3"/>
+<polyline points="449,158 460,164 449,170" fill="#007968" stroke="#007968" stroke-linejoin="round" stroke-width="1"/>
+<polyline points="607,164 666,164" fill="none" stroke="#007968" stroke-linejoin="round" stroke-width="3"/>
+<polyline points="661,158 672,164 661,170" fill="#007968" stroke="#007968" stroke-linejoin="round" stroke-width="1"/>
+<polyline points="815,164 856,164" fill="none" stroke="#007968" stroke-linejoin="round" stroke-width="3"/>
+<polyline points="851,158 862,164 851,170" fill="#007968" stroke="#007968" stroke-linejoin="round" stroke-width="1"/>
+<text x="434" y="112" font-size="17" font-weight="500" text-anchor="middle" fill="#225779" font-family="Arial, Helvetica, sans-serif">New bit</text>
+<rect x="199" y="247" width="236" height="63" rx="6" fill="#dae9fa" stroke="none" stroke-width="1.5"/>
+<text x="317" y="284.96" font-size="19" font-weight="700" text-anchor="middle" fill="#225779" font-family="Arial, Helvetica, sans-serif">Invert XOR of taps</text>
+<polyline points="368,196 368,241" fill="none" stroke="#225779" stroke-linejoin="round" stroke-width="3"/>
+<polyline points="374,236 368,247 362,236" fill="#225779" stroke="#225779" stroke-linejoin="round" stroke-width="1"/>
+<polyline points="265,247 265,202" fill="none" stroke="#225779" stroke-linejoin="round" stroke-width="3"/>
+<polyline points="259,207 265,196 271,207" fill="#225779" stroke="#225779" stroke-linejoin="round" stroke-width="1"/>
+<rect x="654" y="247" width="180" height="63" rx="6" fill="#fde2ce" stroke="none" stroke-width="1.5"/>
+<text x="744" y="284.96" font-size="19" font-weight="700" text-anchor="middle" fill="#ac461d" font-family="Arial, Helvetica, sans-serif">CPU store</text>
+<polyline points="744,247 744,202" fill="none" stroke="#ac461d" stroke-linejoin="round" stroke-width="3"/>
+<polyline points="738,207 744,196 750,207" fill="#ac461d" stroke="#ac461d" stroke-linejoin="round" stroke-width="1"/>
+<text x="204" y="112" font-size="17" font-weight="500" text-anchor="middle" fill="#536877" font-family="Arial, Helvetica, sans-serif">Borrow</text>
+<text x="746" y="104" font-size="17" font-weight="500" text-anchor="middle" fill="#536877" font-family="Arial, Helvetica, sans-serif">Held level</text>
+</g></svg>

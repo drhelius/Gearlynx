@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="546" viewBox="0 0 1100 546" role="img"><title>The digital system</title>
+<rect x="0" y="0" width="1100" height="546" rx="0" fill="#faf8f0" stroke="none" stroke-width="1.5"/>
+<rect x="0" y="0" width="10" height="546" rx="0" fill="#007968" stroke="none" stroke-width="1.5"/>
+<text x="36" y="41" font-size="25" font-weight="700" text-anchor="start" fill="#142f42" font-family="Arial, Helvetica, sans-serif">The digital system</text>
+<polyline points="36,60 1068,60" fill="none" stroke="#b4c6c6" stroke-linejoin="round" stroke-width="1"/>
+<g transform="scale(1.1)"><rect x="30" y="86" width="206" height="62" rx="6" fill="#dae9fa" stroke="none" stroke-width="1.5"/>
+<text x="133" y="123.8" font-size="20" font-weight="700" text-anchor="middle" fill="#225779" font-family="Arial, Helvetica, sans-serif">16 MHz crystal</text>
+<rect x="30" y="177" width="206" height="62" rx="6" fill="#dae9fa" stroke="none" stroke-width="1.5"/>
+<text x="133" y="214.8" font-size="20" font-weight="700" text-anchor="middle" fill="#225779" font-family="Arial, Helvetica, sans-serif">LCD drivers</text>
+<rect x="30" y="268" width="206" height="62" rx="6" fill="#dae9fa" stroke="none" stroke-width="1.5"/>
+<text x="133" y="305.8" font-size="20" font-weight="700" text-anchor="middle" fill="#225779" font-family="Arial, Helvetica, sans-serif">Audio circuits</text>
+<rect x="30" y="359" width="206" height="62" rx="6" fill="#dae9fa" stroke="none" stroke-width="1.5"/>
+<text x="133" y="396.8" font-size="20" font-weight="700" text-anchor="middle" fill="#225779" font-family="Arial, Helvetica, sans-serif">ComLynx</text>
+<rect x="304" y="85" width="302" height="169" rx="6" fill="#142f42" stroke="none" stroke-width="1.5"/>
+<text x="455" y="136.14" font-size="21" font-weight="700" text-anchor="middle" fill="#ffffff" font-family="Arial, Helvetica, sans-serif">MIKEY</text>
+<text x="455" y="163.14" font-size="21" font-weight="500" text-anchor="middle" fill="#ffffff" font-family="Arial, Helvetica, sans-serif">CPU and boot ROM</text>
+<text x="455" y="190.14" font-size="21" font-weight="500" text-anchor="middle" fill="#ffffff" font-family="Arial, Helvetica, sans-serif">Timers and display</text>
+<text x="455" y="217.14" font-size="21" font-weight="500" text-anchor="middle" fill="#ffffff" font-family="Arial, Helvetica, sans-serif">Sound and serial port</text>
+<rect x="304" y="309" width="302" height="161" rx="6" fill="#007968" stroke="none" stroke-width="1.5"/>
+<text x="455" y="369.64" font-size="21" font-weight="700" text-anchor="middle" fill="#ffffff" font-family="Arial, Helvetica, sans-serif">SUZY</text>
+<text x="455" y="396.64" font-size="21" font-weight="500" text-anchor="middle" fill="#ffffff" font-family="Arial, Helvetica, sans-serif">Drawing and arithmetic</text>
+<text x="455" y="423.64" font-size="21" font-weight="500" text-anchor="middle" fill="#ffffff" font-family="Arial, Helvetica, sans-serif">Controls and data port</text>
+<polyline points="236,117 298,117" fill="none" stroke="#007968" stroke-linejoin="round" stroke-width="3"/>
+<polyline points="293,111 304,117 293,123" fill="#007968" stroke="#007968" stroke-linejoin="round" stroke-width="1"/>
+<polyline points="304,207 242,207" fill="none" stroke="#007968" stroke-linejoin="round" stroke-width="3"/>
+<polyline points="247,213 236,207 247,201" fill="#007968" stroke="#007968" stroke-linejoin="round" stroke-width="1"/>
+<polyline points="304,228 270,228 270,299" fill="none" stroke="#007968" stroke-linejoin="round" stroke-width="3"/>
+<polyline points="270,299 242,299" fill="none" stroke="#007968" stroke-linejoin="round" stroke-width="3"/>
+<polyline points="247,305 236,299 247,293" fill="#007968" stroke="#007968" stroke-linejoin="round" stroke-width="1"/>
+<polyline points="304,244 287,244 287,390" fill="none" stroke="#007968" stroke-linejoin="round" stroke-width="3"/>
+<polyline points="287,390 242,390" fill="none" stroke="#007968" stroke-linejoin="round" stroke-width="3"/>
+<polyline points="247,396 236,390 247,384" fill="#007968" stroke="#007968" stroke-linejoin="round" stroke-width="1"/>
+<polyline points="287,244 298,244" fill="none" stroke="#007968" stroke-linejoin="round" stroke-width="3"/>
+<polyline points="293,238 304,244 293,250" fill="#007968" stroke="#007968" stroke-linejoin="round" stroke-width="1"/>
+<rect x="768" y="85" width="202" height="112" rx="6" fill="#c5eee5" stroke="none" stroke-width="1.5"/>
+<text x="869" y="121.80000000000001" font-size="20" font-weight="700" text-anchor="middle" fill="#007968" font-family="Arial, Helvetica, sans-serif">64 KiB DRAM</text>
+<text x="869" y="147.8" font-size="20" font-weight="500" text-anchor="middle" fill="#007968" font-family="Arial, Helvetica, sans-serif">64K × 4</text>
+<text x="869" y="173.8" font-size="20" font-weight="500" text-anchor="middle" fill="#007968" font-family="Arial, Helvetica, sans-serif">64K × 4</text>
+<rect x="768" y="263" width="202" height="85" rx="6" fill="#fde2ce" stroke="none" stroke-width="1.5"/>
+<text x="869" y="299.3" font-size="20" font-weight="700" text-anchor="middle" fill="#ac461d" font-family="Arial, Helvetica, sans-serif">Cartridge</text>
+<text x="869" y="325.3" font-size="20" font-weight="500" text-anchor="middle" fill="#ac461d" font-family="Arial, Helvetica, sans-serif">and counters</text>
+<rect x="768" y="395" width="202" height="65" rx="6" fill="#fde2ce" stroke="none" stroke-width="1.5"/>
+<text x="869" y="434.3" font-size="20" font-weight="700" text-anchor="middle" fill="#ac461d" font-family="Arial, Helvetica, sans-serif">Buttons</text>
+<polyline points="672,136 672,368" fill="none" stroke="#142f42" stroke-linejoin="round" stroke-width="8"/>
+<polyline points="672,136 612,136" fill="none" stroke="#142f42" stroke-linejoin="round" stroke-width="3"/>
+<polyline points="617,142 606,136 617,130" fill="#142f42" stroke="#142f42" stroke-linejoin="round" stroke-width="1"/>
+<polyline points="606,136 666,136" fill="none" stroke="#142f42" stroke-linejoin="round" stroke-width="3"/>
+<polyline points="661,130 672,136 661,142" fill="#142f42" stroke="#142f42" stroke-linejoin="round" stroke-width="1"/>
+<polyline points="672,368 612,368" fill="none" stroke="#142f42" stroke-linejoin="round" stroke-width="3"/>
+<polyline points="617,374 606,368 617,362" fill="#142f42" stroke="#142f42" stroke-linejoin="round" stroke-width="1"/>
+<polyline points="606,368 666,368" fill="none" stroke="#142f42" stroke-linejoin="round" stroke-width="3"/>
+<polyline points="661,362 672,368 661,374" fill="#142f42" stroke="#142f42" stroke-linejoin="round" stroke-width="1"/>
+<polyline points="672,136 762,136" fill="none" stroke="#142f42" stroke-linejoin="round" stroke-width="3"/>
+<polyline points="757,130 768,136 757,142" fill="#142f42" stroke="#142f42" stroke-linejoin="round" stroke-width="1"/>
+<polyline points="768,136 678,136" fill="none" stroke="#142f42" stroke-linejoin="round" stroke-width="3"/>
+<polyline points="683,142 672,136 683,130" fill="#142f42" stroke="#142f42" stroke-linejoin="round" stroke-width="1"/>
+<text x="700" y="107" font-size="17" font-weight="700" text-anchor="middle" fill="#142f42" font-family="Arial, Helvetica, sans-serif">Bus</text>
+<rect x="666" y="211" width="12" height="14" rx="0" fill="#faf8f0" stroke="none" stroke-width="1.5"/>
+<rect x="666" y="271" width="12" height="14" rx="0" fill="#faf8f0" stroke="none" stroke-width="1.5"/>
+<polyline points="606,218 721,218 721,283" fill="none" stroke="#ac461d" stroke-linejoin="round" stroke-width="3"/>
+<polyline points="721,283 762,283" fill="none" stroke="#ac461d" stroke-linejoin="round" stroke-width="3"/>
+<polyline points="757,277 768,283 757,289" fill="#ac461d" stroke="#ac461d" stroke-linejoin="round" stroke-width="1"/>
+<polyline points="606,325 638,325 638,278 701,278 701,325" fill="none" stroke="#ac461d" stroke-linejoin="round" stroke-width="3"/>
+<polyline points="701,325 762,325" fill="none" stroke="#ac461d" stroke-linejoin="round" stroke-width="3"/>
+<polyline points="757,319 768,325 757,331" fill="#ac461d" stroke="#ac461d" stroke-linejoin="round" stroke-width="1"/>
+<polyline points="625,325 612,325" fill="none" stroke="#ac461d" stroke-linejoin="round" stroke-width="3"/>
+<polyline points="617,331 606,325 617,319" fill="#ac461d" stroke="#ac461d" stroke-linejoin="round" stroke-width="1"/>
+<polyline points="768,428 612,428" fill="none" stroke="#ac461d" stroke-linejoin="round" stroke-width="3"/>
+<polyline points="617,434 606,428 617,422" fill="#ac461d" stroke="#ac461d" stroke-linejoin="round" stroke-width="1"/>
+<polyline points="437,254 437,303" fill="none" stroke="#007968" stroke-linejoin="round" stroke-width="3"/>
+<polyline points="443,298 437,309 431,298" fill="#007968" stroke="#007968" stroke-linejoin="round" stroke-width="1"/>
+<polyline points="474,309 474,260" fill="none" stroke="#007968" stroke-linejoin="round" stroke-width="3"/>
+<polyline points="468,265 474,254 480,265" fill="#007968" stroke="#007968" stroke-linejoin="round" stroke-width="1"/>
+<text x="496" y="288" font-size="17" font-weight="500" text-anchor="start" fill="#007968" font-family="Arial, Helvetica, sans-serif">Grant</text>
+<text x="418" y="288" font-size="17" font-weight="500" text-anchor="end" fill="#007968" font-family="Arial, Helvetica, sans-serif">Request</text>
+</g></svg>

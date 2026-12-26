@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="365" viewBox="0 0 1100 365" role="img"><title>One visible line    /    2,544 ticks</title>
+<rect x="0" y="0" width="1100" height="365" rx="0" fill="#faf8f0" stroke="none" stroke-width="1.5"/>
+<rect x="0" y="0" width="10" height="365" rx="0" fill="#007968" stroke="none" stroke-width="1.5"/>
+<text x="36" y="41" font-size="25" font-weight="700" text-anchor="start" fill="#142f42" font-family="Arial, Helvetica, sans-serif">One visible line    /    2,544 ticks</text>
+<polyline points="36,60 1068,60" fill="none" stroke="#b4c6c6" stroke-linejoin="round" stroke-width="1"/>
+<g transform="scale(1.1)"><text x="32" y="94" font-size="17" font-weight="600" text-anchor="start" fill="#536877" font-family="Arial, Helvetica, sans-serif">Ticks</text>
+<text x="150" y="94" font-size="17" font-weight="500" text-anchor="middle" fill="#536877" font-family="Arial, Helvetica, sans-serif">0</text>
+<polyline points="150,105 150,306" fill="none" stroke="#b4c6c6" stroke-linejoin="round" stroke-width="1"/>
+<text x="346.2264150943396" y="94" font-size="17" font-weight="500" text-anchor="middle" fill="#536877" font-family="Arial, Helvetica, sans-serif">624</text>
+<polyline points="346.2264150943396,105 346.2264150943396,306" fill="none" stroke="#b4c6c6" stroke-linejoin="round" stroke-width="1"/>
+<text x="547.4842767295597" y="94" font-size="17" font-weight="500" text-anchor="middle" fill="#536877" font-family="Arial, Helvetica, sans-serif">1,264</text>
+<polyline points="547.4842767295597,105 547.4842767295597,306" fill="none" stroke="#b4c6c6" stroke-linejoin="round" stroke-width="1"/>
+<text x="748.7421383647799" y="94" font-size="17" font-weight="500" text-anchor="middle" fill="#536877" font-family="Arial, Helvetica, sans-serif">1,904</text>
+<polyline points="748.7421383647799,105 748.7421383647799,306" fill="none" stroke="#b4c6c6" stroke-linejoin="round" stroke-width="1"/>
+<text x="950" y="94" font-size="17" font-weight="500" text-anchor="middle" fill="#536877" font-family="Arial, Helvetica, sans-serif">2,544</text>
+<polyline points="950,105 950,306" fill="none" stroke="#b4c6c6" stroke-linejoin="round" stroke-width="1"/>
+<text x="32" y="142" font-size="17" font-weight="600" text-anchor="start" fill="#536877" font-family="Arial, Helvetica, sans-serif">Transfer</text>
+<text x="32" y="206" font-size="17" font-weight="600" text-anchor="start" fill="#536877" font-family="Arial, Helvetica, sans-serif">Driver</text>
+<text x="32" y="270" font-size="17" font-weight="600" text-anchor="start" fill="#536877" font-family="Arial, Helvetica, sans-serif">Pens</text>
+<rect x="151" y="113" width="194.2264150943396" height="43" rx="6" fill="#e9eef3" stroke="none" stroke-width="1.5"/>
+<text x="248.1132075471698" y="140.96" font-size="19" font-weight="700" text-anchor="middle" fill="#142f42" font-family="Arial, Helvetica, sans-serif">39 µs gap</text>
+<rect x="347.2264150943396" y="113" width="602.7735849056604" height="43" rx="6" fill="#c5eee5" stroke="none" stroke-width="1.5"/>
+<text x="648.6132075471698" y="141.3" font-size="20" font-weight="700" text-anchor="middle" fill="#007968" font-family="Arial, Helvetica, sans-serif">120 µs active</text>
+<rect x="347.2264150943396" y="178" width="199.25786163522014" height="44" rx="6" fill="#dae9fa" stroke="none" stroke-width="1.5"/>
+<text x="446.85534591194966" y="206.8" font-size="20" font-weight="700" text-anchor="middle" fill="#225779" font-family="Arial, Helvetica, sans-serif">CLK1</text>
+<rect x="548.4842767295597" y="178" width="199.25786163522014" height="44" rx="6" fill="#dae9fa" stroke="none" stroke-width="1.5"/>
+<text x="648.1132075471698" y="206.8" font-size="20" font-weight="700" text-anchor="middle" fill="#225779" font-family="Arial, Helvetica, sans-serif">CLK2</text>
+<rect x="749.7421383647799" y="178" width="199.25786163522014" height="44" rx="6" fill="#dae9fa" stroke="none" stroke-width="1.5"/>
+<text x="849.3710691823899" y="206.8" font-size="20" font-weight="700" text-anchor="middle" fill="#225779" font-family="Arial, Helvetica, sans-serif">CLK3</text>
+<rect x="347.2264150943396" y="242" width="58.37735849056604" height="44" rx="6" fill="#c5eee5" stroke="none" stroke-width="1.5"/>
+<text x="376.4150943396226" y="270.12" font-size="18" font-weight="700" text-anchor="middle" fill="#007968" font-family="Arial, Helvetica, sans-serif">G0</text>
+<rect x="407.60377358490564" y="242" width="58.37735849056604" height="44" rx="6" fill="#fde2ce" stroke="none" stroke-width="1.5"/>
+<text x="436.79245283018867" y="270.12" font-size="18" font-weight="700" text-anchor="middle" fill="#ac461d" font-family="Arial, Helvetica, sans-serif">G1</text>
+<rect x="467.9811320754717" y="242" width="58.37735849056604" height="44" rx="6" fill="#c5eee5" stroke="none" stroke-width="1.5"/>
+<text x="497.1698113207547" y="270.12" font-size="18" font-weight="700" text-anchor="middle" fill="#007968" font-family="Arial, Helvetica, sans-serif">G2</text>
+<rect x="528.3584905660377" y="242" width="58.37735849056604" height="44" rx="6" fill="#fde2ce" stroke="none" stroke-width="1.5"/>
+<text x="557.5471698113207" y="270.12" font-size="18" font-weight="700" text-anchor="middle" fill="#ac461d" font-family="Arial, Helvetica, sans-serif">G3</text>
+<rect x="588.7358490566038" y="242" width="58.37735849056604" height="44" rx="6" fill="#c5eee5" stroke="none" stroke-width="1.5"/>
+<text x="617.9245283018868" y="270.12" font-size="18" font-weight="700" text-anchor="middle" fill="#007968" font-family="Arial, Helvetica, sans-serif">G4</text>
+<rect x="649.1132075471698" y="242" width="58.37735849056604" height="44" rx="6" fill="#fde2ce" stroke="none" stroke-width="1.5"/>
+<text x="678.3018867924528" y="270.12" font-size="18" font-weight="700" text-anchor="middle" fill="#ac461d" font-family="Arial, Helvetica, sans-serif">G5</text>
+<rect x="709.4905660377359" y="242" width="58.37735849056604" height="44" rx="6" fill="#c5eee5" stroke="none" stroke-width="1.5"/>
+<text x="738.6792452830189" y="270.12" font-size="18" font-weight="700" text-anchor="middle" fill="#007968" font-family="Arial, Helvetica, sans-serif">G6</text>
+<rect x="769.8679245283018" y="242" width="58.37735849056604" height="44" rx="6" fill="#fde2ce" stroke="none" stroke-width="1.5"/>
+<text x="799.0566037735848" y="270.12" font-size="18" font-weight="700" text-anchor="middle" fill="#ac461d" font-family="Arial, Helvetica, sans-serif">G7</text>
+<rect x="830.2452830188679" y="242" width="58.37735849056604" height="44" rx="6" fill="#c5eee5" stroke="none" stroke-width="1.5"/>
+<text x="859.4339622641509" y="270.12" font-size="18" font-weight="700" text-anchor="middle" fill="#007968" font-family="Arial, Helvetica, sans-serif">G8</text>
+<rect x="890.622641509434" y="242" width="58.37735849056604" height="44" rx="6" fill="#fde2ce" stroke="none" stroke-width="1.5"/>
+<text x="919.8113207547169" y="270.12" font-size="18" font-weight="700" text-anchor="middle" fill="#ac461d" font-family="Arial, Helvetica, sans-serif">G9</text>
+<text x="649" y="316" font-size="18" font-weight="500" text-anchor="middle" fill="#142f42" font-family="Arial, Helvetica, sans-serif">10 × 16 pixels = 480 component values</text>
+</g></svg>

@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="392" viewBox="0 0 1100 392" role="img"><title>Mikey’s counter connections</title>
+<rect x="0" y="0" width="1100" height="392" rx="0" fill="#faf8f0" stroke="none" stroke-width="1.5"/>
+<rect x="0" y="0" width="10" height="392" rx="0" fill="#007968" stroke="none" stroke-width="1.5"/>
+<text x="36" y="41" font-size="25" font-weight="700" text-anchor="start" fill="#142f42" font-family="Arial, Helvetica, sans-serif">Mikey’s counter connections</text>
+<polyline points="36,60 1068,60" fill="none" stroke="#b4c6c6" stroke-linejoin="round" stroke-width="1"/>
+<g transform="scale(1.1)"><rect x="48" y="89" width="126" height="56" rx="6" fill="#c5eee5" stroke="none" stroke-width="1.5"/>
+<text x="111" y="123.8" font-size="20" font-weight="700" text-anchor="middle" fill="#007968" font-family="Arial, Helvetica, sans-serif">Timer 0</text>
+<polyline points="174,117 246,117" fill="none" stroke="#007968" stroke-linejoin="round" stroke-width="3"/>
+<polyline points="241,111 252,117 241,123" fill="#007968" stroke="#007968" stroke-linejoin="round" stroke-width="1"/>
+<rect x="252" y="89" width="126" height="56" rx="6" fill="#c5eee5" stroke="none" stroke-width="1.5"/>
+<text x="315" y="123.8" font-size="20" font-weight="700" text-anchor="middle" fill="#007968" font-family="Arial, Helvetica, sans-serif">Timer 2</text>
+<polyline points="378,117 450,117" fill="none" stroke="#007968" stroke-linejoin="round" stroke-width="3"/>
+<polyline points="445,111 456,117 445,123" fill="#007968" stroke="#007968" stroke-linejoin="round" stroke-width="1"/>
+<rect x="456" y="89" width="126" height="56" rx="6" fill="#c5eee5" stroke="none" stroke-width="1.5"/>
+<text x="519" y="123.8" font-size="20" font-weight="700" text-anchor="middle" fill="#007968" font-family="Arial, Helvetica, sans-serif">Timer 4</text>
+<rect x="786" y="89" width="146" height="56" rx="6" fill="#e9eef3" stroke="none" stroke-width="1.5"/>
+<text x="859" y="123.8" font-size="20" font-weight="700" text-anchor="middle" fill="#142f42" font-family="Arial, Helvetica, sans-serif">Timer 6</text>
+<text x="860" y="168" font-size="16" font-weight="500" text-anchor="middle" fill="#536877" font-family="Arial, Helvetica, sans-serif">Independent</text>
+<rect x="48" y="188" width="140" height="51" rx="6" fill="#c5eee5" stroke="none" stroke-width="1.5"/>
+<text x="118" y="220.3" font-size="20" font-weight="700" text-anchor="middle" fill="#007968" font-family="Arial, Helvetica, sans-serif">Timer 1</text>
+<rect x="48" y="280" width="140" height="51" rx="6" fill="#dae9fa" stroke="none" stroke-width="1.5"/>
+<text x="118" y="312.3" font-size="20" font-weight="700" text-anchor="middle" fill="#225779" font-family="Arial, Helvetica, sans-serif">Audio 3</text>
+<polyline points="188,214 264,214" fill="none" stroke="#007968" stroke-linejoin="round" stroke-width="3"/>
+<polyline points="259,208 270,214 259,220" fill="#007968" stroke="#007968" stroke-linejoin="round" stroke-width="1"/>
+<polyline points="270,306 194,306" fill="none" stroke="#225779" stroke-linejoin="round" stroke-width="3"/>
+<polyline points="199,312 188,306 199,300" fill="#225779" stroke="#225779" stroke-linejoin="round" stroke-width="1"/>
+<rect x="270" y="188" width="140" height="51" rx="6" fill="#c5eee5" stroke="none" stroke-width="1.5"/>
+<text x="340" y="220.3" font-size="20" font-weight="700" text-anchor="middle" fill="#007968" font-family="Arial, Helvetica, sans-serif">Timer 3</text>
+<rect x="270" y="280" width="140" height="51" rx="6" fill="#dae9fa" stroke="none" stroke-width="1.5"/>
+<text x="340" y="312.3" font-size="20" font-weight="700" text-anchor="middle" fill="#225779" font-family="Arial, Helvetica, sans-serif">Audio 2</text>
+<polyline points="410,214 486,214" fill="none" stroke="#007968" stroke-linejoin="round" stroke-width="3"/>
+<polyline points="481,208 492,214 481,220" fill="#007968" stroke="#007968" stroke-linejoin="round" stroke-width="1"/>
+<polyline points="492,306 416,306" fill="none" stroke="#225779" stroke-linejoin="round" stroke-width="3"/>
+<polyline points="421,312 410,306 421,300" fill="#225779" stroke="#225779" stroke-linejoin="round" stroke-width="1"/>
+<rect x="492" y="188" width="140" height="51" rx="6" fill="#c5eee5" stroke="none" stroke-width="1.5"/>
+<text x="562" y="220.3" font-size="20" font-weight="700" text-anchor="middle" fill="#007968" font-family="Arial, Helvetica, sans-serif">Timer 5</text>
+<rect x="492" y="280" width="140" height="51" rx="6" fill="#dae9fa" stroke="none" stroke-width="1.5"/>
+<text x="562" y="312.3" font-size="20" font-weight="700" text-anchor="middle" fill="#225779" font-family="Arial, Helvetica, sans-serif">Audio 1</text>
+<polyline points="632,214 708,214" fill="none" stroke="#007968" stroke-linejoin="round" stroke-width="3"/>
+<polyline points="703,208 714,214 703,220" fill="#007968" stroke="#007968" stroke-linejoin="round" stroke-width="1"/>
+<polyline points="714,306 638,306" fill="none" stroke="#225779" stroke-linejoin="round" stroke-width="3"/>
+<polyline points="643,312 632,306 643,300" fill="#225779" stroke="#225779" stroke-linejoin="round" stroke-width="1"/>
+<rect x="714" y="188" width="140" height="51" rx="6" fill="#c5eee5" stroke="none" stroke-width="1.5"/>
+<text x="784" y="220.3" font-size="20" font-weight="700" text-anchor="middle" fill="#007968" font-family="Arial, Helvetica, sans-serif">Timer 7</text>
+<rect x="714" y="280" width="140" height="51" rx="6" fill="#dae9fa" stroke="none" stroke-width="1.5"/>
+<text x="784" y="312.3" font-size="20" font-weight="700" text-anchor="middle" fill="#225779" font-family="Arial, Helvetica, sans-serif">Audio 0</text>
+<polyline points="118,280 118,245" fill="none" stroke="#225779" stroke-linejoin="round" stroke-width="3"/>
+<polyline points="112,250 118,239 124,250" fill="#225779" stroke="#225779" stroke-linejoin="round" stroke-width="1"/>
+<polyline points="784,239 784,274" fill="none" stroke="#007968" stroke-linejoin="round" stroke-width="3"/>
+<polyline points="790,269 784,280 778,269" fill="#007968" stroke="#007968" stroke-linejoin="round" stroke-width="1"/>
+</g></svg>

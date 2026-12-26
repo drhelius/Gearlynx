@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="337" viewBox="0 0 1100 337" role="img"><title>Six borrows per period    /    direct output</title>
+<rect x="0" y="0" width="1100" height="337" rx="0" fill="#faf8f0" stroke="none" stroke-width="1.5"/>
+<rect x="0" y="0" width="10" height="337" rx="0" fill="#007968" stroke="none" stroke-width="1.5"/>
+<text x="36" y="41" font-size="25" font-weight="700" text-anchor="start" fill="#142f42" font-family="Arial, Helvetica, sans-serif">Six borrows per period    /    direct output</text>
+<polyline points="36,60 1068,60" fill="none" stroke="#b4c6c6" stroke-linejoin="round" stroke-width="1"/>
+<g transform="scale(1.1)"><polyline points="154,90 154,260" fill="none" stroke="#b4c6c6" stroke-linejoin="round" stroke-width="1.3"/>
+<polyline points="220,90 220,260" fill="none" stroke="#b4c6c6" stroke-linejoin="round" stroke-width="1.3"/>
+<polyline points="286,90 286,260" fill="none" stroke="#b4c6c6" stroke-linejoin="round" stroke-width="1.3"/>
+<polyline points="352,90 352,260" fill="none" stroke="#b4c6c6" stroke-linejoin="round" stroke-width="1.3"/>
+<polyline points="418,90 418,260" fill="none" stroke="#b4c6c6" stroke-linejoin="round" stroke-width="1.3"/>
+<polyline points="484,90 484,260" fill="none" stroke="#b4c6c6" stroke-linejoin="round" stroke-width="1.3"/>
+<polyline points="550,90 550,260" fill="none" stroke="#b4c6c6" stroke-linejoin="round" stroke-width="1.3"/>
+<polyline points="616,90 616,260" fill="none" stroke="#b4c6c6" stroke-linejoin="round" stroke-width="1.3"/>
+<polyline points="682,90 682,260" fill="none" stroke="#b4c6c6" stroke-linejoin="round" stroke-width="1.3"/>
+<polyline points="748,90 748,260" fill="none" stroke="#b4c6c6" stroke-linejoin="round" stroke-width="1.3"/>
+<polyline points="814,90 814,260" fill="none" stroke="#b4c6c6" stroke-linejoin="round" stroke-width="1.3"/>
+<polyline points="880,90 880,260" fill="none" stroke="#b4c6c6" stroke-linejoin="round" stroke-width="1.3"/>
+<polyline points="946,90 946,260" fill="none" stroke="#b4c6c6" stroke-linejoin="round" stroke-width="1.3"/>
+<text x="38" y="109" font-size="17" font-weight="600" text-anchor="start" fill="#536877" font-family="Arial, Helvetica, sans-serif">New bit</text>
+<text x="38" y="157" font-size="17" font-weight="600" text-anchor="start" fill="#536877" font-family="Arial, Helvetica, sans-serif">+V</text>
+<text x="38" y="224" font-size="17" font-weight="600" text-anchor="start" fill="#536877" font-family="Arial, Helvetica, sans-serif">−V</text>
+<text x="187" y="110" font-size="18" font-weight="700" text-anchor="middle" fill="#142f42" font-family="Arial, Helvetica, sans-serif">1</text>
+<text x="253" y="110" font-size="18" font-weight="700" text-anchor="middle" fill="#142f42" font-family="Arial, Helvetica, sans-serif">1</text>
+<text x="319" y="110" font-size="18" font-weight="700" text-anchor="middle" fill="#142f42" font-family="Arial, Helvetica, sans-serif">1</text>
+<text x="385" y="110" font-size="18" font-weight="700" text-anchor="middle" fill="#142f42" font-family="Arial, Helvetica, sans-serif">0</text>
+<text x="451" y="110" font-size="18" font-weight="700" text-anchor="middle" fill="#142f42" font-family="Arial, Helvetica, sans-serif">0</text>
+<text x="517" y="110" font-size="18" font-weight="700" text-anchor="middle" fill="#142f42" font-family="Arial, Helvetica, sans-serif">0</text>
+<text x="583" y="110" font-size="18" font-weight="700" text-anchor="middle" fill="#142f42" font-family="Arial, Helvetica, sans-serif">1</text>
+<text x="649" y="110" font-size="18" font-weight="700" text-anchor="middle" fill="#142f42" font-family="Arial, Helvetica, sans-serif">1</text>
+<text x="715" y="110" font-size="18" font-weight="700" text-anchor="middle" fill="#142f42" font-family="Arial, Helvetica, sans-serif">1</text>
+<text x="781" y="110" font-size="18" font-weight="700" text-anchor="middle" fill="#142f42" font-family="Arial, Helvetica, sans-serif">0</text>
+<text x="847" y="110" font-size="18" font-weight="700" text-anchor="middle" fill="#142f42" font-family="Arial, Helvetica, sans-serif">0</text>
+<text x="913" y="110" font-size="18" font-weight="700" text-anchor="middle" fill="#142f42" font-family="Arial, Helvetica, sans-serif">0</text>
+<polyline points="154,149 220,149 220,149 286,149 286,149 352,149 352,217 418,217 418,217 484,217 484,217 550,217 550,149 616,149 616,149 682,149 682,149 748,149 748,217 814,217 814,217 880,217 880,217 946,217" fill="none" stroke="#007968" stroke-linejoin="round" stroke-width="4"/>
+<polyline points="154,254 550,254" fill="none" stroke="#ac461d" stroke-linejoin="round" stroke-width="2"/>
+<polyline points="154,247 154,261" fill="none" stroke="#ac461d" stroke-linejoin="round" stroke-width="2"/>
+<polyline points="550,247 550,261" fill="none" stroke="#ac461d" stroke-linejoin="round" stroke-width="2"/>
+<text x="352" y="284" font-size="18" font-weight="500" text-anchor="middle" fill="#ac461d" font-family="Arial, Helvetica, sans-serif">One period</text>
+<polyline points="550,254 946,254" fill="none" stroke="#ac461d" stroke-linejoin="round" stroke-width="2"/>
+<polyline points="550,247 550,261" fill="none" stroke="#ac461d" stroke-linejoin="round" stroke-width="2"/>
+<polyline points="946,247 946,261" fill="none" stroke="#ac461d" stroke-linejoin="round" stroke-width="2"/>
+<text x="748" y="284" font-size="18" font-weight="500" text-anchor="middle" fill="#ac461d" font-family="Arial, Helvetica, sans-serif">One period</text>
+</g></svg>

@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="362" viewBox="0 0 1100 362" role="img"><title>Keeping one row open    /    signal order</title>
+<rect x="0" y="0" width="1100" height="362" rx="0" fill="#faf8f0" stroke="none" stroke-width="1.5"/>
+<rect x="0" y="0" width="10" height="362" rx="0" fill="#007968" stroke="none" stroke-width="1.5"/>
+<text x="36" y="41" font-size="25" font-weight="700" text-anchor="start" fill="#142f42" font-family="Arial, Helvetica, sans-serif">Keeping one row open    /    signal order</text>
+<polyline points="36,60 1068,60" fill="none" stroke="#b4c6c6" stroke-linejoin="round" stroke-width="1"/>
+<g transform="scale(1.1)"><text x="34" y="112" font-size="17" font-weight="600" text-anchor="start" fill="#536877" font-family="Arial, Helvetica, sans-serif">Address</text>
+<text x="34" y="173" font-size="17" font-weight="600" text-anchor="start" fill="#536877" font-family="Arial, Helvetica, sans-serif">RAS</text>
+<text x="34" y="247" font-size="17" font-weight="600" text-anchor="start" fill="#536877" font-family="Arial, Helvetica, sans-serif">CAS</text>
+<text x="34" y="302" font-size="17" font-weight="600" text-anchor="start" fill="#536877" font-family="Arial, Helvetica, sans-serif">Data</text>
+<rect x="170" y="84" width="140" height="42" rx="6" fill="#dae9fa" stroke="none" stroke-width="1.5"/>
+<text x="240" y="111.8" font-size="20" font-weight="700" text-anchor="middle" fill="#142f42" font-family="Arial, Helvetica, sans-serif">Row</text>
+<rect x="347" y="84" width="160" height="42" rx="6" fill="#c5eee5" stroke="none" stroke-width="1.5"/>
+<text x="427" y="111.8" font-size="20" font-weight="700" text-anchor="middle" fill="#142f42" font-family="Arial, Helvetica, sans-serif">Column 1</text>
+<rect x="550" y="84" width="160" height="42" rx="6" fill="#c5eee5" stroke="none" stroke-width="1.5"/>
+<text x="630" y="111.8" font-size="20" font-weight="700" text-anchor="middle" fill="#142f42" font-family="Arial, Helvetica, sans-serif">Column 2</text>
+<rect x="755" y="84" width="160" height="42" rx="6" fill="#c5eee5" stroke="none" stroke-width="1.5"/>
+<text x="835" y="111.8" font-size="20" font-weight="700" text-anchor="middle" fill="#142f42" font-family="Arial, Helvetica, sans-serif">Column 3</text>
+<polyline points="136,144 226,144 226,183 932,183 932,144 972,144" fill="none" stroke="#225779" stroke-linejoin="round" stroke-width="4"/>
+<rect x="418" y="270" width="109" height="43" rx="6" fill="#fde2ce" stroke="none" stroke-width="1.5"/>
+<text x="472.5" y="297.62" font-size="18" font-weight="700" text-anchor="middle" fill="#ac461d" font-family="Arial, Helvetica, sans-serif">Byte 1</text>
+<rect x="622" y="270" width="109" height="43" rx="6" fill="#fde2ce" stroke="none" stroke-width="1.5"/>
+<text x="676.5" y="297.62" font-size="18" font-weight="700" text-anchor="middle" fill="#ac461d" font-family="Arial, Helvetica, sans-serif">Byte 2</text>
+<rect x="826" y="270" width="109" height="43" rx="6" fill="#fde2ce" stroke="none" stroke-width="1.5"/>
+<text x="880.5" y="297.62" font-size="18" font-weight="700" text-anchor="middle" fill="#ac461d" font-family="Arial, Helvetica, sans-serif">Byte 3</text>
+<polyline points="136,217 380,217 380,251 479,251 479,217 584,217 584,251 683,251 683,217 788,217 788,251 887,251 887,217 972,217" fill="none" stroke="#007968" stroke-linejoin="round" stroke-width="4"/>
+</g></svg>

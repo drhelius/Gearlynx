@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="351" viewBox="0 0 1100 351" role="img"><title>Interrupt entry with S = $FF</title>
+<rect x="0" y="0" width="1100" height="351" rx="0" fill="#faf8f0" stroke="none" stroke-width="1.5"/>
+<rect x="0" y="0" width="10" height="351" rx="0" fill="#007968" stroke="none" stroke-width="1.5"/>
+<text x="36" y="41" font-size="25" font-weight="700" text-anchor="start" fill="#142f42" font-family="Arial, Helvetica, sans-serif">Interrupt entry with S = $FF</text>
+<polyline points="36,60 1068,60" fill="none" stroke="#b4c6c6" stroke-linejoin="round" stroke-width="1"/>
+<g transform="scale(1.1)"><rect x="34" y="107" width="208" height="65" rx="6" fill="#dae9fa" stroke="none" stroke-width="1.5"/>
+<text x="138" y="146.3" font-size="20" font-weight="700" text-anchor="middle" fill="#225779" font-family="Arial, Helvetica, sans-serif">Next PC   $3456</text>
+<rect x="34" y="210" width="208" height="55" rx="6" fill="#fde2ce" stroke="none" stroke-width="1.5"/>
+<text x="138" y="244.3" font-size="20" font-weight="700" text-anchor="middle" fill="#ac461d" font-family="Arial, Helvetica, sans-serif">Status   $29</text>
+<rect x="350" y="85" width="218" height="54" rx="6" fill="#dae9fa" stroke="none" stroke-width="1.5"/>
+<text x="459" y="118.8" font-size="20" font-weight="700" text-anchor="middle" fill="#225779" font-family="Arial, Helvetica, sans-serif">$01FF      $34</text>
+<polyline points="242,124 344.0366975919583,112.66258915644907" fill="none" stroke="#225779" stroke-linejoin="round" stroke-width="3"/>
+<polyline points="338.4046897621411,107.2514443787816 350,112 339.7298680750393,119.17804919486503" fill="#225779" stroke="#225779" stroke-linejoin="round" stroke-width="1"/>
+<rect x="350" y="148" width="218" height="54" rx="6" fill="#dae9fa" stroke="none" stroke-width="1.5"/>
+<text x="459" y="181.8" font-size="20" font-weight="700" text-anchor="middle" fill="#225779" font-family="Arial, Helvetica, sans-serif">$01FE      $56</text>
+<polyline points="242,153 344.1207407077519,173.80237310713466" fill="none" stroke="#225779" stroke-linejoin="round" stroke-width="3"/>
+<polyline points="340.41898485707713,166.9250914041654 350,175 338.02373107134645,178.6836099886616" fill="#225779" stroke="#225779" stroke-linejoin="round" stroke-width="1"/>
+<rect x="350" y="211" width="218" height="54" rx="6" fill="#fde2ce" stroke="none" stroke-width="1.5"/>
+<text x="459" y="244.8" font-size="20" font-weight="700" text-anchor="middle" fill="#ac461d" font-family="Arial, Helvetica, sans-serif">$01FD      $29</text>
+<polyline points="242,238 344,238" fill="none" stroke="#ac461d" stroke-linejoin="round" stroke-width="3"/>
+<polyline points="339,232 350,238 339,244" fill="#ac461d" stroke="#ac461d" stroke-linejoin="round" stroke-width="1"/>
+<text x="458" y="297" font-size="18" font-weight="500" text-anchor="middle" fill="#142f42" font-family="Arial, Helvetica, sans-serif">After pushes   S = $FC</text>
+<polyline points="620,85 620,215" fill="none" stroke="#536877" stroke-linejoin="round" stroke-width="2"/>
+<polyline points="620,215 620,249" fill="none" stroke="#536877" stroke-linejoin="round" stroke-width="3"/>
+<polyline points="626,244 620,255 614,244" fill="#536877" stroke="#536877" stroke-linejoin="round" stroke-width="1"/>
+<rect x="686" y="85" width="273" height="102" rx="6" fill="#c5eee5" stroke="none" stroke-width="1.5"/>
+<text x="822.5" y="129.96" font-size="19" font-weight="700" text-anchor="middle" fill="#007968" font-family="Arial, Helvetica, sans-serif">IRQ vector</text>
+<text x="822.5" y="154.96" font-size="19" font-weight="500" text-anchor="middle" fill="#007968" font-family="Arial, Helvetica, sans-serif">$FFFE   00     $FFFF   48</text>
+<polyline points="822,187 822,215" fill="none" stroke="#007968" stroke-linejoin="round" stroke-width="3"/>
+<polyline points="828,210 822,221 816,210" fill="#007968" stroke="#007968" stroke-linejoin="round" stroke-width="1"/>
+<rect x="686" y="221" width="273" height="70" rx="6" fill="#142f42" stroke="none" stroke-width="1.5"/>
+<text x="822.5" y="249.95999999999998" font-size="19" font-weight="700" text-anchor="middle" fill="#ffffff" font-family="Arial, Helvetica, sans-serif">Handler   $4800</text>
+<text x="822.5" y="274.96" font-size="19" font-weight="500" text-anchor="middle" fill="#ffffff" font-family="Arial, Helvetica, sans-serif">I = 1     D = 0</text>
+</g></svg>

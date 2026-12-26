@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="367" viewBox="0 0 1100 367" role="img"><title>Vertical blank and the address latch    /    159 µs lines</title>
+<rect x="0" y="0" width="1100" height="367" rx="0" fill="#faf8f0" stroke="none" stroke-width="1.5"/>
+<rect x="0" y="0" width="10" height="367" rx="0" fill="#007968" stroke="none" stroke-width="1.5"/>
+<text x="36" y="41" font-size="25" font-weight="700" text-anchor="start" fill="#142f42" font-family="Arial, Helvetica, sans-serif">Vertical blank and the address latch    /    159 µs lines</text>
+<polyline points="36,60 1068,60" fill="none" stroke="#b4c6c6" stroke-linejoin="round" stroke-width="1"/>
+<g transform="scale(1.1)"><polyline points="156,106 156,291" fill="none" stroke="#b4c6c6" stroke-linejoin="round" stroke-width="1.3"/>
+<polyline points="314,106 314,291" fill="none" stroke="#b4c6c6" stroke-linejoin="round" stroke-width="1.3"/>
+<polyline points="472,106 472,291" fill="none" stroke="#b4c6c6" stroke-linejoin="round" stroke-width="1.3"/>
+<polyline points="630,106 630,291" fill="none" stroke="#b4c6c6" stroke-linejoin="round" stroke-width="1.3"/>
+<polyline points="788,106 788,291" fill="none" stroke="#b4c6c6" stroke-linejoin="round" stroke-width="1.3"/>
+<polyline points="946,106 946,291" fill="none" stroke="#b4c6c6" stroke-linejoin="round" stroke-width="1.3"/>
+<text x="156" y="91" font-size="17" font-weight="500" text-anchor="middle" fill="#536877" font-family="Arial, Helvetica, sans-serif">0</text>
+<rect x="158" y="121" width="154" height="56" rx="6" fill="#e9eef3" stroke="none" stroke-width="1.5"/>
+<text x="235" y="155.46" font-size="19" font-weight="700" text-anchor="middle" fill="#142f42" font-family="Arial, Helvetica, sans-serif">Blank 1</text>
+<text x="235" y="211" font-size="18" font-weight="500" text-anchor="middle" fill="#142f42" font-family="Arial, Helvetica, sans-serif">0</text>
+<text x="314" y="91" font-size="17" font-weight="500" text-anchor="middle" fill="#536877" font-family="Arial, Helvetica, sans-serif">159</text>
+<rect x="316" y="121" width="154" height="56" rx="6" fill="#e9eef3" stroke="none" stroke-width="1.5"/>
+<text x="393" y="155.46" font-size="19" font-weight="700" text-anchor="middle" fill="#142f42" font-family="Arial, Helvetica, sans-serif">Blank 2</text>
+<text x="393" y="211" font-size="18" font-weight="500" text-anchor="middle" fill="#142f42" font-family="Arial, Helvetica, sans-serif">104</text>
+<text x="472" y="91" font-size="17" font-weight="500" text-anchor="middle" fill="#536877" font-family="Arial, Helvetica, sans-serif">318</text>
+<rect x="474" y="121" width="154" height="56" rx="6" fill="#e9eef3" stroke="none" stroke-width="1.5"/>
+<text x="551" y="155.46" font-size="19" font-weight="700" text-anchor="middle" fill="#142f42" font-family="Arial, Helvetica, sans-serif">Blank 3</text>
+<text x="551" y="211" font-size="18" font-weight="500" text-anchor="middle" fill="#142f42" font-family="Arial, Helvetica, sans-serif">103</text>
+<text x="630" y="91" font-size="17" font-weight="500" text-anchor="middle" fill="#536877" font-family="Arial, Helvetica, sans-serif">477</text>
+<rect x="632" y="121" width="154" height="56" rx="6" fill="#c5eee5" stroke="none" stroke-width="1.5"/>
+<text x="709" y="155.46" font-size="19" font-weight="700" text-anchor="middle" fill="#007968" font-family="Arial, Helvetica, sans-serif">Row 0</text>
+<text x="709" y="211" font-size="18" font-weight="500" text-anchor="middle" fill="#142f42" font-family="Arial, Helvetica, sans-serif">102</text>
+<text x="788" y="91" font-size="17" font-weight="500" text-anchor="middle" fill="#536877" font-family="Arial, Helvetica, sans-serif">636</text>
+<rect x="790" y="121" width="154" height="56" rx="6" fill="#c5eee5" stroke="none" stroke-width="1.5"/>
+<text x="867" y="155.46" font-size="19" font-weight="700" text-anchor="middle" fill="#007968" font-family="Arial, Helvetica, sans-serif">Row 1</text>
+<text x="867" y="211" font-size="18" font-weight="500" text-anchor="middle" fill="#142f42" font-family="Arial, Helvetica, sans-serif">101</text>
+<text x="946" y="91" font-size="17" font-weight="500" text-anchor="middle" fill="#536877" font-family="Arial, Helvetica, sans-serif">795</text>
+<text x="34" y="91" font-size="17" font-weight="600" text-anchor="start" fill="#536877" font-family="Arial, Helvetica, sans-serif">Time (µs)</text>
+<text x="34" y="155" font-size="17" font-weight="600" text-anchor="start" fill="#536877" font-family="Arial, Helvetica, sans-serif">Line</text>
+<text x="34" y="211" font-size="17" font-weight="600" text-anchor="start" fill="#536877" font-family="Arial, Helvetica, sans-serif">Old count</text>
+<text x="34" y="258" font-size="17" font-weight="600" text-anchor="start" fill="#536877" font-family="Arial, Helvetica, sans-serif">REST</text>
+<polyline points="156,233 314,233 314,272 472,272 472,272 630,272 630,272 788,272 788,233 946,233" fill="none" stroke="#007968" stroke-linejoin="round" stroke-width="4"/>
+<polyline points="156,297 156,284" fill="none" stroke="#ac461d" stroke-linejoin="round" stroke-width="3"/>
+<polyline points="150,289 156,278 162,289" fill="#ac461d" stroke="#ac461d" stroke-linejoin="round" stroke-width="1"/>
+<text x="156" y="319" font-size="17" font-weight="700" text-anchor="middle" fill="#ac461d" font-family="Arial, Helvetica, sans-serif">Frame starts</text>
+<polyline points="472,297 472,284" fill="none" stroke="#ac461d" stroke-linejoin="round" stroke-width="3"/>
+<polyline points="466,289 472,278 478,289" fill="#ac461d" stroke="#ac461d" stroke-linejoin="round" stroke-width="1"/>
+<text x="472" y="319" font-size="17" font-weight="700" text-anchor="middle" fill="#ac461d" font-family="Arial, Helvetica, sans-serif">Latch</text>
+<polyline points="630,297 630,284" fill="none" stroke="#ac461d" stroke-linejoin="round" stroke-width="3"/>
+<polyline points="624,289 630,278 636,289" fill="#ac461d" stroke="#ac461d" stroke-linejoin="round" stroke-width="1"/>
+<text x="630" y="319" font-size="17" font-weight="700" text-anchor="middle" fill="#ac461d" font-family="Arial, Helvetica, sans-serif">Fetch G0</text>
+</g></svg>

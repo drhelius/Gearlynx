@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="324" viewBox="0 0 1100 324" role="img"><title>Serial character $53    /    fixed ninth bit high</title>
+<rect x="0" y="0" width="1100" height="324" rx="0" fill="#faf8f0" stroke="none" stroke-width="1.5"/>
+<rect x="0" y="0" width="10" height="324" rx="0" fill="#007968" stroke="none" stroke-width="1.5"/>
+<text x="36" y="41" font-size="25" font-weight="700" text-anchor="start" fill="#142f42" font-family="Arial, Helvetica, sans-serif">Serial character $53    /    fixed ninth bit high</text>
+<polyline points="36,60 1068,60" fill="none" stroke="#b4c6c6" stroke-linejoin="round" stroke-width="1"/>
+<g transform="scale(1.1)"><rect x="45" y="86" width="69" height="150" rx="0" fill="#e9eef3" stroke="none" stroke-width="1.5"/>
+<text x="80" y="111" font-size="17" font-weight="500" text-anchor="middle" fill="#142f42" font-family="Arial, Helvetica, sans-serif">Idle</text>
+<text x="80" y="221" font-size="19" font-weight="700" text-anchor="middle" fill="#142f42" font-family="Arial, Helvetica, sans-serif">1</text>
+<rect x="115" y="86" width="69" height="150" rx="0" fill="#fde2ce" stroke="none" stroke-width="1.5"/>
+<text x="150" y="111" font-size="17" font-weight="500" text-anchor="middle" fill="#142f42" font-family="Arial, Helvetica, sans-serif">Start</text>
+<text x="150" y="221" font-size="19" font-weight="700" text-anchor="middle" fill="#142f42" font-family="Arial, Helvetica, sans-serif">0</text>
+<rect x="185" y="86" width="69" height="150" rx="0" fill="#dae9fa" stroke="none" stroke-width="1.5"/>
+<text x="220" y="111" font-size="17" font-weight="500" text-anchor="middle" fill="#142f42" font-family="Arial, Helvetica, sans-serif">D0</text>
+<text x="220" y="221" font-size="19" font-weight="700" text-anchor="middle" fill="#142f42" font-family="Arial, Helvetica, sans-serif">1</text>
+<rect x="255" y="86" width="69" height="150" rx="0" fill="#dae9fa" stroke="none" stroke-width="1.5"/>
+<text x="290" y="111" font-size="17" font-weight="500" text-anchor="middle" fill="#142f42" font-family="Arial, Helvetica, sans-serif">D1</text>
+<text x="290" y="221" font-size="19" font-weight="700" text-anchor="middle" fill="#142f42" font-family="Arial, Helvetica, sans-serif">1</text>
+<rect x="325" y="86" width="69" height="150" rx="0" fill="#dae9fa" stroke="none" stroke-width="1.5"/>
+<text x="360" y="111" font-size="17" font-weight="500" text-anchor="middle" fill="#142f42" font-family="Arial, Helvetica, sans-serif">D2</text>
+<text x="360" y="221" font-size="19" font-weight="700" text-anchor="middle" fill="#142f42" font-family="Arial, Helvetica, sans-serif">0</text>
+<rect x="395" y="86" width="69" height="150" rx="0" fill="#dae9fa" stroke="none" stroke-width="1.5"/>
+<text x="430" y="111" font-size="17" font-weight="500" text-anchor="middle" fill="#142f42" font-family="Arial, Helvetica, sans-serif">D3</text>
+<text x="430" y="221" font-size="19" font-weight="700" text-anchor="middle" fill="#142f42" font-family="Arial, Helvetica, sans-serif">0</text>
+<rect x="465" y="86" width="69" height="150" rx="0" fill="#dae9fa" stroke="none" stroke-width="1.5"/>
+<text x="500" y="111" font-size="17" font-weight="500" text-anchor="middle" fill="#142f42" font-family="Arial, Helvetica, sans-serif">D4</text>
+<text x="500" y="221" font-size="19" font-weight="700" text-anchor="middle" fill="#142f42" font-family="Arial, Helvetica, sans-serif">1</text>
+<rect x="535" y="86" width="69" height="150" rx="0" fill="#dae9fa" stroke="none" stroke-width="1.5"/>
+<text x="570" y="111" font-size="17" font-weight="500" text-anchor="middle" fill="#142f42" font-family="Arial, Helvetica, sans-serif">D5</text>
+<text x="570" y="221" font-size="19" font-weight="700" text-anchor="middle" fill="#142f42" font-family="Arial, Helvetica, sans-serif">0</text>
+<rect x="605" y="86" width="69" height="150" rx="0" fill="#dae9fa" stroke="none" stroke-width="1.5"/>
+<text x="640" y="111" font-size="17" font-weight="500" text-anchor="middle" fill="#142f42" font-family="Arial, Helvetica, sans-serif">D6</text>
+<text x="640" y="221" font-size="19" font-weight="700" text-anchor="middle" fill="#142f42" font-family="Arial, Helvetica, sans-serif">1</text>
+<rect x="675" y="86" width="69" height="150" rx="0" fill="#dae9fa" stroke="none" stroke-width="1.5"/>
+<text x="710" y="111" font-size="17" font-weight="500" text-anchor="middle" fill="#142f42" font-family="Arial, Helvetica, sans-serif">D7</text>
+<text x="710" y="221" font-size="19" font-weight="700" text-anchor="middle" fill="#142f42" font-family="Arial, Helvetica, sans-serif">0</text>
+<rect x="745" y="86" width="69" height="150" rx="0" fill="#c5eee5" stroke="none" stroke-width="1.5"/>
+<text x="780" y="111" font-size="17" font-weight="500" text-anchor="middle" fill="#142f42" font-family="Arial, Helvetica, sans-serif">Ninth</text>
+<text x="780" y="221" font-size="19" font-weight="700" text-anchor="middle" fill="#142f42" font-family="Arial, Helvetica, sans-serif">1</text>
+<rect x="815" y="86" width="69" height="150" rx="0" fill="#fde2ce" stroke="none" stroke-width="1.5"/>
+<text x="850" y="111" font-size="17" font-weight="500" text-anchor="middle" fill="#142f42" font-family="Arial, Helvetica, sans-serif">Stop</text>
+<text x="850" y="221" font-size="19" font-weight="700" text-anchor="middle" fill="#142f42" font-family="Arial, Helvetica, sans-serif">1</text>
+<rect x="885" y="86" width="69" height="150" rx="0" fill="#e9eef3" stroke="none" stroke-width="1.5"/>
+<text x="920" y="111" font-size="17" font-weight="500" text-anchor="middle" fill="#142f42" font-family="Arial, Helvetica, sans-serif">Idle</text>
+<text x="920" y="221" font-size="19" font-weight="700" text-anchor="middle" fill="#142f42" font-family="Arial, Helvetica, sans-serif">1</text>
+<polyline points="45,135 115,135 115,188 185,188 185,135 255,135 255,135 325,135 325,188 395,188 395,188 465,188 465,135 535,135 535,188 605,188 605,135 675,135 675,188 745,188 745,135 815,135 815,135 885,135 885,135 955,135" fill="none" stroke="#142f42" stroke-linejoin="round" stroke-width="4"/>
+<polyline points="115,255 885,255" fill="none" stroke="#007968" stroke-linejoin="round" stroke-width="2"/>
+<polyline points="115,246 115,263" fill="none" stroke="#007968" stroke-linejoin="round" stroke-width="3"/>
+<polyline points="885,246 885,263" fill="none" stroke="#007968" stroke-linejoin="round" stroke-width="3"/>
+<text x="500" y="282" font-size="18" font-weight="700" text-anchor="middle" fill="#007968" font-family="Arial, Helvetica, sans-serif">11 bit times for one character</text>
+</g></svg>

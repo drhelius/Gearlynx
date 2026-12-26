@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="303" viewBox="0 0 1100 303" role="img"><title>Access to Timer 3    /    a five-tick wait</title>
+<rect x="0" y="0" width="1100" height="303" rx="0" fill="#faf8f0" stroke="none" stroke-width="1.5"/>
+<rect x="0" y="0" width="10" height="303" rx="0" fill="#007968" stroke="none" stroke-width="1.5"/>
+<text x="36" y="41" font-size="25" font-weight="700" text-anchor="start" fill="#142f42" font-family="Arial, Helvetica, sans-serif">Access to Timer 3    /    a five-tick wait</text>
+<polyline points="36,60 1068,60" fill="none" stroke="#b4c6c6" stroke-linejoin="round" stroke-width="1"/>
+<g transform="scale(1.1)"><rect x="40" y="92" width="55" height="48" rx="6" fill="#c5eee5" stroke="none" stroke-width="1.5"/>
+<text x="67.5" y="122.8" font-size="20" font-weight="700" text-anchor="middle" fill="#142f42" font-family="Arial, Helvetica, sans-serif">T0</text>
+<text x="67" y="83" font-size="15" font-weight="500" text-anchor="middle" fill="#536877" font-family="Arial, Helvetica, sans-serif">0</text>
+<rect x="97.5" y="92" width="55" height="48" rx="6" fill="#c5eee5" stroke="none" stroke-width="1.5"/>
+<text x="125" y="122.8" font-size="20" font-weight="700" text-anchor="middle" fill="#142f42" font-family="Arial, Helvetica, sans-serif">T1</text>
+<text x="124.5" y="83" font-size="15" font-weight="500" text-anchor="middle" fill="#536877" font-family="Arial, Helvetica, sans-serif">1</text>
+<rect x="155" y="92" width="55" height="48" rx="6" fill="#c5eee5" stroke="none" stroke-width="1.5"/>
+<text x="182.5" y="122.8" font-size="20" font-weight="700" text-anchor="middle" fill="#142f42" font-family="Arial, Helvetica, sans-serif">T2</text>
+<text x="182" y="83" font-size="15" font-weight="500" text-anchor="middle" fill="#536877" font-family="Arial, Helvetica, sans-serif">2</text>
+<rect x="212.5" y="92" width="55" height="48" rx="6" fill="#007968" stroke="none" stroke-width="1.5"/>
+<text x="240" y="122.8" font-size="20" font-weight="700" text-anchor="middle" fill="#ffffff" font-family="Arial, Helvetica, sans-serif">T3</text>
+<text x="239.5" y="83" font-size="15" font-weight="500" text-anchor="middle" fill="#536877" font-family="Arial, Helvetica, sans-serif">3</text>
+<rect x="270" y="92" width="55" height="48" rx="6" fill="#c5eee5" stroke="none" stroke-width="1.5"/>
+<text x="297.5" y="122.8" font-size="20" font-weight="700" text-anchor="middle" fill="#142f42" font-family="Arial, Helvetica, sans-serif">T4</text>
+<text x="297" y="83" font-size="15" font-weight="500" text-anchor="middle" fill="#536877" font-family="Arial, Helvetica, sans-serif">4</text>
+<rect x="327.5" y="92" width="55" height="48" rx="6" fill="#c5eee5" stroke="none" stroke-width="1.5"/>
+<text x="355" y="122.8" font-size="20" font-weight="700" text-anchor="middle" fill="#142f42" font-family="Arial, Helvetica, sans-serif">T5</text>
+<text x="354.5" y="83" font-size="15" font-weight="500" text-anchor="middle" fill="#536877" font-family="Arial, Helvetica, sans-serif">5</text>
+<rect x="385" y="92" width="55" height="48" rx="6" fill="#c5eee5" stroke="none" stroke-width="1.5"/>
+<text x="412.5" y="122.8" font-size="20" font-weight="700" text-anchor="middle" fill="#142f42" font-family="Arial, Helvetica, sans-serif">T6</text>
+<text x="412" y="83" font-size="15" font-weight="500" text-anchor="middle" fill="#536877" font-family="Arial, Helvetica, sans-serif">6</text>
+<rect x="442.5" y="92" width="55" height="48" rx="6" fill="#c5eee5" stroke="none" stroke-width="1.5"/>
+<text x="470" y="122.8" font-size="20" font-weight="700" text-anchor="middle" fill="#142f42" font-family="Arial, Helvetica, sans-serif">T7</text>
+<text x="469.5" y="83" font-size="15" font-weight="500" text-anchor="middle" fill="#536877" font-family="Arial, Helvetica, sans-serif">7</text>
+<rect x="500" y="92" width="55" height="48" rx="6" fill="#dae9fa" stroke="none" stroke-width="1.5"/>
+<text x="527.5" y="122.8" font-size="20" font-weight="700" text-anchor="middle" fill="#142f42" font-family="Arial, Helvetica, sans-serif">A0</text>
+<text x="527" y="83" font-size="15" font-weight="500" text-anchor="middle" fill="#536877" font-family="Arial, Helvetica, sans-serif">8</text>
+<rect x="557.5" y="92" width="55" height="48" rx="6" fill="#dae9fa" stroke="none" stroke-width="1.5"/>
+<text x="585" y="122.8" font-size="20" font-weight="700" text-anchor="middle" fill="#142f42" font-family="Arial, Helvetica, sans-serif">A1</text>
+<text x="584.5" y="83" font-size="15" font-weight="500" text-anchor="middle" fill="#536877" font-family="Arial, Helvetica, sans-serif">9</text>
+<rect x="615" y="92" width="55" height="48" rx="6" fill="#dae9fa" stroke="none" stroke-width="1.5"/>
+<text x="642.5" y="122.8" font-size="20" font-weight="700" text-anchor="middle" fill="#142f42" font-family="Arial, Helvetica, sans-serif">A2</text>
+<text x="642" y="83" font-size="15" font-weight="500" text-anchor="middle" fill="#536877" font-family="Arial, Helvetica, sans-serif">10</text>
+<rect x="672.5" y="92" width="55" height="48" rx="6" fill="#dae9fa" stroke="none" stroke-width="1.5"/>
+<text x="700" y="122.8" font-size="20" font-weight="700" text-anchor="middle" fill="#142f42" font-family="Arial, Helvetica, sans-serif">A3</text>
+<text x="699.5" y="83" font-size="15" font-weight="500" text-anchor="middle" fill="#536877" font-family="Arial, Helvetica, sans-serif">11</text>
+<rect x="730" y="92" width="55" height="48" rx="6" fill="#e9eef3" stroke="none" stroke-width="1.5"/>
+<text x="757.5" y="122.8" font-size="20" font-weight="700" text-anchor="middle" fill="#142f42" font-family="Arial, Helvetica, sans-serif">–</text>
+<text x="757" y="83" font-size="15" font-weight="500" text-anchor="middle" fill="#536877" font-family="Arial, Helvetica, sans-serif">12</text>
+<rect x="787.5" y="92" width="55" height="48" rx="6" fill="#e9eef3" stroke="none" stroke-width="1.5"/>
+<text x="815" y="122.8" font-size="20" font-weight="700" text-anchor="middle" fill="#142f42" font-family="Arial, Helvetica, sans-serif">–</text>
+<text x="814.5" y="83" font-size="15" font-weight="500" text-anchor="middle" fill="#536877" font-family="Arial, Helvetica, sans-serif">13</text>
+<rect x="845" y="92" width="55" height="48" rx="6" fill="#e9eef3" stroke="none" stroke-width="1.5"/>
+<text x="872.5" y="122.8" font-size="20" font-weight="700" text-anchor="middle" fill="#142f42" font-family="Arial, Helvetica, sans-serif">–</text>
+<text x="872" y="83" font-size="15" font-weight="500" text-anchor="middle" fill="#536877" font-family="Arial, Helvetica, sans-serif">14</text>
+<rect x="902.5" y="92" width="55" height="48" rx="6" fill="#e9eef3" stroke="none" stroke-width="1.5"/>
+<text x="930" y="122.8" font-size="20" font-weight="700" text-anchor="middle" fill="#142f42" font-family="Arial, Helvetica, sans-serif">–</text>
+<text x="929.5" y="83" font-size="15" font-weight="500" text-anchor="middle" fill="#536877" font-family="Arial, Helvetica, sans-serif">15</text>
+<text x="39" y="205" font-size="17" font-weight="600" text-anchor="start" fill="#536877" font-family="Arial, Helvetica, sans-serif">Successive phases</text>
+<rect x="292" y="175" width="71" height="48" rx="6" fill="#fde2ce" stroke="none" stroke-width="1.5"/>
+<text x="327.5" y="205.8" font-size="20" font-weight="700" text-anchor="middle" fill="#142f42" font-family="Arial, Helvetica, sans-serif">14</text>
+<polyline points="363,199 393,199" fill="none" stroke="#007968" stroke-linejoin="round" stroke-width="3"/>
+<polyline points="388,193 399,199 388,205" fill="#007968" stroke="#007968" stroke-linejoin="round" stroke-width="1"/>
+<rect x="399" y="175" width="71" height="48" rx="6" fill="#e9eef3" stroke="none" stroke-width="1.5"/>
+<text x="434.5" y="205.8" font-size="20" font-weight="700" text-anchor="middle" fill="#142f42" font-family="Arial, Helvetica, sans-serif">15</text>
+<polyline points="470,199 500,199" fill="none" stroke="#007968" stroke-linejoin="round" stroke-width="3"/>
+<polyline points="495,193 506,199 495,205" fill="#007968" stroke="#007968" stroke-linejoin="round" stroke-width="1"/>
+<rect x="506" y="175" width="71" height="48" rx="6" fill="#e9eef3" stroke="none" stroke-width="1.5"/>
+<text x="541.5" y="205.8" font-size="20" font-weight="700" text-anchor="middle" fill="#142f42" font-family="Arial, Helvetica, sans-serif">0</text>
+<polyline points="577,199 607,199" fill="none" stroke="#007968" stroke-linejoin="round" stroke-width="3"/>
+<polyline points="602,193 613,199 602,205" fill="#007968" stroke="#007968" stroke-linejoin="round" stroke-width="1"/>
+<rect x="613" y="175" width="71" height="48" rx="6" fill="#e9eef3" stroke="none" stroke-width="1.5"/>
+<text x="648.5" y="205.8" font-size="20" font-weight="700" text-anchor="middle" fill="#142f42" font-family="Arial, Helvetica, sans-serif">1</text>
+<polyline points="684,199 714,199" fill="none" stroke="#007968" stroke-linejoin="round" stroke-width="3"/>
+<polyline points="709,193 720,199 709,205" fill="#007968" stroke="#007968" stroke-linejoin="round" stroke-width="1"/>
+<rect x="720" y="175" width="71" height="48" rx="6" fill="#e9eef3" stroke="none" stroke-width="1.5"/>
+<text x="755.5" y="205.8" font-size="20" font-weight="700" text-anchor="middle" fill="#142f42" font-family="Arial, Helvetica, sans-serif">2</text>
+<polyline points="791,199 821,199" fill="none" stroke="#007968" stroke-linejoin="round" stroke-width="3"/>
+<polyline points="816,193 827,199 816,205" fill="#007968" stroke="#007968" stroke-linejoin="round" stroke-width="1"/>
+<rect x="827" y="175" width="71" height="48" rx="6" fill="#007968" stroke="none" stroke-width="1.5"/>
+<text x="862.5" y="205.8" font-size="20" font-weight="700" text-anchor="middle" fill="#ffffff" font-family="Arial, Helvetica, sans-serif">3</text>
+<text x="329" y="251" font-size="17" font-weight="500" text-anchor="middle" fill="#ac461d" font-family="Arial, Helvetica, sans-serif">Access ready</text>
+<text x="864" y="251" font-size="17" font-weight="500" text-anchor="middle" fill="#007968" font-family="Arial, Helvetica, sans-serif">Timer 3</text>
+<text x="592" y="251" font-size="17" font-weight="500" text-anchor="middle" fill="#536877" font-family="Arial, Helvetica, sans-serif">Next round</text>
+<polyline points="488,159 488,261" fill="none" stroke="#b4c6c6" stroke-linejoin="round" stroke-width="2"/>
+</g></svg>

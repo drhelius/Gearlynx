@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="352" viewBox="0 0 1100 352" role="img"><title>Selecting page $A6    /    most significant bit first</title>
+<rect x="0" y="0" width="1100" height="352" rx="0" fill="#faf8f0" stroke="none" stroke-width="1.5"/>
+<rect x="0" y="0" width="10" height="352" rx="0" fill="#007968" stroke="none" stroke-width="1.5"/>
+<text x="36" y="41" font-size="25" font-weight="700" text-anchor="start" fill="#142f42" font-family="Arial, Helvetica, sans-serif">Selecting page $A6    /    most significant bit first</text>
+<polyline points="36,60 1068,60" fill="none" stroke="#b4c6c6" stroke-linejoin="round" stroke-width="1"/>
+<g transform="scale(1.1)"><polyline points="160,93 160,281" fill="none" stroke="#b4c6c6" stroke-linejoin="round" stroke-width="1.3"/>
+<polyline points="259,93 259,281" fill="none" stroke="#b4c6c6" stroke-linejoin="round" stroke-width="1.3"/>
+<polyline points="358,93 358,281" fill="none" stroke="#b4c6c6" stroke-linejoin="round" stroke-width="1.3"/>
+<polyline points="457,93 457,281" fill="none" stroke="#b4c6c6" stroke-linejoin="round" stroke-width="1.3"/>
+<polyline points="556,93 556,281" fill="none" stroke="#b4c6c6" stroke-linejoin="round" stroke-width="1.3"/>
+<polyline points="655,93 655,281" fill="none" stroke="#b4c6c6" stroke-linejoin="round" stroke-width="1.3"/>
+<polyline points="754,93 754,281" fill="none" stroke="#b4c6c6" stroke-linejoin="round" stroke-width="1.3"/>
+<polyline points="853,93 853,281" fill="none" stroke="#b4c6c6" stroke-linejoin="round" stroke-width="1.3"/>
+<polyline points="952,93 952,281" fill="none" stroke="#b4c6c6" stroke-linejoin="round" stroke-width="1.3"/>
+<text x="33" y="118" font-size="17" font-weight="600" text-anchor="start" fill="#536877" font-family="Arial, Helvetica, sans-serif">Bit</text>
+<text x="33" y="169" font-size="17" font-weight="600" text-anchor="start" fill="#536877" font-family="Arial, Helvetica, sans-serif">Data</text>
+<text x="33" y="232" font-size="17" font-weight="600" text-anchor="start" fill="#536877" font-family="Arial, Helvetica, sans-serif">Strobe</text>
+<text x="33" y="280" font-size="17" font-weight="600" text-anchor="start" fill="#536877" font-family="Arial, Helvetica, sans-serif">Page</text>
+<text x="209" y="116" font-size="19" font-weight="700" text-anchor="middle" fill="#142f42" font-family="Arial, Helvetica, sans-serif">1</text>
+<rect x="162" y="252" width="95" height="43" rx="6" fill="#e9eef3" stroke="none" stroke-width="1.5"/>
+<text x="209.5" y="279.62" font-size="18" font-weight="700" text-anchor="middle" fill="#142f42" font-family="Arial, Helvetica, sans-serif">$01</text>
+<text x="308" y="116" font-size="19" font-weight="700" text-anchor="middle" fill="#142f42" font-family="Arial, Helvetica, sans-serif">0</text>
+<rect x="261" y="252" width="95" height="43" rx="6" fill="#e9eef3" stroke="none" stroke-width="1.5"/>
+<text x="308.5" y="279.62" font-size="18" font-weight="700" text-anchor="middle" fill="#142f42" font-family="Arial, Helvetica, sans-serif">$02</text>
+<text x="407" y="116" font-size="19" font-weight="700" text-anchor="middle" fill="#142f42" font-family="Arial, Helvetica, sans-serif">1</text>
+<rect x="360" y="252" width="95" height="43" rx="6" fill="#e9eef3" stroke="none" stroke-width="1.5"/>
+<text x="407.5" y="279.62" font-size="18" font-weight="700" text-anchor="middle" fill="#142f42" font-family="Arial, Helvetica, sans-serif">$05</text>
+<text x="506" y="116" font-size="19" font-weight="700" text-anchor="middle" fill="#142f42" font-family="Arial, Helvetica, sans-serif">0</text>
+<rect x="459" y="252" width="95" height="43" rx="6" fill="#e9eef3" stroke="none" stroke-width="1.5"/>
+<text x="506.5" y="279.62" font-size="18" font-weight="700" text-anchor="middle" fill="#142f42" font-family="Arial, Helvetica, sans-serif">$0A</text>
+<text x="605" y="116" font-size="19" font-weight="700" text-anchor="middle" fill="#142f42" font-family="Arial, Helvetica, sans-serif">0</text>
+<rect x="558" y="252" width="95" height="43" rx="6" fill="#e9eef3" stroke="none" stroke-width="1.5"/>
+<text x="605.5" y="279.62" font-size="18" font-weight="700" text-anchor="middle" fill="#142f42" font-family="Arial, Helvetica, sans-serif">$14</text>
+<text x="704" y="116" font-size="19" font-weight="700" text-anchor="middle" fill="#142f42" font-family="Arial, Helvetica, sans-serif">1</text>
+<rect x="657" y="252" width="95" height="43" rx="6" fill="#e9eef3" stroke="none" stroke-width="1.5"/>
+<text x="704.5" y="279.62" font-size="18" font-weight="700" text-anchor="middle" fill="#142f42" font-family="Arial, Helvetica, sans-serif">$29</text>
+<text x="803" y="116" font-size="19" font-weight="700" text-anchor="middle" fill="#142f42" font-family="Arial, Helvetica, sans-serif">1</text>
+<rect x="756" y="252" width="95" height="43" rx="6" fill="#e9eef3" stroke="none" stroke-width="1.5"/>
+<text x="803.5" y="279.62" font-size="18" font-weight="700" text-anchor="middle" fill="#142f42" font-family="Arial, Helvetica, sans-serif">$53</text>
+<text x="902" y="116" font-size="19" font-weight="700" text-anchor="middle" fill="#142f42" font-family="Arial, Helvetica, sans-serif">0</text>
+<rect x="855" y="252" width="95" height="43" rx="6" fill="#007968" stroke="none" stroke-width="1.5"/>
+<text x="902.5" y="279.62" font-size="18" font-weight="700" text-anchor="middle" fill="#ffffff" font-family="Arial, Helvetica, sans-serif">$A6</text>
+<polyline points="160,135 259,135 259,172 358,172 358,135 457,135 457,172 556,172 556,172 655,172 655,135 754,135 754,135 853,135 853,172 952,172" fill="none" stroke="#225779" stroke-linejoin="round" stroke-width="4"/>
+<polyline points="160,232 193,232 193,196 226,196 226,232 259,232 259,232 292,232 292,196 325,196 325,232 358,232 358,232 391,232 391,196 424,196 424,232 457,232 457,232 490,232 490,196 523,196 523,232 556,232 556,232 589,232 589,196 622,196 622,232 655,232 655,232 688,232 688,196 721,196 721,232 754,232 754,232 787,232 787,196 820,196 820,232 853,232 853,232 886,232 886,196 919,196 919,232 952,232" fill="none" stroke="#007968" stroke-linejoin="round" stroke-width="4"/>
+<circle cx="193" cy="196" r="5" fill="#ac461d"/>
+<circle cx="292" cy="196" r="5" fill="#ac461d"/>
+<circle cx="391" cy="196" r="5" fill="#ac461d"/>
+<circle cx="490" cy="196" r="5" fill="#ac461d"/>
+<circle cx="589" cy="196" r="5" fill="#ac461d"/>
+<circle cx="688" cy="196" r="5" fill="#ac461d"/>
+<circle cx="787" cy="196" r="5" fill="#ac461d"/>
+<circle cx="886" cy="196" r="5" fill="#ac461d"/>
+</g></svg>

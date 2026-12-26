@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="411" viewBox="0 0 1100 411" role="img"><title>Type 2    /    incoming collision number 3</title>
+<rect x="0" y="0" width="1100" height="411" rx="0" fill="#faf8f0" stroke="none" stroke-width="1.5"/>
+<rect x="0" y="0" width="10" height="411" rx="0" fill="#007968" stroke="none" stroke-width="1.5"/>
+<text x="36" y="41" font-size="25" font-weight="700" text-anchor="start" fill="#142f42" font-family="Arial, Helvetica, sans-serif">Type 2    /    incoming collision number 3</text>
+<polyline points="36,60 1068,60" fill="none" stroke="#b4c6c6" stroke-linejoin="round" stroke-width="1"/>
+<g transform="scale(1.1)"><text x="32" y="102" font-size="17" font-weight="600" text-anchor="start" fill="#536877" font-family="Arial, Helvetica, sans-serif">Mapped pen</text>
+<rect x="201" y="76" width="130" height="39" rx="6" fill="#142f42" stroke="none" stroke-width="1.5"/>
+<text x="266" y="102.3" font-size="20" font-weight="700" text-anchor="middle" fill="#ffffff" font-family="Arial, Helvetica, sans-serif">0</text>
+<rect x="336" y="76" width="130" height="39" rx="6" fill="#142f42" stroke="none" stroke-width="1.5"/>
+<text x="401" y="102.3" font-size="20" font-weight="700" text-anchor="middle" fill="#ffffff" font-family="Arial, Helvetica, sans-serif">E</text>
+<rect x="471" y="76" width="130" height="39" rx="6" fill="#142f42" stroke="none" stroke-width="1.5"/>
+<text x="536" y="102.3" font-size="20" font-weight="700" text-anchor="middle" fill="#ffffff" font-family="Arial, Helvetica, sans-serif">F</text>
+<rect x="606" y="76" width="130" height="39" rx="6" fill="#142f42" stroke="none" stroke-width="1.5"/>
+<text x="671" y="102.3" font-size="20" font-weight="700" text-anchor="middle" fill="#ffffff" font-family="Arial, Helvetica, sans-serif">1</text>
+<text x="32" y="149" font-size="17" font-weight="600" text-anchor="start" fill="#536877" font-family="Arial, Helvetica, sans-serif">Video before</text>
+<rect x="201" y="123" width="130" height="39" rx="6" fill="#e9eef3" stroke="none" stroke-width="1.5"/>
+<text x="266" y="149.3" font-size="20" font-weight="700" text-anchor="middle" fill="#142f42" font-family="Arial, Helvetica, sans-serif">A</text>
+<rect x="336" y="123" width="130" height="39" rx="6" fill="#e9eef3" stroke="none" stroke-width="1.5"/>
+<text x="401" y="149.3" font-size="20" font-weight="700" text-anchor="middle" fill="#142f42" font-family="Arial, Helvetica, sans-serif">5</text>
+<rect x="471" y="123" width="130" height="39" rx="6" fill="#e9eef3" stroke="none" stroke-width="1.5"/>
+<text x="536" y="149.3" font-size="20" font-weight="700" text-anchor="middle" fill="#142f42" font-family="Arial, Helvetica, sans-serif">A</text>
+<rect x="606" y="123" width="130" height="39" rx="6" fill="#e9eef3" stroke="none" stroke-width="1.5"/>
+<text x="671" y="149.3" font-size="20" font-weight="700" text-anchor="middle" fill="#142f42" font-family="Arial, Helvetica, sans-serif">5</text>
+<text x="32" y="196" font-size="17" font-weight="600" text-anchor="start" fill="#536877" font-family="Arial, Helvetica, sans-serif">Video after</text>
+<rect x="201" y="170" width="130" height="39" rx="6" fill="#e9eef3" stroke="none" stroke-width="1.5"/>
+<text x="266" y="196.3" font-size="20" font-weight="700" text-anchor="middle" fill="#142f42" font-family="Arial, Helvetica, sans-serif">A</text>
+<rect x="336" y="170" width="130" height="39" rx="6" fill="#c5eee5" stroke="none" stroke-width="1.5"/>
+<text x="401" y="196.3" font-size="20" font-weight="700" text-anchor="middle" fill="#007968" font-family="Arial, Helvetica, sans-serif">E</text>
+<rect x="471" y="170" width="130" height="39" rx="6" fill="#e9eef3" stroke="none" stroke-width="1.5"/>
+<text x="536" y="196.3" font-size="20" font-weight="700" text-anchor="middle" fill="#142f42" font-family="Arial, Helvetica, sans-serif">A</text>
+<rect x="606" y="170" width="130" height="39" rx="6" fill="#c5eee5" stroke="none" stroke-width="1.5"/>
+<text x="671" y="196.3" font-size="20" font-weight="700" text-anchor="middle" fill="#007968" font-family="Arial, Helvetica, sans-serif">1</text>
+<text x="32" y="243" font-size="17" font-weight="600" text-anchor="start" fill="#536877" font-family="Arial, Helvetica, sans-serif">ID before</text>
+<rect x="201" y="217" width="130" height="39" rx="6" fill="#e9eef3" stroke="none" stroke-width="1.5"/>
+<text x="266" y="243.3" font-size="20" font-weight="700" text-anchor="middle" fill="#142f42" font-family="Arial, Helvetica, sans-serif">5</text>
+<rect x="336" y="217" width="130" height="39" rx="6" fill="#e9eef3" stroke="none" stroke-width="1.5"/>
+<text x="401" y="243.3" font-size="20" font-weight="700" text-anchor="middle" fill="#142f42" font-family="Arial, Helvetica, sans-serif">A</text>
+<rect x="471" y="217" width="130" height="39" rx="6" fill="#e9eef3" stroke="none" stroke-width="1.5"/>
+<text x="536" y="243.3" font-size="20" font-weight="700" text-anchor="middle" fill="#142f42" font-family="Arial, Helvetica, sans-serif">5</text>
+<rect x="606" y="217" width="130" height="39" rx="6" fill="#e9eef3" stroke="none" stroke-width="1.5"/>
+<text x="671" y="243.3" font-size="20" font-weight="700" text-anchor="middle" fill="#142f42" font-family="Arial, Helvetica, sans-serif">A</text>
+<text x="32" y="290" font-size="17" font-weight="600" text-anchor="start" fill="#536877" font-family="Arial, Helvetica, sans-serif">ID after</text>
+<rect x="201" y="264" width="130" height="39" rx="6" fill="#e9eef3" stroke="none" stroke-width="1.5"/>
+<text x="266" y="290.3" font-size="20" font-weight="700" text-anchor="middle" fill="#142f42" font-family="Arial, Helvetica, sans-serif">5</text>
+<rect x="336" y="264" width="130" height="39" rx="6" fill="#e9eef3" stroke="none" stroke-width="1.5"/>
+<text x="401" y="290.3" font-size="20" font-weight="700" text-anchor="middle" fill="#142f42" font-family="Arial, Helvetica, sans-serif">A</text>
+<rect x="471" y="264" width="130" height="39" rx="6" fill="#c5eee5" stroke="none" stroke-width="1.5"/>
+<text x="536" y="290.3" font-size="20" font-weight="700" text-anchor="middle" fill="#007968" font-family="Arial, Helvetica, sans-serif">3</text>
+<rect x="606" y="264" width="130" height="39" rx="6" fill="#c5eee5" stroke="none" stroke-width="1.5"/>
+<text x="671" y="290.3" font-size="20" font-weight="700" text-anchor="middle" fill="#007968" font-family="Arial, Helvetica, sans-serif">3</text>
+<text x="32" y="337" font-size="17" font-weight="600" text-anchor="start" fill="#536877" font-family="Arial, Helvetica, sans-serif">Hit offered</text>
+<rect x="201" y="311" width="130" height="39" rx="6" fill="#e9eef3" stroke="none" stroke-width="1.5"/>
+<text x="266" y="337.3" font-size="20" font-weight="700" text-anchor="middle" fill="#142f42" font-family="Arial, Helvetica, sans-serif">–</text>
+<rect x="336" y="311" width="130" height="39" rx="6" fill="#e9eef3" stroke="none" stroke-width="1.5"/>
+<text x="401" y="337.3" font-size="20" font-weight="700" text-anchor="middle" fill="#142f42" font-family="Arial, Helvetica, sans-serif">–</text>
+<rect x="471" y="311" width="130" height="39" rx="6" fill="#fde2ce" stroke="none" stroke-width="1.5"/>
+<text x="536" y="337.3" font-size="20" font-weight="700" text-anchor="middle" fill="#ac461d" font-family="Arial, Helvetica, sans-serif">5</text>
+<rect x="606" y="311" width="130" height="39" rx="6" fill="#fde2ce" stroke="none" stroke-width="1.5"/>
+<text x="671" y="337.3" font-size="20" font-weight="700" text-anchor="middle" fill="#ac461d" font-family="Arial, Helvetica, sans-serif">A</text>
+<rect x="774" y="255" width="190" height="75" rx="6" fill="#fde2ce" stroke="none" stroke-width="1.5"/>
+<text x="869" y="286.3" font-size="20" font-weight="700" text-anchor="middle" fill="#ac461d" font-family="Arial, Helvetica, sans-serif">Result</text>
+<text x="869" y="312.3" font-size="20" font-weight="500" text-anchor="middle" fill="#ac461d" font-family="Arial, Helvetica, sans-serif">$0A</text>
+<polyline points="741,330 760,330 760,292" fill="none" stroke="#ac461d" stroke-linejoin="round" stroke-width="3"/>
+<polyline points="760,292 768,292" fill="none" stroke="#ac461d" stroke-linejoin="round" stroke-width="3"/>
+<polyline points="763,286 774,292 763,298" fill="#ac461d" stroke="#ac461d" stroke-linejoin="round" stroke-width="1"/>
+</g></svg>

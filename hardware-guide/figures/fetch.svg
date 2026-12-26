@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="295" viewBox="0 0 1100 295" role="img"><title>Eight CPU cycles, byte by byte</title>
+<rect x="0" y="0" width="1100" height="295" rx="0" fill="#faf8f0" stroke="none" stroke-width="1.5"/>
+<rect x="0" y="0" width="10" height="295" rx="0" fill="#007968" stroke="none" stroke-width="1.5"/>
+<text x="36" y="41" font-size="25" font-weight="700" text-anchor="start" fill="#142f42" font-family="Arial, Helvetica, sans-serif">Eight CPU cycles, byte by byte</text>
+<polyline points="36,60 1068,60" fill="none" stroke="#b4c6c6" stroke-linejoin="round" stroke-width="1"/>
+<g transform="scale(1.1)"><text x="84" y="104" font-size="18" font-weight="600" text-anchor="middle" fill="#142f42" font-family="Menlo, monospace">$200D</text>
+<rect x="33" y="119" width="102" height="57" rx="6" fill="#c5eee5" stroke="none" stroke-width="1.5"/>
+<text x="84" y="154.98" font-size="22" font-weight="700" text-anchor="middle" fill="#007968" font-family="Arial, Helvetica, sans-serif">A9</text>
+<text x="84" y="206" font-size="17" font-weight="500" text-anchor="middle" fill="#536877" font-family="Arial, Helvetica, sans-serif">4 ticks</text>
+<text x="188" y="104" font-size="18" font-weight="600" text-anchor="middle" fill="#142f42" font-family="Menlo, monospace">$200E</text>
+<rect x="137" y="119" width="102" height="57" rx="6" fill="#c5eee5" stroke="none" stroke-width="1.5"/>
+<text x="188" y="154.98" font-size="22" font-weight="700" text-anchor="middle" fill="#007968" font-family="Arial, Helvetica, sans-serif">37</text>
+<text x="188" y="206" font-size="17" font-weight="500" text-anchor="middle" fill="#536877" font-family="Arial, Helvetica, sans-serif">4 ticks</text>
+<text x="292" y="104" font-size="18" font-weight="600" text-anchor="middle" fill="#142f42" font-family="Menlo, monospace">$200F</text>
+<rect x="241" y="119" width="102" height="57" rx="6" fill="#c5eee5" stroke="none" stroke-width="1.5"/>
+<text x="292" y="154.98" font-size="22" font-weight="700" text-anchor="middle" fill="#007968" font-family="Arial, Helvetica, sans-serif">AD</text>
+<text x="292" y="206" font-size="17" font-weight="500" text-anchor="middle" fill="#536877" font-family="Arial, Helvetica, sans-serif">4 ticks</text>
+<text x="409" y="104" font-size="18" font-weight="600" text-anchor="middle" fill="#142f42" font-family="Menlo, monospace">$2010</text>
+<rect x="345" y="119" width="128" height="57" rx="6" fill="#fde2ce" stroke="none" stroke-width="1.5"/>
+<text x="409" y="154.98" font-size="22" font-weight="700" text-anchor="middle" fill="#ac461d" font-family="Arial, Helvetica, sans-serif">42</text>
+<text x="409" y="206" font-size="17" font-weight="500" text-anchor="middle" fill="#536877" font-family="Arial, Helvetica, sans-serif">5 ticks</text>
+<text x="526" y="104" font-size="18" font-weight="600" text-anchor="middle" fill="#142f42" font-family="Menlo, monospace">$2011</text>
+<rect x="475" y="119" width="102" height="57" rx="6" fill="#c5eee5" stroke="none" stroke-width="1.5"/>
+<text x="526" y="154.98" font-size="22" font-weight="700" text-anchor="middle" fill="#007968" font-family="Arial, Helvetica, sans-serif">23</text>
+<text x="526" y="206" font-size="17" font-weight="500" text-anchor="middle" fill="#536877" font-family="Arial, Helvetica, sans-serif">4 ticks</text>
+<text x="643" y="104" font-size="18" font-weight="600" text-anchor="middle" fill="#142f42" font-family="Menlo, monospace">$2342</text>
+<rect x="579" y="119" width="128" height="57" rx="6" fill="#fde2ce" stroke="none" stroke-width="1.5"/>
+<text x="643" y="154.98" font-size="22" font-weight="700" text-anchor="middle" fill="#ac461d" font-family="Arial, Helvetica, sans-serif">Data</text>
+<text x="643" y="206" font-size="17" font-weight="500" text-anchor="middle" fill="#536877" font-family="Arial, Helvetica, sans-serif">5 ticks</text>
+<text x="773" y="104" font-size="18" font-weight="600" text-anchor="middle" fill="#142f42" font-family="Menlo, monospace">$2012</text>
+<rect x="709" y="119" width="128" height="57" rx="6" fill="#fde2ce" stroke="none" stroke-width="1.5"/>
+<text x="773" y="154.98" font-size="22" font-weight="700" text-anchor="middle" fill="#ac461d" font-family="Arial, Helvetica, sans-serif">EA</text>
+<text x="773" y="206" font-size="17" font-weight="500" text-anchor="middle" fill="#536877" font-family="Arial, Helvetica, sans-serif">5 ticks</text>
+<text x="903" y="104" font-size="18" font-weight="600" text-anchor="middle" fill="#142f42" font-family="Menlo, monospace">Internal</text>
+<rect x="839" y="119" width="128" height="57" rx="6" fill="#fde2ce" stroke="none" stroke-width="1.5"/>
+<text x="903" y="154.98" font-size="22" font-weight="700" text-anchor="middle" fill="#ac461d" font-family="Arial, Helvetica, sans-serif">—</text>
+<text x="903" y="206" font-size="17" font-weight="500" text-anchor="middle" fill="#536877" font-family="Arial, Helvetica, sans-serif">5 ticks</text>
+<text x="500" y="248" font-size="20" font-weight="700" text-anchor="middle" fill="#142f42" font-family="Arial, Helvetica, sans-serif">12 + 5 + 4 + 15 = 36 ticks    /    2.25 µs</text>
+</g></svg>

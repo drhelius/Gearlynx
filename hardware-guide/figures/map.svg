@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="341" viewBox="0 0 1100 341" role="img"><title>At reset    /    the upper 1,024 CPU addresses</title>
+<rect x="0" y="0" width="1100" height="341" rx="0" fill="#faf8f0" stroke="none" stroke-width="1.5"/>
+<rect x="0" y="0" width="10" height="341" rx="0" fill="#007968" stroke="none" stroke-width="1.5"/>
+<text x="36" y="41" font-size="25" font-weight="700" text-anchor="start" fill="#142f42" font-family="Arial, Helvetica, sans-serif">At reset    /    the upper 1,024 CPU addresses</text>
+<polyline points="36,60 1068,60" fill="none" stroke="#b4c6c6" stroke-linejoin="round" stroke-width="1"/>
+<g transform="scale(1.1)"><text x="35" y="92" font-size="18" font-weight="700" text-anchor="start" fill="#142f42" font-family="Menlo, monospace">$FC00</text>
+<rect x="35" y="105" width="230" height="78" rx="6" fill="#c5eee5" stroke="none" stroke-width="1.5"/>
+<text x="150" y="137.8" font-size="20" font-weight="700" text-anchor="middle" fill="#007968" font-family="Arial, Helvetica, sans-serif">Suzy</text>
+<text x="150" y="163.8" font-size="20" font-weight="500" text-anchor="middle" fill="#007968" font-family="Arial, Helvetica, sans-serif">Registers</text>
+<text x="268" y="92" font-size="18" font-weight="700" text-anchor="start" fill="#142f42" font-family="Menlo, monospace">$FD00</text>
+<rect x="268" y="105" width="230" height="78" rx="6" fill="#c5eee5" stroke="none" stroke-width="1.5"/>
+<text x="383" y="137.8" font-size="20" font-weight="700" text-anchor="middle" fill="#007968" font-family="Arial, Helvetica, sans-serif">Mikey</text>
+<text x="383" y="163.8" font-size="20" font-weight="500" text-anchor="middle" fill="#007968" font-family="Arial, Helvetica, sans-serif">Registers</text>
+<text x="501" y="92" font-size="18" font-weight="700" text-anchor="start" fill="#142f42" font-family="Menlo, monospace">$FE00</text>
+<rect x="501" y="105" width="230" height="78" rx="6" fill="#dae9fa" stroke="none" stroke-width="1.5"/>
+<text x="616" y="137.8" font-size="20" font-weight="700" text-anchor="middle" fill="#225779" font-family="Arial, Helvetica, sans-serif">Boot ROM</text>
+<text x="616" y="163.8" font-size="20" font-weight="500" text-anchor="middle" fill="#225779" font-family="Arial, Helvetica, sans-serif">RAM on write</text>
+<text x="734" y="92" font-size="18" font-weight="700" text-anchor="start" fill="#142f42" font-family="Menlo, monospace">$FF00</text>
+<rect x="734" y="105" width="230" height="78" rx="6" fill="#dae9fa" stroke="none" stroke-width="1.5"/>
+<text x="849" y="137.8" font-size="20" font-weight="700" text-anchor="middle" fill="#225779" font-family="Arial, Helvetica, sans-serif">Boot ROM</text>
+<text x="849" y="163.8" font-size="20" font-weight="500" text-anchor="middle" fill="#225779" font-family="Arial, Helvetica, sans-serif">through $FFF7</text>
+<text x="960" y="92" font-size="18" font-weight="700" text-anchor="end" fill="#142f42" font-family="Menlo, monospace">$FFFF</text>
+<polyline points="962,184 962,201 176,201 176,219" fill="none" stroke="#142f42" stroke-linejoin="round" stroke-width="2"/>
+<rect x="35" y="222" width="279" height="63" rx="6" fill="#e9eef3" stroke="none" stroke-width="1.5"/>
+<text x="174.5" y="259.62" font-size="18" font-weight="700" text-anchor="middle" fill="#142f42" font-family="Arial, Helvetica, sans-serif">$FFF8    /    RAM</text>
+<rect x="321" y="222" width="306" height="63" rx="6" fill="#fde2ce" stroke="none" stroke-width="1.5"/>
+<text x="474" y="259.62" font-size="18" font-weight="700" text-anchor="middle" fill="#ac461d" font-family="Arial, Helvetica, sans-serif">$FFF9    /    MAPCTL</text>
+<rect x="634" y="222" width="330" height="63" rx="6" fill="#dae9fa" stroke="none" stroke-width="1.5"/>
+<text x="799" y="259.62" font-size="18" font-weight="700" text-anchor="middle" fill="#225779" font-family="Arial, Helvetica, sans-serif">$FFFA–$FFFF    /    Vectors</text>
+</g></svg>

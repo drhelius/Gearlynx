@@ -1,0 +1,118 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="443" viewBox="0 0 1100 443" role="img"><title>Four starting positions around one reference point</title>
+<rect x="0" y="0" width="1100" height="443" rx="0" fill="#faf8f0" stroke="none" stroke-width="1.5"/>
+<rect x="0" y="0" width="10" height="443" rx="0" fill="#007968" stroke="none" stroke-width="1.5"/>
+<text x="36" y="41" font-size="25" font-weight="700" text-anchor="start" fill="#142f42" font-family="Arial, Helvetica, sans-serif">Four starting positions around one reference point</text>
+<polyline points="36,60 1068,60" fill="none" stroke="#b4c6c6" stroke-linejoin="round" stroke-width="1"/>
+<g transform="scale(1.1)"><rect x="346" y="92" width="29" height="32" rx="0" fill="#fde2ce" stroke="none" stroke-width="1.5"/>
+<rect x="377" y="92" width="29" height="32" rx="0" fill="#fde2ce" stroke="none" stroke-width="1.5"/>
+<rect x="408" y="92" width="29" height="32" rx="0" fill="#fde2ce" stroke="none" stroke-width="1.5"/>
+<rect x="439" y="92" width="29" height="32" rx="0" fill="#fde2ce" stroke="none" stroke-width="1.5"/>
+<rect x="470" y="92" width="29" height="32" rx="0" fill="#fde2ce" stroke="none" stroke-width="1.5"/>
+<rect x="501" y="92" width="29" height="32" rx="0" fill="#dae9fa" stroke="none" stroke-width="1.5"/>
+<rect x="532" y="92" width="29" height="32" rx="0" fill="#dae9fa" stroke="none" stroke-width="1.5"/>
+<rect x="563" y="92" width="29" height="32" rx="0" fill="#dae9fa" stroke="none" stroke-width="1.5"/>
+<rect x="594" y="92" width="29" height="32" rx="0" fill="#dae9fa" stroke="none" stroke-width="1.5"/>
+<rect x="625" y="92" width="29" height="32" rx="0" fill="#dae9fa" stroke="none" stroke-width="1.5"/>
+<rect x="346" y="126" width="29" height="32" rx="0" fill="#fde2ce" stroke="none" stroke-width="1.5"/>
+<rect x="377" y="126" width="29" height="32" rx="0" fill="#fde2ce" stroke="none" stroke-width="1.5"/>
+<rect x="408" y="126" width="29" height="32" rx="0" fill="#fde2ce" stroke="none" stroke-width="1.5"/>
+<rect x="439" y="126" width="29" height="32" rx="0" fill="#fde2ce" stroke="none" stroke-width="1.5"/>
+<rect x="470" y="126" width="29" height="32" rx="0" fill="#fde2ce" stroke="none" stroke-width="1.5"/>
+<rect x="501" y="126" width="29" height="32" rx="0" fill="#dae9fa" stroke="none" stroke-width="1.5"/>
+<rect x="532" y="126" width="29" height="32" rx="0" fill="#dae9fa" stroke="none" stroke-width="1.5"/>
+<rect x="563" y="126" width="29" height="32" rx="0" fill="#dae9fa" stroke="none" stroke-width="1.5"/>
+<rect x="594" y="126" width="29" height="32" rx="0" fill="#dae9fa" stroke="none" stroke-width="1.5"/>
+<rect x="625" y="126" width="29" height="32" rx="0" fill="#dae9fa" stroke="none" stroke-width="1.5"/>
+<rect x="346" y="160" width="29" height="32" rx="0" fill="#fde2ce" stroke="none" stroke-width="1.5"/>
+<rect x="377" y="160" width="29" height="32" rx="0" fill="#fde2ce" stroke="none" stroke-width="1.5"/>
+<rect x="408" y="160" width="29" height="32" rx="0" fill="#fde2ce" stroke="none" stroke-width="1.5"/>
+<rect x="439" y="160" width="29" height="32" rx="0" fill="#fde2ce" stroke="none" stroke-width="1.5"/>
+<rect x="470" y="160" width="29" height="32" rx="0" fill="#fde2ce" stroke="none" stroke-width="1.5"/>
+<rect x="501" y="160" width="29" height="32" rx="0" fill="#dae9fa" stroke="none" stroke-width="1.5"/>
+<rect x="532" y="160" width="29" height="32" rx="0" fill="#dae9fa" stroke="none" stroke-width="1.5"/>
+<rect x="563" y="160" width="29" height="32" rx="0" fill="#dae9fa" stroke="none" stroke-width="1.5"/>
+<rect x="594" y="160" width="29" height="32" rx="0" fill="#dae9fa" stroke="none" stroke-width="1.5"/>
+<rect x="625" y="160" width="29" height="32" rx="0" fill="#dae9fa" stroke="none" stroke-width="1.5"/>
+<rect x="346" y="194" width="29" height="32" rx="0" fill="#fde2ce" stroke="none" stroke-width="1.5"/>
+<rect x="377" y="194" width="29" height="32" rx="0" fill="#fde2ce" stroke="none" stroke-width="1.5"/>
+<rect x="408" y="194" width="29" height="32" rx="0" fill="#fde2ce" stroke="none" stroke-width="1.5"/>
+<rect x="439" y="194" width="29" height="32" rx="0" fill="#fde2ce" stroke="none" stroke-width="1.5"/>
+<rect x="470" y="194" width="29" height="32" rx="0" fill="#fde2ce" stroke="none" stroke-width="1.5"/>
+<rect x="501" y="194" width="29" height="32" rx="0" fill="#dae9fa" stroke="none" stroke-width="1.5"/>
+<rect x="532" y="194" width="29" height="32" rx="0" fill="#dae9fa" stroke="none" stroke-width="1.5"/>
+<rect x="563" y="194" width="29" height="32" rx="0" fill="#dae9fa" stroke="none" stroke-width="1.5"/>
+<rect x="594" y="194" width="29" height="32" rx="0" fill="#dae9fa" stroke="none" stroke-width="1.5"/>
+<rect x="625" y="194" width="29" height="32" rx="0" fill="#dae9fa" stroke="none" stroke-width="1.5"/>
+<rect x="346" y="228" width="29" height="32" rx="0" fill="#e1dded" stroke="none" stroke-width="1.5"/>
+<rect x="377" y="228" width="29" height="32" rx="0" fill="#e1dded" stroke="none" stroke-width="1.5"/>
+<rect x="408" y="228" width="29" height="32" rx="0" fill="#e1dded" stroke="none" stroke-width="1.5"/>
+<rect x="439" y="228" width="29" height="32" rx="0" fill="#e1dded" stroke="none" stroke-width="1.5"/>
+<rect x="470" y="228" width="29" height="32" rx="0" fill="#e1dded" stroke="none" stroke-width="1.5"/>
+<rect x="501" y="228" width="29" height="32" rx="0" fill="#c5eee5" stroke="none" stroke-width="1.5"/>
+<rect x="532" y="228" width="29" height="32" rx="0" fill="#c5eee5" stroke="none" stroke-width="1.5"/>
+<rect x="563" y="228" width="29" height="32" rx="0" fill="#c5eee5" stroke="none" stroke-width="1.5"/>
+<rect x="594" y="228" width="29" height="32" rx="0" fill="#c5eee5" stroke="none" stroke-width="1.5"/>
+<rect x="625" y="228" width="29" height="32" rx="0" fill="#c5eee5" stroke="none" stroke-width="1.5"/>
+<rect x="346" y="262" width="29" height="32" rx="0" fill="#e1dded" stroke="none" stroke-width="1.5"/>
+<rect x="377" y="262" width="29" height="32" rx="0" fill="#e1dded" stroke="none" stroke-width="1.5"/>
+<rect x="408" y="262" width="29" height="32" rx="0" fill="#e1dded" stroke="none" stroke-width="1.5"/>
+<rect x="439" y="262" width="29" height="32" rx="0" fill="#e1dded" stroke="none" stroke-width="1.5"/>
+<rect x="470" y="262" width="29" height="32" rx="0" fill="#e1dded" stroke="none" stroke-width="1.5"/>
+<rect x="501" y="262" width="29" height="32" rx="0" fill="#c5eee5" stroke="none" stroke-width="1.5"/>
+<rect x="532" y="262" width="29" height="32" rx="0" fill="#c5eee5" stroke="none" stroke-width="1.5"/>
+<rect x="563" y="262" width="29" height="32" rx="0" fill="#c5eee5" stroke="none" stroke-width="1.5"/>
+<rect x="594" y="262" width="29" height="32" rx="0" fill="#c5eee5" stroke="none" stroke-width="1.5"/>
+<rect x="625" y="262" width="29" height="32" rx="0" fill="#c5eee5" stroke="none" stroke-width="1.5"/>
+<rect x="346" y="296" width="29" height="32" rx="0" fill="#e1dded" stroke="none" stroke-width="1.5"/>
+<rect x="377" y="296" width="29" height="32" rx="0" fill="#e1dded" stroke="none" stroke-width="1.5"/>
+<rect x="408" y="296" width="29" height="32" rx="0" fill="#e1dded" stroke="none" stroke-width="1.5"/>
+<rect x="439" y="296" width="29" height="32" rx="0" fill="#e1dded" stroke="none" stroke-width="1.5"/>
+<rect x="470" y="296" width="29" height="32" rx="0" fill="#e1dded" stroke="none" stroke-width="1.5"/>
+<rect x="501" y="296" width="29" height="32" rx="0" fill="#c5eee5" stroke="none" stroke-width="1.5"/>
+<rect x="532" y="296" width="29" height="32" rx="0" fill="#c5eee5" stroke="none" stroke-width="1.5"/>
+<rect x="563" y="296" width="29" height="32" rx="0" fill="#c5eee5" stroke="none" stroke-width="1.5"/>
+<rect x="594" y="296" width="29" height="32" rx="0" fill="#c5eee5" stroke="none" stroke-width="1.5"/>
+<rect x="625" y="296" width="29" height="32" rx="0" fill="#c5eee5" stroke="none" stroke-width="1.5"/>
+<rect x="346" y="330" width="29" height="32" rx="0" fill="#e1dded" stroke="none" stroke-width="1.5"/>
+<rect x="377" y="330" width="29" height="32" rx="0" fill="#e1dded" stroke="none" stroke-width="1.5"/>
+<rect x="408" y="330" width="29" height="32" rx="0" fill="#e1dded" stroke="none" stroke-width="1.5"/>
+<rect x="439" y="330" width="29" height="32" rx="0" fill="#e1dded" stroke="none" stroke-width="1.5"/>
+<rect x="470" y="330" width="29" height="32" rx="0" fill="#e1dded" stroke="none" stroke-width="1.5"/>
+<rect x="501" y="330" width="29" height="32" rx="0" fill="#c5eee5" stroke="none" stroke-width="1.5"/>
+<rect x="532" y="330" width="29" height="32" rx="0" fill="#c5eee5" stroke="none" stroke-width="1.5"/>
+<rect x="563" y="330" width="29" height="32" rx="0" fill="#c5eee5" stroke="none" stroke-width="1.5"/>
+<rect x="594" y="330" width="29" height="32" rx="0" fill="#c5eee5" stroke="none" stroke-width="1.5"/>
+<rect x="625" y="330" width="29" height="32" rx="0" fill="#c5eee5" stroke="none" stroke-width="1.5"/>
+<circle cx="516" cy="244" r="14" fill="#007968"/>
+<text x="516" y="250" font-size="18" font-weight="700" text-anchor="middle" fill="#ffffff" font-family="Arial, Helvetica, sans-serif">1</text>
+<polyline points="532,244 635,244" fill="none" stroke="#007968" stroke-linejoin="round" stroke-width="3"/>
+<polyline points="630,238 641,244 630,250" fill="#007968" stroke="#007968" stroke-linejoin="round" stroke-width="1"/>
+<polyline points="516,260 516,355" fill="none" stroke="#007968" stroke-linejoin="round" stroke-width="3"/>
+<polyline points="522,350 516,361 510,350" fill="#007968" stroke="#007968" stroke-linejoin="round" stroke-width="1"/>
+<text x="808" y="307" font-size="20" font-weight="700" text-anchor="middle" fill="#007968" font-family="Arial, Helvetica, sans-serif">Start 1</text>
+<text x="808" y="336" font-size="20" font-weight="500" text-anchor="middle" fill="#142f42" font-family="Menlo, monospace">(20, 10)</text>
+<circle cx="516" cy="210" r="14" fill="#225779"/>
+<text x="516" y="216" font-size="18" font-weight="700" text-anchor="middle" fill="#ffffff" font-family="Arial, Helvetica, sans-serif">2</text>
+<polyline points="532,210 635,210" fill="none" stroke="#225779" stroke-linejoin="round" stroke-width="3"/>
+<polyline points="630,204 641,210 630,216" fill="#225779" stroke="#225779" stroke-linejoin="round" stroke-width="1"/>
+<polyline points="516,194 516,99" fill="none" stroke="#225779" stroke-linejoin="round" stroke-width="3"/>
+<polyline points="510,104 516,93 522,104" fill="#225779" stroke="#225779" stroke-linejoin="round" stroke-width="1"/>
+<text x="808" y="147" font-size="20" font-weight="700" text-anchor="middle" fill="#225779" font-family="Arial, Helvetica, sans-serif">Start 2</text>
+<text x="808" y="176" font-size="20" font-weight="500" text-anchor="middle" fill="#142f42" font-family="Menlo, monospace">(20, 9)</text>
+<circle cx="484" cy="210" r="14" fill="#ac461d"/>
+<text x="484" y="216" font-size="18" font-weight="700" text-anchor="middle" fill="#ffffff" font-family="Arial, Helvetica, sans-serif">3</text>
+<polyline points="468,210 365,210" fill="none" stroke="#ac461d" stroke-linejoin="round" stroke-width="3"/>
+<polyline points="370,216 359,210 370,204" fill="#ac461d" stroke="#ac461d" stroke-linejoin="round" stroke-width="1"/>
+<polyline points="484,194 484,99" fill="none" stroke="#ac461d" stroke-linejoin="round" stroke-width="3"/>
+<polyline points="478,104 484,93 490,104" fill="#ac461d" stroke="#ac461d" stroke-linejoin="round" stroke-width="1"/>
+<text x="192" y="147" font-size="20" font-weight="700" text-anchor="middle" fill="#ac461d" font-family="Arial, Helvetica, sans-serif">Start 3</text>
+<text x="192" y="176" font-size="20" font-weight="500" text-anchor="middle" fill="#142f42" font-family="Menlo, monospace">(19, 9)</text>
+<circle cx="484" cy="244" r="14" fill="#6e528b"/>
+<text x="484" y="250" font-size="18" font-weight="700" text-anchor="middle" fill="#ffffff" font-family="Arial, Helvetica, sans-serif">4</text>
+<polyline points="468,244 365,244" fill="none" stroke="#6e528b" stroke-linejoin="round" stroke-width="3"/>
+<polyline points="370,250 359,244 370,238" fill="#6e528b" stroke="#6e528b" stroke-linejoin="round" stroke-width="1"/>
+<polyline points="484,260 484,355" fill="none" stroke="#6e528b" stroke-linejoin="round" stroke-width="3"/>
+<polyline points="490,350 484,361 478,350" fill="#6e528b" stroke="#6e528b" stroke-linejoin="round" stroke-width="1"/>
+<text x="192" y="307" font-size="20" font-weight="700" text-anchor="middle" fill="#6e528b" font-family="Arial, Helvetica, sans-serif">Start 4</text>
+<text x="192" y="336" font-size="20" font-weight="500" text-anchor="middle" fill="#142f42" font-family="Menlo, monospace">(19, 10)</text>
+</g></svg>

@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="362" viewBox="0 0 1100 362" role="img"><title>Two pictures, one collision buffer</title>
+<rect x="0" y="0" width="1100" height="362" rx="0" fill="#faf8f0" stroke="none" stroke-width="1.5"/>
+<rect x="0" y="0" width="10" height="362" rx="0" fill="#007968" stroke="none" stroke-width="1.5"/>
+<text x="36" y="41" font-size="25" font-weight="700" text-anchor="start" fill="#142f42" font-family="Arial, Helvetica, sans-serif">Two pictures, one collision buffer</text>
+<polyline points="36,60 1068,60" fill="none" stroke="#b4c6c6" stroke-linejoin="round" stroke-width="1"/>
+<g transform="scale(1.1)"><text x="32" y="108" font-size="17" font-weight="600" text-anchor="start" fill="#536877" font-family="Arial, Helvetica, sans-serif">Pass</text>
+<text x="32" y="162" font-size="17" font-weight="600" text-anchor="start" fill="#536877" font-family="Arial, Helvetica, sans-serif">A    $9000</text>
+<text x="32" y="223" font-size="17" font-weight="600" text-anchor="start" fill="#536877" font-family="Arial, Helvetica, sans-serif">B    $B000</text>
+<text x="32" y="285" font-size="17" font-weight="600" text-anchor="start" fill="#536877" font-family="Arial, Helvetica, sans-serif">IDs  $D000</text>
+<rect x="183" y="79" width="256" height="43" rx="6" fill="#e9eef3" stroke="none" stroke-width="1.5"/>
+<text x="311" y="106.96000000000001" font-size="19" font-weight="700" text-anchor="middle" fill="#142f42" font-family="Arial, Helvetica, sans-serif">First scan</text>
+<rect x="183" y="134" width="256" height="46" rx="6" fill="#dae9fa" stroke="none" stroke-width="1.5"/>
+<text x="311" y="163.46" font-size="19" font-weight="700" text-anchor="middle" fill="#225779" font-family="Arial, Helvetica, sans-serif">Mikey reads</text>
+<rect x="183" y="195" width="256" height="46" rx="6" fill="#c5eee5" stroke="none" stroke-width="1.5"/>
+<text x="311" y="224.46" font-size="19" font-weight="700" text-anchor="middle" fill="#007968" font-family="Arial, Helvetica, sans-serif">Suzy draws</text>
+<rect x="183" y="256" width="256" height="46" rx="6" fill="#fde2ce" stroke="none" stroke-width="1.5"/>
+<text x="311" y="285.46" font-size="19" font-weight="700" text-anchor="middle" fill="#ac461d" font-family="Arial, Helvetica, sans-serif">Contacts for B</text>
+<rect x="443" y="79" width="256" height="43" rx="6" fill="#e9eef3" stroke="none" stroke-width="1.5"/>
+<text x="571" y="106.96000000000001" font-size="19" font-weight="700" text-anchor="middle" fill="#142f42" font-family="Arial, Helvetica, sans-serif">Second scan</text>
+<rect x="443" y="134" width="256" height="46" rx="6" fill="#c5eee5" stroke="none" stroke-width="1.5"/>
+<text x="571" y="163.46" font-size="19" font-weight="700" text-anchor="middle" fill="#007968" font-family="Arial, Helvetica, sans-serif">Suzy draws</text>
+<rect x="443" y="195" width="256" height="46" rx="6" fill="#dae9fa" stroke="none" stroke-width="1.5"/>
+<text x="571" y="224.46" font-size="19" font-weight="700" text-anchor="middle" fill="#225779" font-family="Arial, Helvetica, sans-serif">Mikey reads</text>
+<rect x="443" y="256" width="256" height="46" rx="6" fill="#fde2ce" stroke="none" stroke-width="1.5"/>
+<text x="571" y="285.46" font-size="19" font-weight="700" text-anchor="middle" fill="#ac461d" font-family="Arial, Helvetica, sans-serif">Contacts for A</text>
+<rect x="703" y="79" width="256" height="43" rx="6" fill="#e9eef3" stroke="none" stroke-width="1.5"/>
+<text x="831" y="106.96000000000001" font-size="19" font-weight="700" text-anchor="middle" fill="#142f42" font-family="Arial, Helvetica, sans-serif">Third scan</text>
+<rect x="703" y="134" width="256" height="46" rx="6" fill="#dae9fa" stroke="none" stroke-width="1.5"/>
+<text x="831" y="163.46" font-size="19" font-weight="700" text-anchor="middle" fill="#225779" font-family="Arial, Helvetica, sans-serif">Mikey reads</text>
+<rect x="703" y="195" width="256" height="46" rx="6" fill="#c5eee5" stroke="none" stroke-width="1.5"/>
+<text x="831" y="224.46" font-size="19" font-weight="700" text-anchor="middle" fill="#007968" font-family="Arial, Helvetica, sans-serif">Suzy draws</text>
+<rect x="703" y="256" width="256" height="46" rx="6" fill="#fde2ce" stroke="none" stroke-width="1.5"/>
+<text x="831" y="285.46" font-size="19" font-weight="700" text-anchor="middle" fill="#ac461d" font-family="Arial, Helvetica, sans-serif">Contacts for B</text>
+</g></svg>

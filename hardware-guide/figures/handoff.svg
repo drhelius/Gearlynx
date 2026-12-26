@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="371" viewBox="0 0 1100 371" role="img"><title>Bus ownership during a drawing job</title>
+<rect x="0" y="0" width="1100" height="371" rx="0" fill="#faf8f0" stroke="none" stroke-width="1.5"/>
+<rect x="0" y="0" width="10" height="371" rx="0" fill="#007968" stroke="none" stroke-width="1.5"/>
+<text x="36" y="41" font-size="25" font-weight="700" text-anchor="start" fill="#142f42" font-family="Arial, Helvetica, sans-serif">Bus ownership during a drawing job</text>
+<polyline points="36,60 1068,60" fill="none" stroke="#b4c6c6" stroke-linejoin="round" stroke-width="1"/>
+<g transform="scale(1.1)"><polyline points="157,102 157,294" fill="none" stroke="#b4c6c6" stroke-linejoin="round" stroke-width="1.3"/>
+<rect x="158" y="123" width="111" height="53" rx="6" fill="#dae9fa" stroke="none" stroke-width="1.5"/>
+<text x="213.5" y="155.62" font-size="18" font-weight="700" text-anchor="middle" fill="#142f42" font-family="Arial, Helvetica, sans-serif">CPU</text>
+<polyline points="270,102 270,294" fill="none" stroke="#b4c6c6" stroke-linejoin="round" stroke-width="1.3"/>
+<rect x="271" y="123" width="145" height="53" rx="6" fill="#c5eee5" stroke="none" stroke-width="1.5"/>
+<text x="343.5" y="155.62" font-size="18" font-weight="700" text-anchor="middle" fill="#142f42" font-family="Arial, Helvetica, sans-serif">Suzy</text>
+<polyline points="417,102 417,294" fill="none" stroke="#b4c6c6" stroke-linejoin="round" stroke-width="1.3"/>
+<rect x="418" y="123" width="121" height="53" rx="6" fill="#fde2ce" stroke="none" stroke-width="1.5"/>
+<text x="478.5" y="155.62" font-size="18" font-weight="700" text-anchor="middle" fill="#142f42" font-family="Arial, Helvetica, sans-serif">LCD</text>
+<polyline points="540,102 540,294" fill="none" stroke="#b4c6c6" stroke-linejoin="round" stroke-width="1.3"/>
+<rect x="541" y="123" width="108" height="53" rx="6" fill="#c5eee5" stroke="none" stroke-width="1.5"/>
+<text x="595" y="155.62" font-size="18" font-weight="700" text-anchor="middle" fill="#142f42" font-family="Arial, Helvetica, sans-serif">Suzy</text>
+<polyline points="650,102 650,294" fill="none" stroke="#b4c6c6" stroke-linejoin="round" stroke-width="1.3"/>
+<rect x="651" y="123" width="132" height="53" rx="6" fill="#dae9fa" stroke="none" stroke-width="1.5"/>
+<text x="717" y="155.62" font-size="18" font-weight="700" text-anchor="middle" fill="#142f42" font-family="Arial, Helvetica, sans-serif">CPU</text>
+<polyline points="784,102 784,294" fill="none" stroke="#b4c6c6" stroke-linejoin="round" stroke-width="1.3"/>
+<rect x="785" y="123" width="110" height="53" rx="6" fill="#c5eee5" stroke="none" stroke-width="1.5"/>
+<text x="840" y="155.62" font-size="18" font-weight="700" text-anchor="middle" fill="#142f42" font-family="Arial, Helvetica, sans-serif">Suzy</text>
+<polyline points="896,102 896,294" fill="none" stroke="#b4c6c6" stroke-linejoin="round" stroke-width="1.3"/>
+<rect x="897" y="123" width="69" height="53" rx="6" fill="#dae9fa" stroke="none" stroke-width="1.5"/>
+<text x="931.5" y="155.62" font-size="18" font-weight="700" text-anchor="middle" fill="#142f42" font-family="Arial, Helvetica, sans-serif">CPU</text>
+<text x="35" y="154" font-size="17" font-weight="600" text-anchor="start" fill="#536877" font-family="Arial, Helvetica, sans-serif">Bus</text>
+<text x="35" y="229" font-size="17" font-weight="600" text-anchor="start" fill="#536877" font-family="Arial, Helvetica, sans-serif">CPU</text>
+<text x="35" y="285" font-size="17" font-weight="600" text-anchor="start" fill="#536877" font-family="Arial, Helvetica, sans-serif">Drawing</text>
+<rect x="158" y="196" width="111" height="49" rx="6" fill="#dae9fa" stroke="none" stroke-width="1.5"/>
+<text x="213.5" y="226.28" font-size="17" font-weight="700" text-anchor="middle" fill="#142f42" font-family="Arial, Helvetica, sans-serif">Run</text>
+<rect x="271" y="196" width="378" height="49" rx="6" fill="#e9eef3" stroke="none" stroke-width="1.5"/>
+<text x="460" y="226.28" font-size="17" font-weight="700" text-anchor="middle" fill="#142f42" font-family="Arial, Helvetica, sans-serif">Sleeping</text>
+<rect x="651" y="196" width="132" height="49" rx="6" fill="#dae9fa" stroke="none" stroke-width="1.5"/>
+<text x="717" y="226.28" font-size="17" font-weight="700" text-anchor="middle" fill="#142f42" font-family="Arial, Helvetica, sans-serif">Service</text>
+<rect x="785" y="196" width="110" height="49" rx="6" fill="#e9eef3" stroke="none" stroke-width="1.5"/>
+<text x="840" y="226.28" font-size="17" font-weight="700" text-anchor="middle" fill="#142f42" font-family="Arial, Helvetica, sans-serif">Sleep</text>
+<rect x="897" y="196" width="69" height="49" rx="6" fill="#dae9fa" stroke="none" stroke-width="1.5"/>
+<text x="931.5" y="226.28" font-size="17" font-weight="700" text-anchor="middle" fill="#142f42" font-family="Arial, Helvetica, sans-serif">Run</text>
+<polyline points="270,279 896,279" fill="none" stroke="#007968" stroke-linejoin="round" stroke-width="6"/>
+<circle cx="270" cy="279" r="7" fill="#007968"/>
+<circle cx="896" cy="279" r="7" fill="#007968"/>
+<text x="270" y="87" font-size="17" font-weight="500" text-anchor="middle" fill="#142f42" font-family="Arial, Helvetica, sans-serif">Lend bus</text>
+<polyline points="270,94 270,112" fill="none" stroke="#142f42" stroke-linejoin="round" stroke-width="2"/>
+<polyline points="276,107 270,118 264,107" fill="#142f42" stroke="#142f42" stroke-linejoin="round" stroke-width="1"/>
+<text x="417" y="87" font-size="17" font-weight="500" text-anchor="middle" fill="#142f42" font-family="Arial, Helvetica, sans-serif">Grant</text>
+<polyline points="417,94 417,112" fill="none" stroke="#142f42" stroke-linejoin="round" stroke-width="2"/>
+<polyline points="423,107 417,118 411,107" fill="#142f42" stroke="#142f42" stroke-linejoin="round" stroke-width="1"/>
+<text x="650" y="87" font-size="17" font-weight="500" text-anchor="middle" fill="#142f42" font-family="Arial, Helvetica, sans-serif">IRQ</text>
+<polyline points="650,94 650,112" fill="none" stroke="#142f42" stroke-linejoin="round" stroke-width="2"/>
+<polyline points="656,107 650,118 644,107" fill="#142f42" stroke="#142f42" stroke-linejoin="round" stroke-width="1"/>
+<text x="784" y="87" font-size="17" font-weight="500" text-anchor="middle" fill="#142f42" font-family="Arial, Helvetica, sans-serif">Resume</text>
+<polyline points="784,94 784,112" fill="none" stroke="#142f42" stroke-linejoin="round" stroke-width="2"/>
+<polyline points="790,107 784,118 778,107" fill="#142f42" stroke="#142f42" stroke-linejoin="round" stroke-width="1"/>
+<text x="896" y="87" font-size="17" font-weight="500" text-anchor="middle" fill="#142f42" font-family="Arial, Helvetica, sans-serif">Done</text>
+<polyline points="896,94 896,112" fill="none" stroke="#142f42" stroke-linejoin="round" stroke-width="2"/>
+<polyline points="902,107 896,118 890,107" fill="#142f42" stroke="#142f42" stroke-linejoin="round" stroke-width="1"/>
+<text x="583" y="313" font-size="18" font-weight="500" text-anchor="middle" fill="#007968" font-family="Arial, Helvetica, sans-serif">Sprite busy remains set through both interruptions</text>
+</g></svg>

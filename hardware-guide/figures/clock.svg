@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="336" viewBox="0 0 1100 336" role="img"><title>One microsecond at 16 MHz</title>
+<rect x="0" y="0" width="1100" height="336" rx="0" fill="#faf8f0" stroke="none" stroke-width="1.5"/>
+<rect x="0" y="0" width="10" height="336" rx="0" fill="#007968" stroke="none" stroke-width="1.5"/>
+<text x="36" y="41" font-size="25" font-weight="700" text-anchor="start" fill="#142f42" font-family="Arial, Helvetica, sans-serif">One microsecond at 16 MHz</text>
+<polyline points="36,60 1068,60" fill="none" stroke="#b4c6c6" stroke-linejoin="round" stroke-width="1"/>
+<g transform="scale(1.1)"><polyline points="177,88 177,264" fill="none" stroke="#b4c6c6" stroke-linejoin="round" stroke-width="1.3"/>
+<polyline points="225,88 225,264" fill="none" stroke="#b4c6c6" stroke-linejoin="round" stroke-width="1.3"/>
+<polyline points="273,88 273,264" fill="none" stroke="#b4c6c6" stroke-linejoin="round" stroke-width="1.3"/>
+<polyline points="321,88 321,264" fill="none" stroke="#b4c6c6" stroke-linejoin="round" stroke-width="1.3"/>
+<polyline points="369,88 369,264" fill="none" stroke="#b4c6c6" stroke-linejoin="round" stroke-width="1.3"/>
+<polyline points="417,88 417,264" fill="none" stroke="#b4c6c6" stroke-linejoin="round" stroke-width="1.3"/>
+<polyline points="465,88 465,264" fill="none" stroke="#b4c6c6" stroke-linejoin="round" stroke-width="1.3"/>
+<polyline points="513,88 513,264" fill="none" stroke="#b4c6c6" stroke-linejoin="round" stroke-width="1.3"/>
+<polyline points="561,88 561,264" fill="none" stroke="#b4c6c6" stroke-linejoin="round" stroke-width="1.3"/>
+<polyline points="609,88 609,264" fill="none" stroke="#b4c6c6" stroke-linejoin="round" stroke-width="1.3"/>
+<polyline points="657,88 657,264" fill="none" stroke="#b4c6c6" stroke-linejoin="round" stroke-width="1.3"/>
+<polyline points="705,88 705,264" fill="none" stroke="#b4c6c6" stroke-linejoin="round" stroke-width="1.3"/>
+<polyline points="753,88 753,264" fill="none" stroke="#b4c6c6" stroke-linejoin="round" stroke-width="1.3"/>
+<polyline points="801,88 801,264" fill="none" stroke="#b4c6c6" stroke-linejoin="round" stroke-width="1.3"/>
+<polyline points="849,88 849,264" fill="none" stroke="#b4c6c6" stroke-linejoin="round" stroke-width="1.3"/>
+<polyline points="897,88 897,264" fill="none" stroke="#b4c6c6" stroke-linejoin="round" stroke-width="1.3"/>
+<polyline points="945,88 945,264" fill="none" stroke="#b4c6c6" stroke-linejoin="round" stroke-width="1.3"/>
+<text x="30" y="129" font-size="17" font-weight="600" text-anchor="start" fill="#536877" font-family="Arial, Helvetica, sans-serif">Master clock</text>
+<polyline points="177,100 201,100 201,139 225,139 225,100 249,100 249,139 273,139 273,100 297,100 297,139 321,139 321,100 345,100 345,139 369,139 369,100 393,100 393,139 417,139 417,100 441,100 441,139 465,139 465,100 489,100 489,139 513,139 513,100 537,100 537,139 561,139 561,100 585,100 585,139 609,139 609,100 633,100 633,139 657,139 657,100 681,100 681,139 705,139 705,100 729,100 729,139 753,139 753,100 777,100 777,139 801,139 801,100 825,100 825,139 849,139 849,100 873,100 873,139 897,139 897,100 921,100 921,139 945,139" fill="none" stroke="#007968" stroke-linejoin="round" stroke-width="4"/>
+<text x="177" y="81" font-size="15" font-weight="500" text-anchor="middle" fill="#536877" font-family="Arial, Helvetica, sans-serif">0</text>
+<text x="225" y="81" font-size="15" font-weight="500" text-anchor="middle" fill="#536877" font-family="Arial, Helvetica, sans-serif">1</text>
+<text x="273" y="81" font-size="15" font-weight="500" text-anchor="middle" fill="#536877" font-family="Arial, Helvetica, sans-serif">2</text>
+<text x="321" y="81" font-size="15" font-weight="500" text-anchor="middle" fill="#536877" font-family="Arial, Helvetica, sans-serif">3</text>
+<text x="369" y="81" font-size="15" font-weight="500" text-anchor="middle" fill="#536877" font-family="Arial, Helvetica, sans-serif">4</text>
+<text x="417" y="81" font-size="15" font-weight="500" text-anchor="middle" fill="#536877" font-family="Arial, Helvetica, sans-serif">5</text>
+<text x="465" y="81" font-size="15" font-weight="500" text-anchor="middle" fill="#536877" font-family="Arial, Helvetica, sans-serif">6</text>
+<text x="513" y="81" font-size="15" font-weight="500" text-anchor="middle" fill="#536877" font-family="Arial, Helvetica, sans-serif">7</text>
+<text x="561" y="81" font-size="15" font-weight="500" text-anchor="middle" fill="#536877" font-family="Arial, Helvetica, sans-serif">8</text>
+<text x="609" y="81" font-size="15" font-weight="500" text-anchor="middle" fill="#536877" font-family="Arial, Helvetica, sans-serif">9</text>
+<text x="657" y="81" font-size="15" font-weight="500" text-anchor="middle" fill="#536877" font-family="Arial, Helvetica, sans-serif">10</text>
+<text x="705" y="81" font-size="15" font-weight="500" text-anchor="middle" fill="#536877" font-family="Arial, Helvetica, sans-serif">11</text>
+<text x="753" y="81" font-size="15" font-weight="500" text-anchor="middle" fill="#536877" font-family="Arial, Helvetica, sans-serif">12</text>
+<text x="801" y="81" font-size="15" font-weight="500" text-anchor="middle" fill="#536877" font-family="Arial, Helvetica, sans-serif">13</text>
+<text x="849" y="81" font-size="15" font-weight="500" text-anchor="middle" fill="#536877" font-family="Arial, Helvetica, sans-serif">14</text>
+<text x="897" y="81" font-size="15" font-weight="500" text-anchor="middle" fill="#536877" font-family="Arial, Helvetica, sans-serif">15</text>
+<text x="945" y="81" font-size="15" font-weight="500" text-anchor="middle" fill="#536877" font-family="Arial, Helvetica, sans-serif">16</text>
+<text x="30" y="189" font-size="17" font-weight="600" text-anchor="start" fill="#536877" font-family="Arial, Helvetica, sans-serif">Fast fetch</text>
+<rect x="177" y="162" width="192" height="41" rx="6" fill="#c5eee5" stroke="none" stroke-width="1.5"/>
+<text x="273" y="189.3" font-size="20" font-weight="700" text-anchor="middle" fill="#007968" font-family="Arial, Helvetica, sans-serif">4 ticks</text>
+<text x="382" y="189" font-size="18" font-weight="500" text-anchor="start" fill="#142f42" font-family="Arial, Helvetica, sans-serif">250 ns</text>
+<text x="30" y="244" font-size="17" font-weight="600" text-anchor="start" fill="#536877" font-family="Arial, Helvetica, sans-serif">RAM access</text>
+<rect x="177" y="217" width="240" height="41" rx="6" fill="#fde2ce" stroke="none" stroke-width="1.5"/>
+<text x="297" y="244.3" font-size="20" font-weight="700" text-anchor="middle" fill="#ac461d" font-family="Arial, Helvetica, sans-serif">5 ticks</text>
+<text x="430" y="244" font-size="18" font-weight="500" text-anchor="start" fill="#142f42" font-family="Arial, Helvetica, sans-serif">312.5 ns</text>
+<text x="561" y="291" font-size="18" font-weight="700" text-anchor="middle" fill="#142f42" font-family="Arial, Helvetica, sans-serif">16 ticks = 1 µs</text>
+</g></svg>

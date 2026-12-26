@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="386" viewBox="0 0 1100 386" role="img"><title>Sending one byte from idle    /    serial clock events</title>
+<rect x="0" y="0" width="1100" height="386" rx="0" fill="#faf8f0" stroke="none" stroke-width="1.5"/>
+<rect x="0" y="0" width="10" height="386" rx="0" fill="#007968" stroke="none" stroke-width="1.5"/>
+<text x="36" y="41" font-size="25" font-weight="700" text-anchor="start" fill="#142f42" font-family="Arial, Helvetica, sans-serif">Sending one byte from idle    /    serial clock events</text>
+<polyline points="36,60 1068,60" fill="none" stroke="#b4c6c6" stroke-linejoin="round" stroke-width="1"/>
+<g transform="scale(1.1)"><polyline points="173,96 173,321" fill="none" stroke="#b4c6c6" stroke-linejoin="round" stroke-width="1.3"/>
+<polyline points="228,96 228,321" fill="none" stroke="#b4c6c6" stroke-linejoin="round" stroke-width="1.3"/>
+<polyline points="283,96 283,321" fill="none" stroke="#b4c6c6" stroke-linejoin="round" stroke-width="1.3"/>
+<polyline points="338,96 338,321" fill="none" stroke="#b4c6c6" stroke-linejoin="round" stroke-width="1.3"/>
+<polyline points="393,96 393,321" fill="none" stroke="#b4c6c6" stroke-linejoin="round" stroke-width="1.3"/>
+<polyline points="448,96 448,321" fill="none" stroke="#b4c6c6" stroke-linejoin="round" stroke-width="1.3"/>
+<polyline points="503,96 503,321" fill="none" stroke="#b4c6c6" stroke-linejoin="round" stroke-width="1.3"/>
+<polyline points="558,96 558,321" fill="none" stroke="#b4c6c6" stroke-linejoin="round" stroke-width="1.3"/>
+<polyline points="613,96 613,321" fill="none" stroke="#b4c6c6" stroke-linejoin="round" stroke-width="1.3"/>
+<polyline points="668,96 668,321" fill="none" stroke="#b4c6c6" stroke-linejoin="round" stroke-width="1.3"/>
+<polyline points="723,96 723,321" fill="none" stroke="#b4c6c6" stroke-linejoin="round" stroke-width="1.3"/>
+<polyline points="778,96 778,321" fill="none" stroke="#b4c6c6" stroke-linejoin="round" stroke-width="1.3"/>
+<polyline points="833,96 833,321" fill="none" stroke="#b4c6c6" stroke-linejoin="round" stroke-width="1.3"/>
+<polyline points="888,96 888,321" fill="none" stroke="#b4c6c6" stroke-linejoin="round" stroke-width="1.3"/>
+<polyline points="943,96 943,321" fill="none" stroke="#b4c6c6" stroke-linejoin="round" stroke-width="1.3"/>
+<text x="29" y="90" font-size="17" font-weight="600" text-anchor="start" fill="#536877" font-family="Arial, Helvetica, sans-serif">Bit clock</text>
+<text x="228" y="88" font-size="16" font-weight="500" text-anchor="middle" fill="#142f42" font-family="Arial, Helvetica, sans-serif">1</text>
+<text x="283" y="88" font-size="16" font-weight="500" text-anchor="middle" fill="#142f42" font-family="Arial, Helvetica, sans-serif">2</text>
+<text x="338" y="88" font-size="16" font-weight="500" text-anchor="middle" fill="#142f42" font-family="Arial, Helvetica, sans-serif">3</text>
+<text x="393" y="88" font-size="16" font-weight="500" text-anchor="middle" fill="#142f42" font-family="Arial, Helvetica, sans-serif">4</text>
+<text x="448" y="88" font-size="16" font-weight="500" text-anchor="middle" fill="#142f42" font-family="Arial, Helvetica, sans-serif">5</text>
+<text x="503" y="88" font-size="16" font-weight="500" text-anchor="middle" fill="#142f42" font-family="Arial, Helvetica, sans-serif">6</text>
+<text x="558" y="88" font-size="16" font-weight="500" text-anchor="middle" fill="#142f42" font-family="Arial, Helvetica, sans-serif">7</text>
+<text x="613" y="88" font-size="16" font-weight="500" text-anchor="middle" fill="#142f42" font-family="Arial, Helvetica, sans-serif">8</text>
+<text x="668" y="88" font-size="16" font-weight="500" text-anchor="middle" fill="#142f42" font-family="Arial, Helvetica, sans-serif">9</text>
+<text x="723" y="88" font-size="16" font-weight="500" text-anchor="middle" fill="#142f42" font-family="Arial, Helvetica, sans-serif">10</text>
+<text x="778" y="88" font-size="16" font-weight="500" text-anchor="middle" fill="#142f42" font-family="Arial, Helvetica, sans-serif">11</text>
+<text x="833" y="88" font-size="16" font-weight="500" text-anchor="middle" fill="#142f42" font-family="Arial, Helvetica, sans-serif">12</text>
+<text x="888" y="88" font-size="16" font-weight="500" text-anchor="middle" fill="#142f42" font-family="Arial, Helvetica, sans-serif">13</text>
+<text x="32" y="191" font-size="17" font-weight="600" text-anchor="start" fill="#536877" font-family="Arial, Helvetica, sans-serif">TXRDY</text>
+<polyline points="173,199 228,199 228,199 283,199 283,166 338,166 338,166 393,166 393,166 448,166 448,166 503,166 503,166 558,166 558,166 613,166 613,166 668,166 668,166 723,166 723,166 778,166 778,166 833,166 833,166 888,166 888,166 943,166" fill="none" stroke="#225779" stroke-linejoin="round" stroke-width="4"/>
+<text x="32" y="248" font-size="17" font-weight="600" text-anchor="start" fill="#536877" font-family="Arial, Helvetica, sans-serif">RXRDY</text>
+<polyline points="173,256 228,256 228,256 283,256 283,256 338,256 338,256 393,256 393,256 448,256 448,256 503,256 503,256 558,256 558,256 613,256 613,256 668,256 668,256 723,256 723,256 778,256 778,256 833,256 833,223 888,223 888,223 943,223" fill="none" stroke="#007968" stroke-linejoin="round" stroke-width="4"/>
+<text x="32" y="305" font-size="17" font-weight="600" text-anchor="start" fill="#536877" font-family="Arial, Helvetica, sans-serif">TXEMPTY</text>
+<polyline points="173,313 228,313 228,313 283,313 283,313 338,313 338,313 393,313 393,313 448,313 448,313 503,313 503,313 558,313 558,313 613,313 613,313 668,313 668,313 723,313 723,313 778,313 778,313 833,313 833,313 888,313 888,280 943,280" fill="none" stroke="#ac461d" stroke-linejoin="round" stroke-width="4"/>
+<rect x="283" y="107" width="53" height="36" rx="6" fill="#fde2ce" stroke="none" stroke-width="1.5"/>
+<text x="309.5" y="130.44" font-size="16" font-weight="700" text-anchor="middle" fill="#142f42" font-family="Arial, Helvetica, sans-serif">Start</text>
+<rect x="338" y="107" width="53" height="36" rx="6" fill="#dae9fa" stroke="none" stroke-width="1.5"/>
+<text x="364.5" y="130.44" font-size="16" font-weight="700" text-anchor="middle" fill="#142f42" font-family="Arial, Helvetica, sans-serif">0</text>
+<rect x="393" y="107" width="53" height="36" rx="6" fill="#dae9fa" stroke="none" stroke-width="1.5"/>
+<text x="419.5" y="130.44" font-size="16" font-weight="700" text-anchor="middle" fill="#142f42" font-family="Arial, Helvetica, sans-serif">1</text>
+<rect x="448" y="107" width="53" height="36" rx="6" fill="#dae9fa" stroke="none" stroke-width="1.5"/>
+<text x="474.5" y="130.44" font-size="16" font-weight="700" text-anchor="middle" fill="#142f42" font-family="Arial, Helvetica, sans-serif">2</text>
+<rect x="503" y="107" width="53" height="36" rx="6" fill="#dae9fa" stroke="none" stroke-width="1.5"/>
+<text x="529.5" y="130.44" font-size="16" font-weight="700" text-anchor="middle" fill="#142f42" font-family="Arial, Helvetica, sans-serif">3</text>
+<rect x="558" y="107" width="53" height="36" rx="6" fill="#dae9fa" stroke="none" stroke-width="1.5"/>
+<text x="584.5" y="130.44" font-size="16" font-weight="700" text-anchor="middle" fill="#142f42" font-family="Arial, Helvetica, sans-serif">4</text>
+<rect x="613" y="107" width="53" height="36" rx="6" fill="#dae9fa" stroke="none" stroke-width="1.5"/>
+<text x="639.5" y="130.44" font-size="16" font-weight="700" text-anchor="middle" fill="#142f42" font-family="Arial, Helvetica, sans-serif">5</text>
+<rect x="668" y="107" width="53" height="36" rx="6" fill="#dae9fa" stroke="none" stroke-width="1.5"/>
+<text x="694.5" y="130.44" font-size="16" font-weight="700" text-anchor="middle" fill="#142f42" font-family="Arial, Helvetica, sans-serif">6</text>
+<rect x="723" y="107" width="53" height="36" rx="6" fill="#dae9fa" stroke="none" stroke-width="1.5"/>
+<text x="749.5" y="130.44" font-size="16" font-weight="700" text-anchor="middle" fill="#142f42" font-family="Arial, Helvetica, sans-serif">7</text>
+<rect x="778" y="107" width="53" height="36" rx="6" fill="#dae9fa" stroke="none" stroke-width="1.5"/>
+<text x="804.5" y="130.44" font-size="16" font-weight="700" text-anchor="middle" fill="#142f42" font-family="Arial, Helvetica, sans-serif">9th</text>
+<rect x="833" y="107" width="53" height="36" rx="6" fill="#fde2ce" stroke="none" stroke-width="1.5"/>
+<text x="859.5" y="130.44" font-size="16" font-weight="700" text-anchor="middle" fill="#142f42" font-family="Arial, Helvetica, sans-serif">Stop</text>
+<text x="32" y="131" font-size="17" font-weight="600" text-anchor="start" fill="#536877" font-family="Arial, Helvetica, sans-serif">Bit on wire</text>
+<text x="548" y="339" font-size="16" font-weight="500" text-anchor="middle" fill="#536877" font-family="Arial, Helvetica, sans-serif">No intervening writes or reads of SERDAT</text>
+</g></svg>

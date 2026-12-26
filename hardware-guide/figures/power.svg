@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="400" viewBox="0 0 1100 400" role="img"><title>Power and display circuits</title>
+<rect x="0" y="0" width="1100" height="400" rx="0" fill="#faf8f0" stroke="none" stroke-width="1.5"/>
+<rect x="0" y="0" width="10" height="400" rx="0" fill="#007968" stroke="none" stroke-width="1.5"/>
+<text x="36" y="41" font-size="25" font-weight="700" text-anchor="start" fill="#142f42" font-family="Arial, Helvetica, sans-serif">Power and display circuits</text>
+<polyline points="36,60 1068,60" fill="none" stroke="#b4c6c6" stroke-linejoin="round" stroke-width="1"/>
+<g transform="scale(1.1)"><rect x="33" y="82" width="188" height="81" rx="6" fill="#dae9fa" stroke="none" stroke-width="1.5"/>
+<text x="127" y="116.30000000000001" font-size="20" font-weight="700" text-anchor="middle" fill="#225779" font-family="Arial, Helvetica, sans-serif">Six cells</text>
+<text x="127" y="142.3" font-size="20" font-weight="500" text-anchor="middle" fill="#225779" font-family="Arial, Helvetica, sans-serif">or DC jack</text>
+<rect x="298" y="82" width="176" height="81" rx="6" fill="#142f42" stroke="none" stroke-width="1.5"/>
+<text x="386" y="129.3" font-size="20" font-weight="700" text-anchor="middle" fill="#ffffff" font-family="Arial, Helvetica, sans-serif">Power latch</text>
+<polyline points="221,122 292,122" fill="none" stroke="#007968" stroke-linejoin="round" stroke-width="3"/>
+<polyline points="287,116 298,122 287,128" fill="#007968" stroke="#007968" stroke-linejoin="round" stroke-width="1"/>
+<rect x="553" y="82" width="172" height="81" rx="6" fill="#c5eee5" stroke="none" stroke-width="1.5"/>
+<text x="639" y="129.3" font-size="20" font-weight="700" text-anchor="middle" fill="#007968" font-family="Arial, Helvetica, sans-serif">Regulator</text>
+<polyline points="474,122 547,122" fill="none" stroke="#007968" stroke-linejoin="round" stroke-width="3"/>
+<polyline points="542,116 553,122 542,128" fill="#007968" stroke="#007968" stroke-linejoin="round" stroke-width="1"/>
+<rect x="802" y="82" width="160" height="81" rx="6" fill="#c5eee5" stroke="none" stroke-width="1.5"/>
+<text x="882" y="129.3" font-size="20" font-weight="700" text-anchor="middle" fill="#007968" font-family="Arial, Helvetica, sans-serif">Logic</text>
+<polyline points="725,122 796,122" fill="none" stroke="#007968" stroke-linejoin="round" stroke-width="3"/>
+<polyline points="791,116 802,122 791,128" fill="#007968" stroke="#007968" stroke-linejoin="round" stroke-width="1"/>
+<rect x="33" y="219" width="188" height="87" rx="6" fill="#e9eef3" stroke="none" stroke-width="1.5"/>
+<text x="127" y="256.3" font-size="20" font-weight="700" text-anchor="middle" fill="#142f42" font-family="Arial, Helvetica, sans-serif">Cartridge</text>
+<text x="127" y="282.3" font-size="20" font-weight="500" text-anchor="middle" fill="#142f42" font-family="Arial, Helvetica, sans-serif">interlock</text>
+<polyline points="221,261 267,261 267,148" fill="none" stroke="#007968" stroke-linejoin="round" stroke-width="3"/>
+<polyline points="267,148 292,148" fill="none" stroke="#007968" stroke-linejoin="round" stroke-width="3"/>
+<polyline points="287,142 298,148 287,154" fill="#007968" stroke="#007968" stroke-linejoin="round" stroke-width="1"/>
+<rect x="298" y="253" width="176" height="76" rx="6" fill="#fde2ce" stroke="none" stroke-width="1.5"/>
+<text x="386" y="297.46" font-size="19" font-weight="700" text-anchor="middle" fill="#ac461d" font-family="Arial, Helvetica, sans-serif">Lamp inverter</text>
+<polyline points="385,163 385,247" fill="none" stroke="#ac461d" stroke-linejoin="round" stroke-width="3"/>
+<polyline points="391,242 385,253 379,242" fill="#ac461d" stroke="#ac461d" stroke-linejoin="round" stroke-width="1"/>
+<rect x="553" y="253" width="172" height="76" rx="6" fill="#fde2ce" stroke="none" stroke-width="1.5"/>
+<text x="639" y="297.8" font-size="20" font-weight="700" text-anchor="middle" fill="#ac461d" font-family="Arial, Helvetica, sans-serif">Backlight</text>
+<polyline points="474,291 547,291" fill="none" stroke="#ac461d" stroke-linejoin="round" stroke-width="3"/>
+<polyline points="542,285 553,291 542,297" fill="#ac461d" stroke="#ac461d" stroke-linejoin="round" stroke-width="1"/>
+<rect x="553" y="183" width="172" height="54" rx="6" fill="#dae9fa" stroke="none" stroke-width="1.5"/>
+<text x="639" y="216.46" font-size="19" font-weight="700" text-anchor="middle" fill="#225779" font-family="Arial, Helvetica, sans-serif">Panel bias</text>
+<polyline points="639,163 639,177" fill="none" stroke="#225779" stroke-linejoin="round" stroke-width="3"/>
+<polyline points="645,172 639,183 633,172" fill="#225779" stroke="#225779" stroke-linejoin="round" stroke-width="1"/>
+<rect x="802" y="183" width="160" height="54" rx="6" fill="#dae9fa" stroke="none" stroke-width="1.5"/>
+<text x="882" y="216.8" font-size="20" font-weight="700" text-anchor="middle" fill="#225779" font-family="Arial, Helvetica, sans-serif">LCD</text>
+<polyline points="725,210 796,210" fill="none" stroke="#225779" stroke-linejoin="round" stroke-width="3"/>
+<polyline points="791,204 802,210 791,216" fill="#225779" stroke="#225779" stroke-linejoin="round" stroke-width="1"/>
+<polyline points="725,291 882,291" fill="none" stroke="#ac461d" stroke-linejoin="round" stroke-width="3"/>
+<polyline points="882,291 882,243" fill="none" stroke="#ac461d" stroke-linejoin="round" stroke-width="3"/>
+<polyline points="876,248 882,237 888,248" fill="#ac461d" stroke="#ac461d" stroke-linejoin="round" stroke-width="1"/>
+<text x="826" y="318" font-size="17" font-weight="500" text-anchor="middle" fill="#ac461d" font-family="Arial, Helvetica, sans-serif">Light</text>
+<rect x="309" y="187" width="154" height="23" rx="0" fill="#faf8f0" stroke="none" stroke-width="1.5"/>
+<text x="385" y="204" font-size="16" font-weight="500" text-anchor="middle" fill="#ac461d" font-family="Arial, Helvetica, sans-serif">Lamp control</text>
+</g></svg>

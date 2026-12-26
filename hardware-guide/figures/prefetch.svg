@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="361" viewBox="0 0 1100 361" role="img"><title>Mikey reads one group ahead</title>
+<rect x="0" y="0" width="1100" height="361" rx="0" fill="#faf8f0" stroke="none" stroke-width="1.5"/>
+<rect x="0" y="0" width="10" height="361" rx="0" fill="#007968" stroke="none" stroke-width="1.5"/>
+<text x="36" y="41" font-size="25" font-weight="700" text-anchor="start" fill="#142f42" font-family="Arial, Helvetica, sans-serif">Mikey reads one group ahead</text>
+<polyline points="36,60 1068,60" fill="none" stroke="#b4c6c6" stroke-linejoin="round" stroke-width="1"/>
+<g transform="scale(1.1)"><text x="34" y="117" font-size="17" font-weight="600" text-anchor="start" fill="#536877" font-family="Arial, Helvetica, sans-serif">LCD</text>
+<text x="34" y="183" font-size="17" font-weight="600" text-anchor="start" fill="#536877" font-family="Arial, Helvetica, sans-serif">RAM</text>
+<text x="34" y="283" font-size="17" font-weight="600" text-anchor="start" fill="#536877" font-family="Arial, Helvetica, sans-serif">Pixels</text>
+<rect x="147" y="83" width="196" height="54" rx="6" fill="#c5eee5" stroke="none" stroke-width="1.5"/>
+<text x="245" y="116.8" font-size="20" font-weight="700" text-anchor="middle" fill="#007968" font-family="Arial, Helvetica, sans-serif">G6</text>
+<rect x="159" y="158" width="29" height="33" rx="0" fill="#ac461d" stroke="none" stroke-width="1.5"/>
+<text x="198" y="181" font-size="18" font-weight="700" text-anchor="start" fill="#ac461d" font-family="Arial, Helvetica, sans-serif">Read G7</text>
+<polyline points="174,191 174,219 349,219 349,204" fill="none" stroke="#225779" stroke-linejoin="round" stroke-width="2.4"/>
+<polyline points="349,204 349,145" fill="none" stroke="#225779" stroke-linejoin="round" stroke-width="2.4"/>
+<polyline points="343,150 349,139 355,150" fill="#225779" stroke="#225779" stroke-linejoin="round" stroke-width="1"/>
+<rect x="147" y="249" width="196" height="53" rx="6" fill="#dae9fa" stroke="none" stroke-width="1.5"/>
+<text x="245" y="282.3" font-size="20" font-weight="700" text-anchor="middle" fill="#225779" font-family="Arial, Helvetica, sans-serif">96–111</text>
+<rect x="346" y="83" width="196" height="54" rx="6" fill="#c5eee5" stroke="none" stroke-width="1.5"/>
+<text x="444" y="116.8" font-size="20" font-weight="700" text-anchor="middle" fill="#007968" font-family="Arial, Helvetica, sans-serif">G7</text>
+<rect x="358" y="158" width="29" height="33" rx="0" fill="#ac461d" stroke="none" stroke-width="1.5"/>
+<text x="397" y="181" font-size="18" font-weight="700" text-anchor="start" fill="#ac461d" font-family="Arial, Helvetica, sans-serif">Read G8</text>
+<polyline points="373,191 373,219 548,219 548,204" fill="none" stroke="#225779" stroke-linejoin="round" stroke-width="2.4"/>
+<polyline points="548,204 548,145" fill="none" stroke="#225779" stroke-linejoin="round" stroke-width="2.4"/>
+<polyline points="542,150 548,139 554,150" fill="#225779" stroke="#225779" stroke-linejoin="round" stroke-width="1"/>
+<rect x="346" y="249" width="196" height="53" rx="6" fill="#dae9fa" stroke="none" stroke-width="1.5"/>
+<text x="444" y="282.3" font-size="20" font-weight="700" text-anchor="middle" fill="#225779" font-family="Arial, Helvetica, sans-serif">112–127</text>
+<rect x="545" y="83" width="196" height="54" rx="6" fill="#c5eee5" stroke="none" stroke-width="1.5"/>
+<text x="643" y="116.8" font-size="20" font-weight="700" text-anchor="middle" fill="#007968" font-family="Arial, Helvetica, sans-serif">G8</text>
+<rect x="557" y="158" width="29" height="33" rx="0" fill="#ac461d" stroke="none" stroke-width="1.5"/>
+<text x="596" y="181" font-size="18" font-weight="700" text-anchor="start" fill="#ac461d" font-family="Arial, Helvetica, sans-serif">Read G9</text>
+<polyline points="572,191 572,219 747,219 747,204" fill="none" stroke="#225779" stroke-linejoin="round" stroke-width="2.4"/>
+<polyline points="747,204 747,145" fill="none" stroke="#225779" stroke-linejoin="round" stroke-width="2.4"/>
+<polyline points="741,150 747,139 753,150" fill="#225779" stroke="#225779" stroke-linejoin="round" stroke-width="1"/>
+<rect x="545" y="249" width="196" height="53" rx="6" fill="#dae9fa" stroke="none" stroke-width="1.5"/>
+<text x="643" y="282.3" font-size="20" font-weight="700" text-anchor="middle" fill="#225779" font-family="Arial, Helvetica, sans-serif">128–143</text>
+<rect x="744" y="83" width="196" height="54" rx="6" fill="#c5eee5" stroke="none" stroke-width="1.5"/>
+<text x="842" y="116.8" font-size="20" font-weight="700" text-anchor="middle" fill="#007968" font-family="Arial, Helvetica, sans-serif">G9</text>
+<rect x="756" y="158" width="29" height="33" rx="0" fill="#ac461d" stroke="none" stroke-width="1.5"/>
+<text x="795" y="181" font-size="18" font-weight="700" text-anchor="start" fill="#ac461d" font-family="Arial, Helvetica, sans-serif">Next G0</text>
+<rect x="744" y="249" width="196" height="53" rx="6" fill="#dae9fa" stroke="none" stroke-width="1.5"/>
+<text x="842" y="282.3" font-size="20" font-weight="700" text-anchor="middle" fill="#225779" font-family="Arial, Helvetica, sans-serif">144–159</text>
+<text x="498" y="239" font-size="16" font-weight="500" text-anchor="middle" fill="#225779" font-family="Arial, Helvetica, sans-serif">Held until the next transfer</text>
+</g></svg>
