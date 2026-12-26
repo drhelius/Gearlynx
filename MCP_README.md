@@ -27,11 +27,7 @@ These MCP Bundles (`.mcpb`) package Gearlynx with its MCP server configuration f
       <td><a href="https://github.com/drhelius/Gearlynx/releases/download/1.2.42/Gearlynx-1.2.42-mcpb-windows-arm64.mcpb">Gearlynx-1.2.42-mcpb-windows-arm64.mcpb</a></td>
     </tr>
     <tr>
-      <td rowspan="2"><strong>macOS</strong></td>
-      <td>x64</td>
-      <td><a href="https://github.com/drhelius/Gearlynx/releases/download/1.2.42/Gearlynx-1.2.42-mcpb-macos-x64.mcpb">Gearlynx-1.2.42-mcpb-macos-x64.mcpb</a></td>
-    </tr>
-    <tr>
+      <td><strong>macOS</strong></td>
       <td>ARM64</td>
       <td><a href="https://github.com/drhelius/Gearlynx/releases/download/1.2.42/Gearlynx-1.2.42-mcpb-macos-arm64.mcpb">Gearlynx-1.2.42-mcpb-macos-arm64.mcpb</a></td>
     </tr>
