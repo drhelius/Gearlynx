@@ -77,9 +77,9 @@ The HTTP transport mode runs the emulator with an embedded web server on `127.0.
 
 ### Headless Mode
 
-Add `--headless` to run without a GUI window. This is useful for servers, CLI agents, or any machine without a display. All MCP tools work identically in headless mode. Requires `--mcp-stdio` or `--mcp-http`.
+Use `--headless` with `--mcp-stdio` or `--mcp-http` to run MCP without a GUI window. This is useful for servers, CLI agents, or any machine without a display. All MCP tools work identically in headless mode.
 
-Headless mode keeps the emulated screen and audio available to MCP without opening a window or a host audio device.
+The emulated screen and audio remain available to MCP. Gearlynx opens a host audio device only if you also enable the debug monitor with `--debug-monitor` or `--debug-monitor-port N`.
 
 A save state can be loaded at launch too, with `--load-state 1` for slot 1 or `--load-state FILE` for a state file; run `gearlynx --help` for the full list.
 
