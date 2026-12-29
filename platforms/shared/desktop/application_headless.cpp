@@ -54,7 +54,7 @@ int application_headless_init(const ApplicationParams& params)
         return 1;
     }
 
-    if (!emu_init(false))
+    if (!emu_init(params.debug_monitor_port > 0))
     {
         Error("Failed to initialize emulator");
         SDL_Quit();
