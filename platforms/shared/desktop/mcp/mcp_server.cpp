@@ -2484,8 +2484,10 @@ json McpServer::ExecuteCommand(const std::string& toolName, const json& argument
         if (!parse_hex_bytes(bytesStr, data))
             return {{"error", "Invalid byte format"}};
 
-        m_debugAdapter.WriteMemoryArea(area, offset, data);
-        return {{"success", true}, {"area", area}, {"offset", offsetStr}, {"bytes_written", data.size()}};
+        size_t written = m_debugAdapter.WriteMemoryArea(area, offset, data);
+        if (written != data.size())
+            return {{"error", "Memory area is unavailable, out of range, or read-only"}, {"bytes_written", written}};
+        return {{"success", true}, {"area", area}, {"offset", offsetStr}, {"bytes_written", written}};
     }
     // Registers
     else if (normalizedTool == "write_6502_register")

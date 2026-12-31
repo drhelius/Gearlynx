@@ -779,7 +779,9 @@ json DebugMonitorServer::HandleMemorySet(const json& params)
         data.push_back(b);
     }
 
-    m_debug_adapter->WriteMemoryArea(area, offset, data);
+    if (m_debug_adapter->WriteMemoryArea(area, offset, data) != data.size())
+        return {{"error", "memory area is unavailable or out of range"}};
+
     return {{"ok", true}};
 }
 
