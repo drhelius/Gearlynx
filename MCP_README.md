@@ -366,6 +366,7 @@ The server exposes tools organized in the following categories:
 ### Execution Control
 - `debug_pause` - Pause emulation
 - `debug_continue` - Resume emulation. Without the debugger it resumes a paused game and leaves the debugger off
+- `pause_emulation` - Pause or resume the game without the debugger with `paused`; omit it to query. It answers `paused`. A stopped debugger stays stopped: resuming then adds a `note` pointing to `debug_continue`
 - `debug_step_into` - Step into next 6502 instruction (enters subroutines)
 - `debug_step_over` - Step over next 6502 instruction (skips subroutines like JSR)
 - `debug_step_out` - Step out of current subroutine (continues until RTS/RTI)
