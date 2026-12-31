@@ -30,6 +30,7 @@
 
 Mikey::Mikey(Suzy* suzy, Input* input, Media* media, M6502* m6502, Bus* bus, Random* random)
 {
+    memset(&m_state, 0, sizeof(m_state));
     m_suzy = suzy;
     m_input = input;
     m_media = media;

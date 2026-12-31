@@ -103,6 +103,7 @@ void Media::Reset()
     m_page_offset = 0;
     m_shift_register_strobe = false;
     m_shift_register_bit = false;
+    m_audin_value = false;
     memset(m_nvram, 0, NVRAM_SIZE);
     ApplyEEPROMConfiguration();
 }
