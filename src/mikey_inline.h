@@ -817,7 +817,7 @@ inline void Mikey::WriteTimer(u16 address, u8 value)
         DebugMikey("Setting Timer %d Control B to %02X (was %02X)", i, value, m_state.timers[i].control_b);
         if (IS_NOT_SET_BIT(t->control_b, 1) && IS_SET_BIT(value, 1))
             BorrowInTimer(i, t);
-        t->control_b = value & 0x08;
+        t->control_b = IS_SET_BIT(t->control_a, 6) ? 0 : (value & 0x08);
         UpdateTimerStatusMask(i);
         UpdateTimerServiceMask(i);
         UpdateIRQs();
@@ -978,7 +978,7 @@ inline void Mikey::WriteAudio(u16 address, u8 value)
                 TraceAudioEvent(TRACE_MIKEY_AUDIO_CLOCK, i, 0, 0);
 #endif
         }
-        c->other = value & 0xF8;
+        c->other = value & (IS_SET_BIT(c->control, 6) ? 0xF0 : 0xF8);
         RebuildLFSR(c);
         UpdateTimerStatusMask(k_mikey_audio_slots[i]);
         UpdateTimerServiceMask(k_mikey_audio_slots[i]);
@@ -1508,7 +1508,9 @@ INLINE bool Mikey::BorrowInTimer(int i, GLYNX_Mikey_Timer* t)
     else
     {
         t->control_b = SET_BIT(t->control_b, 0); // Borrow Out
-        t->control_b = SET_BIT(t->control_b, 3); // Timer Done
+
+        if (IS_NOT_SET_BIT(t->control_a, 6))
+            t->control_b = SET_BIT(t->control_b, 3); // Timer Done
 
         int link = k_mikey_timer_forward_links[i];
 
@@ -1614,7 +1616,9 @@ INLINE bool Mikey::BorrowInChannel(int i, GLYNX_Mikey_Audio* c)
     else
     {
         c->other = SET_BIT(c->other, 0); // Borrow Out
-        c->other = SET_BIT(c->other, 3); // Timer done
+
+        if (IS_NOT_SET_BIT(c->control, 6))
+            c->other = SET_BIT(c->other, 3); // Timer done
 
         int link = k_mikey_audio_forward_links[i];
 
