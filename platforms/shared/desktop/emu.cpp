@@ -364,6 +364,10 @@ void emu_update(void)
         if (executed)
         {
             Debug_Command debug_command = emu_debug_command;
+
+            if (debug_command == Debug_Command_Step)
+                core->GetM6502()->ClearRunToBreakpoint();
+
             rewind_commit_seek();
             emu_debug_monitor_notify_resumed();
             update_scb_accumulation();
@@ -399,6 +403,9 @@ void emu_update(void)
         }
         else if (executed && emu_debug_command != Debug_Command_Continue)
             emu_debug_command = Debug_Command_None;
+
+        if (executed && emu_debug_command == Debug_Command_None)
+            core->GetM6502()->ClearRunToBreakpoint();
 
         if (emu_debug_command == Debug_Command_None && executed)
         {
@@ -1133,6 +1140,7 @@ void emu_debug_step_frames(int frames)
         frames = 1;
 
     core->Pause(false);
+    core->GetM6502()->ClearRunToBreakpoint();
     emu_debug_step_frames_pending += frames;
     emu_debug_command = Debug_Command_StepFrame;
 }
@@ -1140,6 +1148,7 @@ void emu_debug_step_frames(int frames)
 void emu_debug_break(void)
 {
     core->Pause(false);
+    core->GetM6502()->ClearRunToBreakpoint();
     emu_debug_step_frames_pending = 0;
     if (emu_debug_command == Debug_Command_Continue || emu_debug_command == Debug_Command_StepFrame)
     {

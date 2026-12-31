@@ -116,6 +116,7 @@ public:
     bool AddBreakpoint(char* text, bool read, bool write, bool execute);
     bool AddBreakpoint(u16 address);
     void AddRunToBreakpoint(u16 address);
+    void ClearRunToBreakpoint();
     void RemoveBreakpoint(u16 address);
     bool IsBreakpoint(u16 address);
     std::vector<GLYNX_Breakpoint>* GetBreakpoints();
