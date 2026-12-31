@@ -35,6 +35,7 @@
 EXTERN uint32_t ogl_renderer_emu_texture;
 EXTERN uint32_t ogl_renderer_emu_debug_framebuffer[5];
 EXTERN uint32_t ogl_renderer_emu_debug_sprites[DEBUG_MAX_SPRITES];
+EXTERN uint32_t ogl_renderer_emu_debug_checkerboard;
 EXTERN uint32_t ogl_renderer_emu_savestates;
 EXTERN const char* ogl_renderer_opengl_version;
 

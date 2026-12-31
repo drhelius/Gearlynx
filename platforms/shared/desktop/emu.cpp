@@ -91,6 +91,8 @@ static void update_debug_framebuffers(void);
 static void update_debug_sprites(void);
 static void update_debug_sprites_accumulated(void);
 static void render_debug_sprites(int count);
+static bool is_sprite_pen_transparent(int type, u8 pen);
+static u8* create_sprite_checkerboard(const u8* source, int width, int height);
 static void get_video_recording_size(const GLYNX_Runtime_Info& runtime, int* width, int* height);
 static void reset_rewind_timing(void);
 static int get_rewind_pop_budget(void);
@@ -1193,7 +1195,7 @@ bool emu_save_screenshot(const char* file_path)
     return true;
 }
 
-bool emu_save_sprite(const char* file_path, int index)
+bool emu_save_sprite(const char* file_path, int index, bool checkerboard)
 {
     if (index < 0 || index >= DEBUG_MAX_SPRITES)
         return false;
@@ -1205,7 +1207,20 @@ bool emu_save_sprite(const char* file_path, int index)
     if (!buffer || width <= 0 || height <= 0)
         return false;
 
-    if (!stbi_write_png(file_path, width, height, 4, buffer, 512 * 4))
+    int stride = 512 * 4;
+    u8* checker_buffer = NULL;
+
+    if (checkerboard)
+    {
+        checker_buffer = create_sprite_checkerboard(buffer, width, height);
+        buffer = checker_buffer;
+        stride = width * 4;
+    }
+
+    bool saved = stbi_write_png(file_path, width, height, 4, buffer, stride) != 0;
+    SafeDeleteArray(checker_buffer);
+
+    if (!saved)
         return false;
 
     Log("Sprite saved to %s", file_path);
@@ -1250,7 +1265,7 @@ int emu_get_framebuffer_png(int buffer_index, unsigned char** out_buffer)
     return len;
 }
 
-int emu_get_sprite_png(int index, unsigned char** out_buffer)
+int emu_get_sprite_png(int index, bool checkerboard, unsigned char** out_buffer)
 {
     if (index < 0 || index >= DEBUG_MAX_SPRITES)
         return 0;
@@ -1264,10 +1279,20 @@ int emu_get_sprite_png(int index, unsigned char** out_buffer)
 
     int stride = 512 * 4;
     int len = 0;
+    u8* checker_buffer = NULL;
+
+    if (checkerboard)
+    {
+        checker_buffer = create_sprite_checkerboard(buffer, width, height);
+        buffer = checker_buffer;
+        stride = width * 4;
+    }
 
     *out_buffer = stbi_write_png_to_mem(buffer, stride,
                                          width, height,
                                          4, &len);
+
+    SafeDeleteArray(checker_buffer);
 
     return len;
 }
@@ -1718,6 +1743,48 @@ static SpriteQuadPos get_sprite_quad_pos(int qi, int sq, int fl)
     return result;
 }
 
+static bool is_sprite_pen_transparent(int type, u8 pen)
+{
+    switch (type & 0x07)
+    {
+        case 0: // BACKGROUND
+        case 1: // BACKGROUND NON-COLLIDING
+            return false;
+        case 2: // BOUNDARY-SHADOW
+        case 3: // BOUNDARY
+            return (pen == 0x00) || (pen == 0x0F);
+        default:
+            return pen == 0x00;
+    }
+}
+
+static u8* create_sprite_checkerboard(const u8* source, int width, int height)
+{
+    u8* output = new u8[width * height * 4];
+    int cell_size = EMU_DEBUG_CHECKER_SIZE(width, height);
+
+    for (int y = 0; y < height; y++)
+    {
+        for (int x = 0; x < width; x++)
+        {
+            const u8* pixel = source + (((y * k_sprite_buf_w) + x) << 2);
+            u8* destination = output + (((y * width) + x) << 2);
+
+            if (pixel[3] != 0)
+            {
+                memcpy(destination, pixel, 4);
+                continue;
+            }
+
+            bool dark = (((x / cell_size) + (y / cell_size)) & 1) != 0;
+            memset(destination, dark ? EMU_DEBUG_CHECKER_DARK : EMU_DEBUG_CHECKER_LIGHT, 3);
+            destination[3] = 255;
+        }
+    }
+
+    return output;
+}
+
 static void render_debug_sprites(int count)
 {
     u8* ram = core->GetMemory()->GetRAM();
@@ -2054,6 +2121,7 @@ static void render_debug_sprites(int count)
                             break;
 
                         u8 pen = info.pen_map[pi & 0x0F];
+                        bool transparent = is_sprite_pen_transparent(info.type, pen);
                         h_accum += (u32)cur_sprhsiz_r;
                         s32 pc = (s32)(h_accum >> 8);
                         h_accum &= 0xFF;
@@ -2063,7 +2131,7 @@ static void render_debug_sprites(int count)
                             s32 px = x + ox;
                             s32 py = cur_y + oy;
 
-                            if ((u32)px < (u32)k_sprite_buf_w && (u32)py < (u32)k_sprite_buf_h)
+                            if (!transparent && (u32)px < (u32)k_sprite_buf_w && (u32)py < (u32)k_sprite_buf_h)
                             {
                                 u16 gr = mikey_state->colors[pen].green;
                                 u16 br = mikey_state->colors[pen].bluered;
@@ -2097,6 +2165,7 @@ static void render_debug_sprites(int count)
                                 }
 
                                 u8 pen = info.pen_map[pi & 0x0F];
+                                bool transparent = is_sprite_pen_transparent(info.type, pen);
                                 h_accum += (u32)cur_sprhsiz_r;
                                 s32 pc = (s32)(h_accum >> 8);
                                 h_accum &= 0xFF;
@@ -2106,7 +2175,7 @@ static void render_debug_sprites(int count)
                                     s32 px = x + ox;
                                     s32 py = cur_y + oy;
 
-                                    if ((u32)px < (u32)k_sprite_buf_w && (u32)py < (u32)k_sprite_buf_h)
+                                    if (!transparent && (u32)px < (u32)k_sprite_buf_w && (u32)py < (u32)k_sprite_buf_h)
                                     {
                                         u16 gr = mikey_state->colors[pen].green;
                                         u16 br = mikey_state->colors[pen].bluered;
@@ -2127,6 +2196,7 @@ static void render_debug_sprites(int count)
                             }
 
                             u8 pen = info.pen_map[pi & 0x0F];
+                            bool transparent = is_sprite_pen_transparent(info.type, pen);
 
                             while (cnt--)
                             {
@@ -2139,7 +2209,7 @@ static void render_debug_sprites(int count)
                                     s32 px = x + ox;
                                     s32 py = cur_y + oy;
 
-                                    if ((u32)px < (u32)k_sprite_buf_w && (u32)py < (u32)k_sprite_buf_h)
+                                    if (!transparent && (u32)px < (u32)k_sprite_buf_w && (u32)py < (u32)k_sprite_buf_h)
                                     {
                                         u16 gr = mikey_state->colors[pen].green;
                                         u16 br = mikey_state->colors[pen].bluered;

@@ -30,6 +30,9 @@
 #endif
 
 #define DEBUG_MAX_SPRITES 200
+#define EMU_DEBUG_CHECKER_SIZE(width, height) (((width) < 16) || ((height) < 16) ? 2 : 4)
+#define EMU_DEBUG_CHECKER_LIGHT 0x90
+#define EMU_DEBUG_CHECKER_DARK 0x60
 
 enum Debug_Command
 {
@@ -171,8 +174,8 @@ EXTERN void emu_debug_clear_start_override(void);
 EXTERN bool emu_get_start_paused(void);
 EXTERN void emu_set_disassembler_syntax(int syntax);
 EXTERN bool emu_save_screenshot(const char* file_path);
-EXTERN bool emu_save_sprite(const char* file_path, int index);
-EXTERN int emu_get_sprite_png(int index, unsigned char** out_buffer);
+EXTERN bool emu_save_sprite(const char* file_path, int index, bool checkerboard);
+EXTERN int emu_get_sprite_png(int index, bool checkerboard, unsigned char** out_buffer);
 EXTERN int emu_get_screenshot_png(unsigned char** out_buffer);
 EXTERN int emu_get_framebuffer_png(int buffer_index, unsigned char** out_buffer);
 EXTERN bool emu_start_vgm_recording(const char* file_path);

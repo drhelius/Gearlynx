@@ -1030,6 +1030,10 @@ json McpServer::BuildToolList()
                     {"type", "string"},
                     {"description", "Output format: image PNG or info JSON metadata."},
                     {"enum", json::array({"image", "info"})}
+                }},
+                {"checkerboard", {
+                    {"type", "boolean"},
+                    {"description", "image: draw a checkerboard behind transparent pixels instead of exporting alpha. Default false."}
                 }}
             }},
             {"required", json::array({"index", "format"})}
@@ -2671,7 +2675,8 @@ json McpServer::ExecuteCommand(const std::string& toolName, const json& argument
     {
         int index = arguments["index"];
         std::string format = arguments["format"];
-        return m_debugAdapter.GetSprite(index, format);
+        bool checkerboard = arguments.value("checkerboard", false);
+        return m_debugAdapter.GetSprite(index, format, checkerboard);
     }
     // Media and state management
     else if (normalizedTool == "load_media")

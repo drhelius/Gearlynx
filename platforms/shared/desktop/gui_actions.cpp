@@ -265,7 +265,7 @@ void gui_action_save_sprite(const char* path, int index)
     if (file_path.find_last_of(".") == string::npos)
         file_path += ".png";
 
-    if (emu_save_sprite(file_path.c_str(), index))
+    if (emu_save_sprite(file_path.c_str(), index, config_debug.sprite_png_checkerboard))
         gui_notify(gui_NotificationSuccess, ICON_MD_IMAGE, "Sprite saved", file_path.c_str());
     else
         gui_notify(gui_NotificationError, NULL, "Unable to save sprite", file_path.c_str());
@@ -287,7 +287,7 @@ void gui_action_save_all_sprites(const char* folder_path)
         char file_path[512];
         snprintf(file_path, sizeof(file_path), "%s/sprite_%02d.png", folder_path, i);
 
-        if (!emu_save_sprite(file_path, i))
+        if (!emu_save_sprite(file_path, i, config_debug.sprite_png_checkerboard))
             saved = false;
     }
 

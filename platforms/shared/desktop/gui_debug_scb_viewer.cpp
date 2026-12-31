@@ -32,6 +32,7 @@
 #include <cmath>
 
 static void draw_context_menu_sprite(int index);
+static void draw_sprite_image(int index, float width, float height);
 
 static const char* k_sprite_type_names[] =
 {
@@ -210,13 +211,9 @@ void gui_debug_window_scb_viewer(void)
             continue;
         }
 
-        float tex_u = (float)w / 512.0f;
-        float tex_v = (float)h / 512.0f;
-
         ImVec2 p = ImGui::GetCursorScreenPos();
 
-        ImGui::Image((ImTextureID)(intptr_t)ogl_renderer_emu_debug_sprites[s],
-                     ImVec2(fw, fh), ImVec2(0.0f, 0.0f), ImVec2(tex_u, tex_v));
+        draw_sprite_image(s, fw, fh);
 
         draw_context_menu_sprite(s);
 
@@ -437,11 +434,8 @@ void gui_debug_window_scb_viewer(void)
 
             float fw = (float)w * preview_scale;
             float fh = (float)h * preview_scale;
-            float tex_u = (float)w / 512.0f;
-            float tex_v = (float)h / 512.0f;
 
-            ImGui::Image((ImTextureID)(intptr_t)ogl_renderer_emu_debug_sprites[display_sprite],
-                         ImVec2(fw, fh), ImVec2(0.0f, 0.0f), ImVec2(tex_u, tex_v));
+            draw_sprite_image(display_sprite, fw, fh);
         }
     }
     else
@@ -455,6 +449,24 @@ void gui_debug_window_scb_viewer(void)
     ImGui::PopStyleVar();
 }
 
+static void draw_sprite_image(int index, float width, float height)
+{
+    int w = emu_debug_sprite_widths[index];
+    int h = emu_debug_sprite_heights[index];
+    ImVec2 p = ImGui::GetCursorScreenPos();
+    ImVec2 p_max = ImVec2(p.x + width, p.y + height);
+
+    if (ImGui::IsRectVisible(p, p_max))
+    {
+        float checker_period = EMU_DEBUG_CHECKER_SIZE(w, h) * 2.0f;
+        ImGui::GetWindowDrawList()->AddImage((ImTextureID)(intptr_t)ogl_renderer_emu_debug_checkerboard, p, p_max,
+            ImVec2(0.0f, 0.0f), ImVec2((float)w / checker_period, (float)h / checker_period));
+    }
+
+    ImGui::Image((ImTextureID)(intptr_t)ogl_renderer_emu_debug_sprites[index],
+                 ImVec2(width, height), ImVec2(0.0f, 0.0f), ImVec2((float)w / 512.0f, (float)h / 512.0f));
+}
+
 static void draw_context_menu_sprite(int index)
 {
     char ctx_id[16];
@@ -466,6 +478,9 @@ static void draw_context_menu_sprite(int index)
             gui_file_dialog_save_sprite(index);
         if (ImGui::Selectable("Save All Sprites To Folder..."))
             gui_file_dialog_save_all_sprites();
+
+        ImGui::Separator();
+        ImGui::Checkbox("Include Checkerboard in PNG", &config_debug.sprite_png_checkerboard);
 
         ImGui::EndPopup();
     }

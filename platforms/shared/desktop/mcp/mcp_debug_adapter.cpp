@@ -1831,7 +1831,7 @@ json DebugAdapter::GetFrameBuffer(const std::string& buffer_type)
     return result;
 }
 
-json DebugAdapter::GetSprite(int index, const std::string& format)
+json DebugAdapter::GetSprite(int index, const std::string& format, bool checkerboard)
 {
     json result;
 
@@ -1914,7 +1914,7 @@ json DebugAdapter::GetSprite(int index, const std::string& format)
     }
 
     unsigned char* png_buffer = NULL;
-    int png_size = emu_get_sprite_png(index, &png_buffer);
+    int png_size = emu_get_sprite_png(index, checkerboard, &png_buffer);
 
     if (png_size == 0 || !png_buffer)
     {
