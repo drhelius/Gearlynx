@@ -96,18 +96,18 @@ void Audio::EndFrame(s16* sample_buffer, int* sample_count)
 
             // Single-pole low-pass filter
             // y += alpha * (x - y)
-            m_lpf_left += ((s32)m_lpf_alpha_q15 * (x_left - m_lpf_left)) >> 15;
-            m_lpf_right += ((s32)m_lpf_alpha_q15 * (x_right - m_lpf_right)) >> 15;
-            s32 y_left = m_lpf_left;
-            s32 y_right = m_lpf_right;
+            m_lpf_left += (s32)(((s64)m_lpf_alpha_q15 * (x_left * 256 - m_lpf_left)) >> 15);
+            m_lpf_right += (s32)(((s64)m_lpf_alpha_q15 * (x_right * 256 - m_lpf_right)) >> 15);
+            float y_left = m_lpf_left / 256.0f;
+            float y_right = m_lpf_right / 256.0f;
 
             s32 out_left = 0;
             s32 out_right = 0;
 
             if (!m_mute)
             {
-                out_left = CLAMP((s32)((float)y_left * 40.0f * m_master_volume), -32768, 32767);
-                out_right = CLAMP((s32)((float)y_right * 40.0f * m_master_volume), -32768, 32767);
+                out_left = CLAMP((s32)(y_left * 40.0f * m_master_volume), -32768, 32767);
+                out_right = CLAMP((s32)(y_right * 40.0f * m_master_volume), -32768, 32767);
             }
 
             sample_buffer[i + 0] = (s16)out_left;
@@ -172,6 +172,12 @@ void Audio::Serialize(StateSerializer& s, int version)
         m_sample_phase = 0;
     G_SERIALIZE(s, m_lpf_left);
     G_SERIALIZE(s, m_lpf_right);
+
+    if (s.IsLoading() && version < 31)
+    {
+        m_lpf_left *= 256;
+        m_lpf_right *= 256;
+    }
 
     if (version < 27)
         G_SERIALIZE(s, m_buffer_pos);
