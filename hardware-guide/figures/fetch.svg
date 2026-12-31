@@ -31,9 +31,9 @@
 <rect x="709" y="119" width="128" height="57" rx="6" fill="#fde2ce" stroke="none" stroke-width="1.5"/>
 <text x="773" y="154.98" font-size="22" font-weight="700" text-anchor="middle" fill="#ac461d" font-family="Arial, Helvetica, sans-serif">EA</text>
 <text x="773" y="206" font-size="17" font-weight="500" text-anchor="middle" fill="#536877" font-family="Arial, Helvetica, sans-serif">5 ticks</text>
-<text x="903" y="104" font-size="18" font-weight="600" text-anchor="middle" fill="#142f42" font-family="Menlo, monospace">Internal</text>
-<rect x="839" y="119" width="128" height="57" rx="6" fill="#fde2ce" stroke="none" stroke-width="1.5"/>
-<text x="903" y="154.98" font-size="22" font-weight="700" text-anchor="middle" fill="#ac461d" font-family="Arial, Helvetica, sans-serif">—</text>
-<text x="903" y="206" font-size="17" font-weight="500" text-anchor="middle" fill="#536877" font-family="Arial, Helvetica, sans-serif">5 ticks</text>
-<text x="500" y="248" font-size="20" font-weight="700" text-anchor="middle" fill="#142f42" font-family="Arial, Helvetica, sans-serif">12 + 5 + 4 + 15 = 36 ticks    /    2.25 µs</text>
+<text x="890" y="104" font-size="18" font-weight="600" text-anchor="middle" fill="#142f42" font-family="Menlo, monospace">$2013</text>
+<rect x="839" y="119" width="102" height="57" rx="6" fill="#c5eee5" stroke="none" stroke-width="1.5"/>
+<text x="890" y="154.98" font-size="22" font-weight="700" text-anchor="middle" fill="#007968" font-family="Arial, Helvetica, sans-serif">—</text>
+<text x="890" y="206" font-size="17" font-weight="500" text-anchor="middle" fill="#536877" font-family="Arial, Helvetica, sans-serif">4 ticks</text>
+<text x="500" y="248" font-size="20" font-weight="700" text-anchor="middle" fill="#142f42" font-family="Arial, Helvetica, sans-serif">12 + 5 + 4 + 10 + 4 = 35 ticks    /    2.19 µs</text>
 </g></svg>

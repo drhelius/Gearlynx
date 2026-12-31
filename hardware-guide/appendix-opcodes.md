@@ -32,10 +32,10 @@ The flags are `N` negative, `V` overflow, `D` decimal, `I` interrupt mask, `Z` z
 - For a conditional branch, the three counts in order mean fall through, take the branch within the same 256-byte page, and take it across a page boundary. Compare the destination with the address immediately after the complete instruction.
 - `BRA` is always taken. Its two counts mean same page and different page. A zero displacement still takes the branch.
 - For `ADC` and `SBC`, the two counts mean binary and decimal arithmetic. Decimal mode adds one CPU cycle in every addressing mode.
-- Use the listed indexed data access counts directly. The branch page rule does not apply to a data address. The 16-byte instruction fetch rule affects ticks independently of the CPU cycle count.
+- For a read with `a,X`, `a,Y` or `(z),Y`, add one cycle if the index moves the address to another 256-byte page. `ASL`, `LSR`, `ROL` and `ROR` with `a,X` follow the same rule. Stores, `INC` and `DEC` do not. The 16-byte instruction fetch rule affects ticks independently of the CPU cycle count.
 - An accepted hardware interrupt adds seven CPU cycles. The seven cycles shown for `BRK` already include entry. Neither count includes the handler's first instruction.
 
-For elapsed time, allow five ticks per CPU cycle and subtract one per eligible instruction byte as described in Chapter 2. Add device waits and bus pauses. For a break or reserved instruction, count only the opcode as a candidate for a short fetch. For a bit branch, the zero-page read interrupts the sequence before the displacement fetch. Instruction length alone cannot tell you the number of short cycles.
+For elapsed time, allow five ticks per CPU cycle and subtract one per eligible instruction stream cycle as described in Chapter 2. Add device waits and bus pauses. For a break or reserved instruction, count only the opcode as a candidate for a short fetch. For a bit branch, the zero-page read interrupts the sequence before the displacement fetch. Instruction length alone cannot tell you the number of short cycles.
 
 ### Model differences and reserved bytes
 

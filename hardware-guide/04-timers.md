@@ -29,9 +29,11 @@ Mikey divides the master clock down to several slower clocks. This divider, the 
 | 6 | 1,024 | 64 µs | 16.384 ms |
 | 7 | — | One incoming link event | Depends on the preceding counter |
 
-For selectors 0 through 6, the repeating interval in microseconds is `(BKUP + 1) × 2^selector`. The first interval has a phase uncertainty of one input period. With a starting count of 4 and a 4 µs input, the first edge can arrive almost immediately or up to 4 µs later. The other four edges take 16 µs. Expect the first borrow about 16–20 µs after enabling.
+For selectors 0 through 6, the repeating interval in microseconds is `(BKUP + 1) × 2^selector`. The first interval has a phase uncertainty of one input period, because the enabling write can fall anywhere in the period.
 
-Rewriting the count also leaves the source phase intact. If two timers use the same slow source and both start before its next edge, their first decrements can occur together even if the enabling instructions were several microseconds apart. Changing the selector picks up the phase of the new source.
+Enabling can also supply a clock by itself. The counter responds when its clock input rises, and each source is high during the first half of its period. If you turn counting on during that half, the timer counts at once. This applies to selectors 1 through 6. With a starting count of 4 and a 4 µs input, the first borrow therefore comes about 14–18 µs after enabling.
+
+Rewriting the count also leaves the source phase intact. If two timers use the same slow source and both start in the low half of the same period, their first decrements can occur together even if the enabling instructions were several microseconds apart. Changing the selector picks up the phase of the new source.
 
 ## Four bytes per timer
 
@@ -61,11 +63,11 @@ Timer number `n` starts at `$FD00 + 4 × n`. All four registers support reads an
 |---:|---|---|
 | 7–4 | `$F0` | Reserved on ordinary timers. Write zero |
 | 3 | `$08` | `DONE` records a completed interval. Software can also write it |
-| 2 | `$04` | Last clock state. On a directly clocked timer, a borrow sets it and a simple decrement clears it |
+| 2 | `$04` | Last clock state. High in the first half of each period of the selected source |
 | 1 | `$02` | Borrow in. A high bit can indicate an incoming count event |
 | 0 | `$01` | Borrow out. A terminal event has occurred |
 
-The two low bits are transient. A later read can miss them. For a persistent indication use `DONE` or an interrupt pending bit. A linked clock leaves bit 2 unchanged. Writing `CTLB` clears bit 2 as well as the transient low bits.
+The two low bits are transient. A later read can miss them. For a persistent indication use `DONE` or an interrupt pending bit. Bit 2 follows the prescaler, so its value depends on when you read it. It says nothing about a borrow. This level is inferred from the behavior of the counters.
 
 A write with bit 1 high when that bit was low supplies a count event, even with ordinary counting disabled. For example, stop the timer, clear `CTLB`, load `CNT = $80` and write `$0A` to `CTLB`. The count becomes `$7F` and the stored completion bit reads as `$08`. The write supplied one decrement and set `DONE`. The input bit does not stay set. A software clock at zero can produce borrow side effects. The clock acts first and the value written in bit 3 then determines the stored `DONE` state. Avoid a read-modify-write instruction on this byte. To clear completion alone, write a whole zero byte.
 
@@ -104,13 +106,13 @@ For a stopped measurement, disable counting at Timer 1, allow any last link to r
 
 ## Why the time of a register access matters
 
-Mikey gives each timer and sound channel a recurring opportunity to access its state. Number the ticks of a 16-tick round from 0 to 15. Timer `n` uses slot `n`. Audio channels 0 through 3 use slots 8 through 11. An access arriving at phase 14 for Timer 3 waits through the wrap to phase 3, five extra ticks. Another access to that timer one full microsecond later sees the same phase.
+Mikey gives each timer and sound channel a recurring opportunity to access its state. Number the ticks of a 16-tick round from 0 to 15. Timer `n` uses slot `n`. Audio channels 0 through 3 use slots 8, 10, 12 and 14. An access arriving at phase 14 for Timer 3 waits through the wrap to phase 3, five extra ticks. Another access to that timer one full microsecond later sees the same phase.
 
-![A 16-tick round with timer slots 0 through 7 and audio slots 8 through 11. From phase 14 to Timer 3 in the next round takes five ticks.](figures/slots.svg)
+![A 16-tick round with timer slots 0 through 7 and audio slots 8, 10, 12 and 14. From phase 14 to Timer 3 in the next round takes five ticks.](figures/slots.svg)
 
 *Figure 4.3. The wait is the forward distance from the access phase to the target slot, modulo 16. It can range from zero to 15 ticks.*
 
-For close timing calculations, separate three instants. The prescaler supplies an edge. A terminal count sends a link event. The linked destination consumes that event in its own service slot. For instance, an event from Timer 7 can reach Audio 0 in the next slot, while the path from Audio 3 back to Timer 1 crosses the end of the round. Chaining preserves the long-term division ratio even though the stages do not all change at once.
+For close timing calculations, separate three instants. The prescaler supplies an edge. A terminal count sends a link event. The linked destination consumes that event in its own service slot. A linked stage lets one more round pass before it acts. The slot of Timer 2 comes one tick after a borrow of Timer 0, and Timer 2 changes 16 ticks after that. Captures show this for Timers 0 and 2, and the other links are assumed to behave alike. Chaining preserves the long-term division ratio even though the stages do not all change at once.
 
 One useful phase convention numbers a repeating group of 1,024 ticks so that slot numbers are the low four bits. The following table gives a relative schedule for the directly clocked sources. For example, 56 modulo 64 selects ticks 56, 120, 184 and so on. The origin is a choice of coordinates. Software cannot assume that the first instruction after reset begins at tick zero.
 

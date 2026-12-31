@@ -55,7 +55,7 @@ The channels start with counting off and zero output. To take over a channel tha
 | 6 | 64 µs | 15.625 kHz |
 | 7 | One borrow from the linked predecessor | Set by the predecessor |
 
-The prescalers run continuously. Enabling a channel lets it take the next edge of the selected clock. The time from the enable write to that first edge depends on the phase of the divider. The spacing of subsequent edges is fixed.
+The prescalers run continuously. Enabling a channel lets it take the next edge of the selected clock. If a clock from selectors 1 through 6 is in the high first half of its period at that moment, the channel also counts at once. The time from the enable write to the next edge depends on the phase of the divider. The spacing of subsequent edges is fixed.
 
 Each accepted clock does one of two things.
 
@@ -95,7 +95,7 @@ Selector 7 makes a unit listen to its predecessor, with Audio 3 feeding Timer 1.
 
 For example, run Timer 7 on a 4 µs clock with a backup of 24. It borrows every 100 µs. Set Audio 0 to linked reload mode with `CTL = $1F` and a backup of 4. It advances every fifth timer borrow, or every 500 µs. Give Audio 1 the same control and a backup of 1. It advances every 1 ms. The two audio channels need not have the same waveform. A channel at zero volume can still supply a clock.
 
-Initialize the receiving stages first and start the clock source last. Each linked stage handles its input in its own time slot. Timers occupy slots 0 through 7 and audio channels occupy slots 8 through 11 of a 16-tick cycle. A link from Audio 3 back to Timer 1 crosses the cycle boundary. The product of the division factors gives the steady interval, while slot order determines when the changes become visible.
+Initialize the receiving stages first and start the clock source last. Each linked stage handles its input in its own time slot, one extra 16-tick cycle after the slot first comes up. Timers occupy slots 0 through 7 of the cycle and audio channels occupy slots 8, 10, 12 and 14. The product of the division factors gives the steady interval, while slot order determines when the changes become visible.
 
 CPU access to a channel's eight registers also waits for its slot, adding up to 15 master ticks. Two reads of different parts of a running shifter can therefore describe different moments.
 
@@ -109,7 +109,7 @@ CPU access to a channel's eight registers also waits for its slot, adding up to 
 | 1 | Borrow in | A change from clear to set supplies one clock |
 | 0 | Borrow out | No stored value |
 
-With a divided clock, bit 2 is 1 if the last accepted clock caused a terminal borrow and 0 if it decremented a positive count. A linked clock leaves bit 2 unchanged. Writing `MISC` clears it. The borrow indications in bits 1 and 0 are brief and can disappear at the channel's next slot. Poll `DONE` when the event must remain visible.
+Bit 2 is the current level of the selected clock, high in the first half of each period. It does not indicate a borrow. The borrow indications in bits 1 and 0 are brief and can disappear at the channel's next slot. Poll `DONE` when the event must remain visible.
 
 A write to `MISC` can clock the counter even with automatic counting off. Suppose bit 1 is clear and the count is `$40`. Write `$0A`. Bit 1 supplies a clock, reducing the count to `$3F`. Bit 3 sets `DONE`. Reading back the byte gives `$08`. The clock bit does not stay set.
 

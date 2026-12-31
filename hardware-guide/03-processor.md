@@ -264,14 +264,16 @@ The example loop needs two cycles for `LDX`, six for three executions of `DEX` a
 | Step | Tick calculation | Ticks |
 |---|---|---:|
 | Load X | Boundary opcode plus fast literal | 5 + 4 = 9 |
-| First decrement | Fast opcode plus internal cycle | 4 + 5 = 9 |
-| First branch | Two fast fetches plus taken cycle | 4 + 4 + 5 = 13 |
-| Second decrement | First fetch at the branch target plus internal cycle | 5 + 5 = 10 |
-| Second branch | Two fast fetches plus taken cycle | 4 + 4 + 5 = 13 |
-| Last decrement | First fetch at the branch target plus internal cycle | 5 + 5 = 10 |
+| First decrement | Fast opcode plus fast internal cycle | 4 + 4 = 8 |
+| First branch | Two fast fetches plus fast taken cycle | 4 + 4 + 4 = 12 |
+| Second decrement | First fetch at the branch target plus internal cycle | 5 + 4 = 9 |
+| Second branch | Two fast fetches plus fast taken cycle | 4 + 4 + 4 = 12 |
+| Last decrement | First fetch at the branch target plus internal cycle | 5 + 4 = 9 |
 | Last branch | Two fast fetches, fall through | 4 + 4 = 8 |
 
-The loop takes 72 ticks, or 4.5 µs, including its initial load. With fast reads disabled the same 16 cycles take 80 ticks. A taken branch with displacement zero pays the extra taken cycle but continues at the sequential address, so the following opcode can still be fast.
+The loop takes 67 ticks, or about 4.19 µs, including its initial load. With fast reads disabled the same 16 cycles take 80 ticks. The extra cycle of a taken branch can be fast, but the cycle for crossing a page always takes five ticks. Every taken branch ends the fast sequence, even one with displacement zero.
+
+Indexed reads have a page rule too. `LDA $21F0,X` takes four cycles within page `$21` and five if X moves the address into page `$22`. Appendix A lists the other instructions affected.
 
 ### Single-bit instructions on Lynx II
 
@@ -286,7 +288,7 @@ Lynx II can work on individual zero-page bits using instructions that encode the
 
 `RMB` and `SMB` use two bytes and five cycles. The bit branches use three bytes and take five, six or seven cycles for fall-through, taken within the page or taken across a page, respectively. Their displacement is relative to the PC after all three bytes.
 
-The order of accesses matters for the bit branches. The CPU fetches the opcode and zero-page address, reads the zero-page byte, then fetches the displacement. The data read ends the fast sequence, so the displacement needs five ticks. With the first two bytes eligible for fast reads, the three timings are 23, 28 and 33 ticks before bus pauses.
+The order of accesses matters for the bit branches. The CPU fetches the opcode and zero-page address, reads the zero-page byte, then fetches the displacement. The data read ends the fast sequence, so the displacement needs five ticks. That fetch does not start a new fast sequence, and the cycle after it also takes five. With the first two bytes eligible for fast reads, the three timings are 23, 28 and 33 ticks before bus pauses.
 
 On Lynx I each of those opcodes acts as a **one-byte** no-operation instruction. The byte after it becomes a new opcode. For instance, `$07 $EA` clears bit 0 of `$00EA` on Lynx II. On Lynx I the CPU executes the one-cycle reserved byte `$07` and then the two-cycle `NOP` encoded by the next byte, `$EA`. Replacing the operand with `$00` would instead execute a software break on Lynx I.
 
@@ -333,7 +335,7 @@ Suppose the next instruction would be at `$3456`, S is `$FF` and the status save
 
 *Figure 3.1. The stack preserves the interrupted program’s state. The vector supplies the handler address.*
 
-These are the effects of entry, which occupies seven CPU cycles, or 35 ticks before bus pauses. The CPU saves the status **before** changing I and D. The handler can perform binary arithmetic even if it interrupted decimal code. A, X, Y and the memory map remain as they were. If the handler changes any of them, it must restore the values the interrupted program still needs.
+These are the effects of entry, which occupies seven CPU cycles, or 34 ticks before bus pauses. It takes 35 if the low digit of the interrupted address is `$F`. The CPU saves the status **before** changing I and D. The handler can perform binary arithmetic even if it interrupted decimal code. A, X, Y and the memory map remain as they were. If the handler changes any of them, it must restore the values the interrupted program still needs.
 
 `RTI`, return from interrupt, pulls status, then the low and high bytes of PC. It uses the address exactly as stored. In the example S returns to `$FF`, D and C are set again, I clears and execution can resume at `$3456`. Using `RTS` here would take the status byte as part of the address and leave a byte behind.
 
@@ -357,7 +359,7 @@ When several devices can request service, inspect the pending bits and handle th
 
 ### When a mask change takes effect
 
-For an ordinary instruction the CPU decides whether a request can be accepted using the interrupt mask before the instruction changes it. It finishes the instruction before entering the handler. This gives several important cases.
+For an ordinary instruction the CPU decides whether a request can be accepted using the interrupt mask before the instruction changes it. It finishes the instruction before entering the handler. The CPU samples the request line at the start of the last cycle, so a request that arrives later waits for one more instruction. This gives several important cases.
 
 - `CLI` with I previously set allows the next ordinary instruction to finish before a pending IRQ is taken. In `CLI`, `INC $24`, `SEI`, a request already pending at `CLI` can therefore see the incremented position and return to `SEI`.
 - `SEI` cannot cancel an IRQ already recognized while I was clear. Entry can follow the `SEI` itself.

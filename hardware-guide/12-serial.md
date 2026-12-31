@@ -207,7 +207,7 @@ Set `TXBRK` while keeping `TXOPEN` set. With all other controls clear the byte i
 
 For a deliberate break, start with an empty transmitter and allow at least 24 bit times of low level. At 62,500 baud that is 384 µs. A receiver can encounter a missing stop bit before the whole interval has elapsed. Do not rely on a precise count of zero bytes from a break.
 
-A byte written during break can wait in the holding register. The local UART does not produce an ordinary echo of that byte while break is asserted. Clear `TXBRK` to release the line. With a byte held and no earlier frame active, allow about three bit clocks for `TXRDY` to return. The pending byte uses the parity controls in effect when it begins. With nothing held or active, the transmitter can return directly to the ready and empty state.
+A byte written during break can wait in the holding register. The local UART does not produce an ordinary echo of that byte while break is asserted. Clear `TXBRK` to release the line. With a byte held and no earlier frame active, allow about two bit clocks for `TXRDY` to return. The pending byte uses the parity controls in effect when it begins. With nothing held or active, the transmitter can return directly to the ready and empty state.
 
 After a break, discard incomplete messages, drain any unwanted receive data and clear error indications before accepting a new message.
 

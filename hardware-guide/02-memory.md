@@ -136,10 +136,13 @@ Selecting a row brings its cells into the RAM's sensing circuits. While the row 
 
 An instruction starts with an **opcode** byte identifying the operation. It may have one or two **operand** bytes giving a literal value, an address or a branch distance. Together these bytes form part of the instruction stream. A separate read of the value *at* an address is a data read.
 
+Some internal steps also read the instruction stream. The second cycle of a one-byte instruction reads the byte after the opcode and throws it away. That cycle follows the same rules as a fetch.
+
 A four-tick instruction fetch requires all of the following.
 
 - Bit 7 in the last write to `MAPCTL` is clear.
 - The CPU can continue a sequence of instruction reads. The first fetch after an interruption takes five ticks.
+- No enabled interrupt request is waiting. While one is, even with interrupts masked in the CPU, only the cycle right after each opcode fetch can be fast.
 - The address of the byte being fetched does not end in hexadecimal zero. Every 16-byte boundary forces a normal cycle, even in the middle of an instruction.
 
 A boundary byte starts another run of fast reads. For example, fetching `$200F`, `$2010` and `$2011` during an uninterrupted run costs `4 + 5 + 4 = 13` ticks. All three are in CPU page `$20`. The 16-byte fetch boundary is distinct from a change of CPU page.
@@ -157,13 +160,13 @@ Consider these instructions starting at `$200D`. The first loads a literal into 
 | `$2011` | `$23` | High address byte | 4 |
 | `$2342` | Read RAM | Data at the specified address | 5 |
 | `$2012` | `$EA` | No operation, first fetch after a data read | 5 |
-| — | Internal step | Complete the no-operation instruction | 5 |
+| `$2013` | Internal step | Read the next byte and discard it | 4 |
 
 ![The boundary at $2010 and the data read at $2342 affect different cycles.](figures/fetch.svg)
 
 *Figure 2.4. Bar widths follow tick counts. The boundary changes one operand fetch. The data access also changes the following opcode fetch.*
 
-The total is 36 ticks, or 2.25 µs. With fast mode disabled the same eight CPU cycles take 40 ticks. Moving the code one byte earlier merely moves the boundary from the low address byte to the high address byte. Moving it two bytes earlier puts the boundary at the no-operation instruction, which already needs a normal fetch. That saves one tick.
+The total is 35 ticks, or 2.1875 µs. With fast mode disabled the same eight CPU cycles take 40 ticks. Moving the code one byte earlier merely moves the boundary from the low address byte to the high address byte. Moving it two bytes earlier puts the boundary at the no-operation instruction, which already needs a normal fetch. That saves one tick.
 
 ### When does the sequence end?
 
@@ -172,13 +175,13 @@ A **branch** can change the next instruction address by adding a signed distance
 | Event | Next instruction fetch |
 |---|---|
 | Another opcode or operand, including a literal | Can be fast across the instruction boundary |
-| An internal step with no data access | Can still be fast |
+| An internal step that reads the instruction stream again | Can be fast, and so can the next fetch |
 | Data read or write, including a register, stack or pointer access | Normal |
 | Write to `MAPCTL`, even when enabling fast mode | Normal |
 | Relative branch that falls through | Can be fast |
-| Taken relative branch with zero displacement | Can be fast, although the branch still costs an extra cycle |
+| Taken relative branch with zero displacement | Normal, although the next address follows in sequence |
 | Taken relative branch to a different address | Normal at the destination |
-| Direct absolute jump | The CPU can retain fast-fetch eligibility |
+| Direct absolute jump | Normal at the destination |
 | Jump through a pointer, subroutine call or return | Normal after the pointer or stack accesses |
 | Interrupt entry | Normal after the stack and vector accesses |
 
@@ -192,7 +195,7 @@ A repeated absolute load from RAM illustrates why reading nearby data does not i
 
 For a hardware access the decoder can finish the cycle as soon as the device is ready. A **data transfer acknowledge** signal, often called **DTACK**, tells the controller that the transfer can complete. A device that is already available needs no extra time. If it is busy internally the CPU can wait additional ticks during that same cycle.
 
-Use these figures to budget a single CPU transfer before bus contention. The Suzy read times are nominal. Internal synchronization can affect the actual time.
+Use these figures to budget a single CPU transfer before bus contention.
 
 | Transfer | Ticks including the normal cycle |
 |---|---:|
@@ -201,12 +204,12 @@ Use these figures to budget a single CPU transfer before bus contention. The Suz
 | Ordinary Mikey register or display palette access | 5 |
 | Timer register at `$FD00`–`$FD1F` or audio channel register at `$FD20`–`$FD3F` | 5–20 |
 | Suzy register write | 5 |
-| Ordinary Suzy register read | About 8 |
-| Cartridge data read through Suzy | About 15 |
+| Suzy register read | 9, or 10–11 below `$FC80` |
+| Cartridge data read through Suzy | 15 |
 
 ### Why a timer access varies
 
-Mikey services its timers and audio channels in a repeating sequence of 16 ticks. Number the ticks in that sequence from 0 to 15. Timer 0 through Timer 7 have slots 0 through 7. Audio channels 0 through 3 have slots 8 through 11. All registers of a particular timer or channel share its slot.
+Mikey services its timers and audio channels in a repeating sequence of 16 ticks. Number the ticks in that sequence from 0 to 15. Timer 0 through Timer 7 have slots 0 through 7. Audio channels 0 through 3 have slots 8, 10, 12 and 14. The remaining odd slots are unused. All registers of a particular timer or channel share its slot.
 
 Take the phase at which the CPU would finish its normal transfer. Count forward to the desired slot, wrapping at 16. The difference is the extra wait. Reaching Timer 6 at phase 6 adds nothing. Reaching it at phase 7 adds 15 ticks. Reaching it at phase 13 adds nine ticks, for a 14-tick data cycle. A change of one tick earlier in the program can therefore change the wait at a register.
 
@@ -218,11 +221,11 @@ A cartridge write needs a longer interval. The end of the CPU write cycle alone 
 
 ## Putting the timing together
 
-Dynamic RAM loses charge over time. **Refresh** periodically restores the charge in a row. Budget four ticks every 256 system ticks for separate refresh activity when display DMA is off or the screen is in vertical blank, the interval between visible frames. This is one 250 ns interval every 16 µs. During visible display transfers Mikey can combine refresh with display ownership of the bus. Counting a separate refresh charge there as well would overstate the loss.
+Dynamic RAM loses charge over time. **Refresh** periodically restores the charge in a row. During visible lines each display burst includes the refresh, so there is no separate charge. In vertical blank, the interval between visible frames, budget four ticks every 256 system ticks across a window two lines long. Chapter 6 gives its limits. With display DMA off, assume one refresh every 256 ticks throughout.
 
 The display has first claim on the bus, followed by refresh, the CPU and Suzy. A bus pause takes time even if the CPU is ready to run. The later chapters on display timing and bus handoff describe when these requests occur.
 
-For an instruction or a short sequence, first count the CPU cycles, including any branch and decimal arithmetic cycles. Call this count `C`. Count the instruction bytes that actually get fast timing as `F`. Let `W` be the extra device wait ticks beyond the normal five and `B` the ticks lost to other bus users. Then
+For an instruction or a short sequence, first count the CPU cycles, including any branch and decimal arithmetic cycles. Call this count `C`. Count the instruction stream cycles that actually get fast timing as `F`. Let `W` be the extra device wait ticks beyond the normal five and `B` the ticks lost to other bus users. Then
 
 ```text
 elapsed ticks = 5 × C − F + W + B

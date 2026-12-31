@@ -84,7 +84,7 @@ At the standard display setting a visible line has 2,544 ticks. Ten regular burs
 
 Consider two rows of the same width. For the first row Suzy has already read enough source data to generate several more pixels. Part of a display burst can overlap that work. For the second row Suzy needs the existing destination byte to preserve a neighboring pixel. Progress on that write stops until RAM returns. At a handoff with no useful work available, roughly ten ticks of control overhead can also become visible. Budget by whole rows and whole lists. Adding a fixed penalty to every pixel misses both effects.
 
-When video DMA is off or the line is blank, allow a separate four-tick refresh interval every 256 ticks. At 159 µs per line, nine complete 16 µs intervals fit before the next line restarts the schedule. That is about 36 ticks on a blank line. During visible DMA, refresh can share the display's ownership intervals. Charging both in full would overstate contention.
+Refresh needs no separate budget on a visible line. Each burst already includes two refresh accesses in its 28 ticks. In vertical blank Mikey requests a separate four-tick refresh every 256 ticks. The counter behind it runs freely, and a new line does not restart it. These requests start at tick 610 of the first blank line and stop at the same point of the third. The window is two lines long and holds about 20 refreshes, or 80 ticks per frame. The rest of the third blank line has neither refresh nor display traffic. With video DMA off, assume one refresh every 256 ticks all the time. That case has not been measured.
 
 ## Distinguishing three stalls
 
