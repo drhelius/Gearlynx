@@ -34,6 +34,18 @@
 // while back to back frames keep both events together
 #define GLYNX_UART_TX_START_BITS 1
 
+// Bit times from loading an idle transmitter, or releasing a break, to TXRDY
+#define GLYNX_UART_TX_READY_BITS 2
+
+// The first bit clock after reset comes from the rising top bit of the divider
+#define GLYNX_UART_PRESCALER_RESET 4
+
+// TXRDY and TXEMPTY follow the Timer 4 borrow by one timer service rotation
+#define GLYNX_UART_TX_STATUS_CYCLES 16
+
+#define GLYNX_UART_TX_STATUS_READY 0x01
+#define GLYNX_UART_TX_STATUS_EMPTY 0x02
+
 // A frame landing on top of one that has not been read destroys it, but only
 // if it turns up soon enough. Measured on hardware the changeover sits near
 // 800us of gap: below it a pair of frames leaves one byte, above it two

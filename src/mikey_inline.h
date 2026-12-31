@@ -402,13 +402,14 @@ INLINE void Mikey::Write(u16 address, u8 value)
 
             if (m_state.uart.tx_brk)
             {
+                m_uart_tx_status = 0;
                 m_state.uart.tx_empty = false;
                 m_state.uart.tx_ready = false;
             }
             else
             {
                 if (was_tx_brk && !m_state.uart.tx_active && m_state.uart.tx_hold_valid)
-                    m_state.uart.tx_ready_bits = 3;
+                    m_state.uart.tx_ready_bits = GLYNX_UART_TX_READY_BITS;
                 else if (!m_state.uart.tx_active && !m_state.uart.tx_hold_valid)
                 {
                     m_state.uart.tx_empty = true;
@@ -431,6 +432,8 @@ INLINE void Mikey::Write(u16 address, u8 value)
         case MIKEY_SERDAT:        // 0xFD8D
         {
             DebugMikey("Setting SERDAT (TX) to %02X", value);
+            if (!debug)
+                SynchronizeCPURead();
 
 #if !defined(GLYNX_DISABLE_DISASSEMBLER)
             if (!debug)
@@ -445,13 +448,14 @@ INLINE void Mikey::Write(u16 address, u8 value)
                 UartBeginFrame(value, false);
 #endif
                 m_state.uart.tx_start_bits = GLYNX_UART_TX_START_BITS;
-                m_state.uart.tx_ready_bits = 2;
+                m_state.uart.tx_ready_bits = GLYNX_UART_TX_READY_BITS;
                 m_state.uart.tx_started_from_chain = false;
             }
             else
             {
                 m_state.uart.tx_hold_data = value;
                 m_state.uart.tx_hold_valid = true;
+                m_uart_tx_status = 0;
 #if !defined(GLYNX_DISABLE_DISASSEMBLER)
                 m_uart_tx_hold_trace = !debug;
 #endif
@@ -792,6 +796,13 @@ inline void Mikey::WriteTimer(u16 address, u8 value)
         if (IS_SET_BIT(value, 6))
             t->control_b = UNSET_BIT(t->control_b, 3);
 
+        if (IsTimerClockEdge(old_control_a, value) && !(IS_NOT_SET_BIT(value, 4) && IS_SET_BIT(t->control_b, 3)))
+        {
+            BorrowInTimer(i, t);
+            UpdateTimerStatusMask(i);
+            UpdateIRQs();
+        }
+
         UpdateTimerServiceMask(i);
         RebuildTimerSourceDistances();
         m_timer_source_countdown = CalculateNextTimerSourceCycles(m_state.timer_source_phase);
@@ -809,6 +820,7 @@ inline void Mikey::WriteTimer(u16 address, u8 value)
         t->control_b = value & 0x08;
         UpdateTimerStatusMask(i);
         UpdateTimerServiceMask(i);
+        UpdateIRQs();
         break;
     default:
         break;
@@ -942,6 +954,13 @@ inline void Mikey::WriteAudio(u16 address, u8 value)
             c->internal_mix = true;
 
         RebuildTapsMask(c);
+
+        if (IsTimerClockEdge(old_control, value) && !(IS_NOT_SET_BIT(value, 4) && IS_SET_BIT(c->other, 3)))
+        {
+            BorrowInChannel(i, c);
+            UpdateTimerStatusMask(k_mikey_audio_slots[i]);
+        }
+
         UpdateTimerServiceMask(k_mikey_audio_slots[i]);
         RebuildTimerSourceDistances();
         m_timer_source_countdown = CalculateNextTimerSourceCycles(m_state.timer_source_phase);
@@ -1109,6 +1128,9 @@ INLINE void Mikey::UpdateTimerHardware(u32 cycles)
         if (service_cycles < distance)
             distance = service_cycles;
 
+        if (unlikely(m_uart_tx_status != 0) && (m_uart_tx_status_cycle - m_comlynx_cycle) < distance)
+            distance = (u32)(m_uart_tx_status_cycle - m_comlynx_cycle);
+
         if (turbo_sync)
         {
             u32 sync_cycles = (u32)((0 - m_comlynx_cycle) & (COMLYNX_TURBO_SYNC_CYCLES - 1));
@@ -1140,6 +1162,9 @@ INLINE void Mikey::UpdateTimerHardware(u32 cycles)
         phase = (phase + distance) & 1023;
         m_state.timer_source_phase = phase;
         cycles -= distance;
+
+        if (unlikely(m_uart_tx_status != 0) && m_comlynx_cycle == m_uart_tx_status_cycle)
+            UartUpdateTxStatus();
 
         u32 slot = phase & 0x0F;
 
@@ -1759,6 +1784,24 @@ INLINE void Mikey::UartRelevelIRQ()
     UpdateIRQs();
 }
 
+INLINE void Mikey::UartRaiseTxStatus(u8 status, bool turbo)
+{
+    m_uart_tx_status |= status;
+    m_uart_tx_status_cycle = m_comlynx_cycle + (turbo ? 0 : GLYNX_UART_TX_STATUS_CYCLES);
+
+    if (turbo)
+        UartUpdateTxStatus();
+}
+
+INLINE void Mikey::UartUpdateTxStatus()
+{
+    m_state.uart.tx_ready = m_state.uart.tx_ready || (m_uart_tx_status & GLYNX_UART_TX_STATUS_READY) != 0;
+    m_state.uart.tx_empty = m_state.uart.tx_empty || (m_uart_tx_status & GLYNX_UART_TX_STATUS_EMPTY) != 0;
+    m_uart_tx_status = 0;
+
+    UartRelevelIRQ();
+}
+
 INLINE void Mikey::UartRxReflectHead()
 {
     if (m_state.uart.rxq_count > 0)
@@ -1885,6 +1928,7 @@ INLINE void Mikey::UartBeginFrame(u8 data, bool chained)
         TraceRedEyeEvent(0, data);
 #endif
 
+    m_uart_tx_status = 0;
     m_state.uart.tx_active = true;
     m_state.uart.tx_empty = false;
     m_state.uart.tx_ready = false;
@@ -2024,9 +2068,8 @@ inline void Mikey::UartClock()
 #else
             UartBeginFrame(next, true);
 #endif
-            m_state.uart.tx_ready = true;
             m_state.uart.tx_ready_bits = 0;
-            UartRelevelIRQ();
+            UartRaiseTxStatus(GLYNX_UART_TX_STATUS_READY, turbo);
             return;
         }
 
@@ -2034,10 +2077,7 @@ inline void Mikey::UartClock()
         {
             m_state.uart.tx_empty_bits--;
             if (m_state.uart.tx_empty_bits == 0)
-            {
-                m_state.uart.tx_empty = true;
-                UartRelevelIRQ();
-            }
+                UartRaiseTxStatus(GLYNX_UART_TX_STATUS_EMPTY, turbo);
         }
         return; // nothing to shift this tick
     }
@@ -2046,10 +2086,7 @@ inline void Mikey::UartClock()
     {
         m_state.uart.tx_ready_bits--;
         if (m_state.uart.tx_ready_bits == 0)
-        {
-            m_state.uart.tx_ready = true;
-            UartRelevelIRQ();
-        }
+            UartRaiseTxStatus(GLYNX_UART_TX_STATUS_READY, turbo);
     }
 
     if (m_state.uart.tx_start_bits > 0)
@@ -2101,21 +2138,20 @@ inline void Mikey::UartClock()
 #else
             UartBeginFrame(next, true);
 #endif
-            m_state.uart.tx_ready = true;
             m_state.uart.tx_ready_bits = 0;
             m_state.uart.tx_empty_bits = 0;
             m_state.uart.tx_started_from_chain = true;
+            UartRaiseTxStatus(GLYNX_UART_TX_STATUS_READY, turbo);
         }
         else
         {
-            m_state.uart.tx_ready = true;
-            m_state.uart.tx_empty_bits = (m_state.uart.tx_started_from_chain ? 0 : 1);
-            m_state.uart.tx_empty_cycles = (m_state.uart.tx_started_from_chain ? 1 : 0);
+            bool chained = m_state.uart.tx_started_from_chain;
+            m_state.uart.tx_empty_bits = (chained ? 0 : 1);
+            m_state.uart.tx_empty_cycles = (chained && turbo ? 1 : 0);
             m_state.uart.tx_started_from_chain = false;
-            m_state.uart.tx_empty = (m_state.uart.tx_empty_bits == 0) && (m_state.uart.tx_empty_cycles == 0);
+            m_state.uart.tx_empty = false;
+            UartRaiseTxStatus(GLYNX_UART_TX_STATUS_READY | (chained && !turbo ? GLYNX_UART_TX_STATUS_EMPTY : 0), turbo);
         }
-
-        UartRelevelIRQ();
     }
 }
 

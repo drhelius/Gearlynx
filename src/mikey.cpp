@@ -694,6 +694,14 @@ u8 Mikey::GetTimerStatus(u8 control, u8 status)
     return (prescaler == 0 || elapsed < (period >> 1)) ? SET_BIT(status, 2) : UNSET_BIT(status, 2);
 }
 
+bool Mikey::IsTimerClockEdge(u8 old_control, u8 control)
+{
+    if ((control & 0x07) == 0)
+        return false;
+
+    return IS_SET_BIT(GetTimerStatus(control, 0), 2) && IS_NOT_SET_BIT(GetTimerStatus(old_control, 0), 2);
+}
+
 void Mikey::ResetAudio()
 {
     for (int i = 0; i < 4; i++)
@@ -802,13 +810,15 @@ void Mikey::ResetUART()
     m_state.uart.tx_data = 0;
     m_state.uart.rx_data = 0;
     m_state.uart.tx_bit_index = 0;
-    m_state.uart.prescaler = 0;
+    m_state.uart.prescaler = GLYNX_UART_PRESCALER_RESET;
     m_state.uart.tx_empty_bits = 0;
     m_state.uart.tx_ready_bits = 0;
     m_state.uart.tx_started_from_chain = false;
     m_state.uart.tx_empty_cycles = 0;
     m_state.uart.tx_start_bits = 0;
     m_state.uart.rx_age_cycles = 0;
+    m_uart_tx_status = 0;
+    m_uart_tx_status_cycle = 0;
     m_uart_last_bit_cycle = 0;
     m_uart_tx_wire_start = 0;
     m_uart_tx_wire_bit_cycles = 0;
@@ -1187,11 +1197,15 @@ void Mikey::Serialize(StateSerializer& s, int version)
     {
         G_SERIALIZE(s, m_irq_assert_cycle);
         G_SERIALIZE(s, m_timer_link_mask);
+        G_SERIALIZE(s, m_uart_tx_status);
+        G_SERIALIZE(s, m_uart_tx_status_cycle);
     }
     else if (s.IsLoading())
     {
         m_irq_assert_cycle = 0;
         m_timer_link_mask = 0;
+        m_uart_tx_status = 0;
+        m_uart_tx_status_cycle = 0;
     }
 
     if (version >= 30)

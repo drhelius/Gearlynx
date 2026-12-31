@@ -130,6 +130,7 @@ private:
     void ResetPalette();
     u32 GetTimerAccessCycles(int timer);
     void WaitTimerSlot(int slot);
+    bool IsTimerClockEdge(u8 old_control, u8 control);
     u8 ReadColor(u16 address);
     void WriteColor(u16 address, u8 value, bool debug = false);
     template<bool debug = false> u8 ReadTimer(u16 address);
@@ -168,6 +169,8 @@ private:
     void RaiseIRQs(u8 irqs);
     void SetIRQMask(int irq, bool enabled);
     void UartRelevelIRQ();
+    void UartRaiseTxStatus(u8 status, bool turbo);
+    void UartUpdateTxStatus();
     void UartRxReflectHead();
     void UartRxPush(u8 data, bool parbit, bool parerr, bool framerr, bool rxbreak, u8 source);
     INLINE void TraceRedEyeEvent(u8 dir, u8 data);
@@ -240,6 +243,8 @@ private:
     u64 m_comlynx_cycle;
     u64 m_irq_assert_cycle;
     u64 m_uart_last_bit_cycle;
+    u64 m_uart_tx_status_cycle;
+    u8 m_uart_tx_status;
     u64 m_uart_tx_wire_start;
     u32 m_uart_tx_wire_bit_cycles;
     u16 m_uart_tx_wire_bits;
