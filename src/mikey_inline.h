@@ -487,6 +487,8 @@ INLINE void Mikey::Write(u16 address, u8 value)
             break;
         case MIKEY_DISPCTL:       // 0xFD92
             DebugMikey("Setting DISPCTL to %02X (was %02X)", value, m_state.DISPCTL);
+            if (!debug)
+                SynchronizeCPURead();
             m_state.DISPCTL = value;
 #if !defined(GLYNX_DISABLE_DISASSEMBLER)
             if (!debug)
@@ -504,6 +506,8 @@ INLINE void Mikey::Write(u16 address, u8 value)
             break;
         case MIKEY_DISPADRL:      // 0xFD94
             DebugMikey("Setting DISPADR low to %02X (was %02X)", value, m_state.DISPADR.low);
+            if (!debug)
+                SynchronizeCPURead();
             m_state.DISPADR.low = value;
 #if !defined(GLYNX_DISABLE_DISASSEMBLER)
             if (!debug)
@@ -512,6 +516,8 @@ INLINE void Mikey::Write(u16 address, u8 value)
             break;
         case MIKEY_DISPADRH:      // 0xFD95
             DebugMikey("Setting DISPADR high to %02X (was %02X)", value, m_state.DISPADR.high);
+            if (!debug)
+                SynchronizeCPURead();
             m_state.DISPADR.high = value;
 #if !defined(GLYNX_DISABLE_DISASSEMBLER)
             if (!debug)
@@ -634,6 +640,9 @@ inline void Mikey::WriteColor(u16 address, u8 value, bool debug)
     assert(address >= MIKEY_GREEN0 && address <= MIKEY_BLUEREDF);
 
     int color_index = address & 0xF;
+
+    if (!debug)
+        SynchronizeCPURead();
 
     if (address < MIKEY_BLUERED0)
         m_state.colors[color_index].green = value;
@@ -2119,8 +2128,8 @@ INLINE void Mikey::UpdateVideo(u32 cycles)
     while (m_state.refresh_cycle_counter >= k_mikey_refresh_period_cycles)
     {
         m_state.refresh_cycle_counter -= k_mikey_refresh_period_cycles;
-        // Coalesce refresh with enabled LCD transfers on visible lines.
-        if (IS_SET_BIT(m_state.DISPCTL, 0) && !m_lcd_screen->GetState()->in_vblank)
+
+        if (IS_SET_BIT(m_state.DISPCTL, 0) && !m_lcd_screen->IsRefreshActive(m_state.refresh_cycle_counter))
             continue;
 
         if (m_suzy->IsPipelineRunning())

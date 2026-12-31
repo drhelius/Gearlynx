@@ -72,6 +72,8 @@ public:
     void RenderNoBiosScreen(u8* frame_buffer);
     void RenderNoPowerScreen(u8* frame_buffer);
     void SetVBlank(bool vblank);
+    void SetBlankLine(u8 line);
+    bool IsRefreshActive(u32 elapsed);
     LcdScreen_State* GetState();
     void SaveState(std::ostream& stream);
     void LoadState(std::istream& stream);
@@ -95,6 +97,9 @@ private:
     u16 m_rgb565_palette[4096] = {};
 };
 
+static const u32 k_active_start_cycles = 1934;
+static const u32 k_dma_request_cycles = 12;
+static const u32 k_palette_lookup_cycles = 7;
 static const u32 k_pixel_spacing_cycles = 12;
 static const u32 k_dma_burst_cycles = 28;
 static const u32 k_dma_spacing_cycles = 192;

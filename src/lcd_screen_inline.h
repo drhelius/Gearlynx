@@ -57,11 +57,11 @@ INLINE void LcdScreen::ResetLine(u32 cycles)
 INLINE void LcdScreen::ResetVisibleLine(u8 line)
 {
     m_state.current_line = line;
-    m_state.dma_next_at = m_state.rendering_offset + 12;
+    m_state.dma_next_at = m_state.rendering_offset + k_dma_request_cycles;
     m_state.dma_burst_count = 0;
     m_state.dma_buffer_half = 16;
-    m_state.pixel_next_at = m_state.rendering_offset;
-    m_state.pixel_count = 0;
+    m_state.pixel_next_at = m_state.rendering_offset + k_palette_lookup_cycles;
+    m_state.pixel_count = (line < GLYNX_SCREEN_HEIGHT) ? 0 : GLYNX_SCREEN_WIDTH;
     m_state.pixel_buffer_read_pos = 0;
     m_state.line_dst_offset = m_state.current_line * GLYNX_SCREEN_WIDTH;
 }
@@ -105,7 +105,7 @@ INLINE void LcdScreen::ConfigureLineTiming()
     u32 t0_period = mikey_state->timers[0].internal_period_cycles;
 
     m_state.line_cycles = (t0_backup + 1) * t0_period;
-    m_state.rendering_offset = MAX(0, (int)m_state.line_cycles - 1920);
+    m_state.rendering_offset = MAX(0, (int)m_state.line_cycles - (int)k_active_start_cycles);
 }
 
 INLINE void LcdScreen::UpdatePalette(int index, u16 color)
@@ -137,6 +137,24 @@ INLINE GLYNX_Pixel_Format LcdScreen::GetPixelFormat()
 INLINE void LcdScreen::SetVBlank(bool vblank)
 {
     m_state.in_vblank = vblank;
+}
+
+INLINE void LcdScreen::SetBlankLine(u8 line)
+{
+    m_state.current_line = line;
+}
+
+INLINE bool LcdScreen::IsRefreshActive(u32 elapsed)
+{
+    u32 cycle = m_state.current_cycle - elapsed;
+
+    if (!m_state.in_vblank)
+        return false;
+
+    if (m_state.current_line == 0)
+        return cycle >= m_state.rendering_offset;
+
+    return m_state.current_line == 1 || cycle < m_state.rendering_offset;
 }
 
 INLINE LcdScreen::LcdScreen_State* LcdScreen::GetState()

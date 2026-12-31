@@ -854,18 +854,18 @@ void Mikey::HorizontalBlank()
     if (!m_lcd_screen->GetState()->in_vblank)
         TraceDisplayEvent(TRACE_MIKEY_DISPLAY_DMA_LINE);
 #endif
-    m_state.refresh_cycle_counter = 0;
     m_lcd_screen->FinishLine();
 
     u8 counter = m_state.timers[2].counter;
     u8 backup = m_state.timers[2].backup;
 
-    int first_visible_counter = (backup >= 104) ? 102 : (backup - 2);
+    int first_visible_counter = backup - 2;
 
     // Start of vblank 0
     if (counter == 0)
     {
         m_lcd_screen->SetVBlank(true);
+        m_lcd_screen->SetBlankLine(0);
         m_state.rest = true;
 #if !defined(GLYNX_DISABLE_DISASSEMBLER)
         TraceDisplayEvent(TRACE_MIKEY_DISPLAY_VBLANK, 0, 1);
@@ -895,19 +895,21 @@ void Mikey::HorizontalBlank()
     else if (counter == backup)
     {
         m_state.rest = false;
+        m_lcd_screen->SetBlankLine(1);
     }
     // Start of vblank 2
     else if (counter == (backup - 1))
     {
         m_state.dispadr_latch = m_state.DISPADR.value & 0xFFFC;
+        m_lcd_screen->SetBlankLine(2);
     }
     // Visible lines
     else if (counter <= first_visible_counter && counter >= 1)
     {
         int visible_line = first_visible_counter - counter;
 
-        // Start of visible line 0 (end of vblank)
-        if (visible_line == 0)
+        // Start of the first visible line (end of vblank)
+        if (m_lcd_screen->GetState()->in_vblank)
         {
 #if !defined(GLYNX_DISABLE_DISASSEMBLER)
             TraceDisplayEvent(TRACE_MIKEY_DISPLAY_DMA_START, 0, 0, visible_line);
@@ -920,11 +922,9 @@ void Mikey::HorizontalBlank()
             TraceDisplayEvent(TRACE_MIKEY_DISPLAY_FRAME, 0, 0, visible_line);
 #endif
         }
-        // Start of visible line 1
-        else if (visible_line == 1)
-        {
+
+        if (visible_line >= 1)
             m_state.rest = true;
-        }
 
         m_lcd_screen->ResetVisibleLine(visible_line);
     }
@@ -997,6 +997,11 @@ void Mikey::LoadState(std::istream& stream, int version)
 
     if (version < 31)
     {
+        m_lcd_screen->ConfigureLineTiming();
+
+        if (m_lcd_screen->GetState()->in_vblank)
+            m_lcd_screen->SetBlankLine((u8)MIN(m_state.timers[2].backup - m_state.timers[2].counter, 2));
+
         for (int i = 0; i < 4; i++)
             CalculateCutoff(i);
     }
