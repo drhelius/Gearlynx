@@ -358,8 +358,7 @@ void emu_update(void)
                 debug_run.stop_on_irq = SET_BIT(debug_run.stop_on_irq, i);
         }
 
-        bool active = (emu_debug_command != Debug_Command_None);
-        bool executed = active && !core->IsPaused();
+        bool executed = (emu_debug_command != Debug_Command_None);
 
         if (executed)
         {
@@ -374,7 +373,7 @@ void emu_update(void)
                 frame_completed = true;
         }
 
-        if (executed && (breakpoint_hit || emu_debug_command == Debug_Command_StepFrame || emu_debug_command == Debug_Command_Step))
+        if (breakpoint_hit || emu_debug_command == Debug_Command_StepFrame || emu_debug_command == Debug_Command_Step)
         {
             emu_debug_pc_changed = true;
 
@@ -386,7 +385,7 @@ void emu_update(void)
         if (breakpoint_hit)
             emu_debug_command = Debug_Command_None;
 
-        if (executed && emu_debug_command == Debug_Command_StepFrame && emu_debug_step_frames_pending > 0)
+        if (emu_debug_command == Debug_Command_StepFrame && emu_debug_step_frames_pending > 0)
         {
             emu_debug_step_frames_pending--;
             if (emu_debug_step_frames_pending > 0)
@@ -394,7 +393,7 @@ void emu_update(void)
             else
                 emu_debug_command = Debug_Command_None;
         }
-        else if (executed && emu_debug_command != Debug_Command_Continue)
+        else if (emu_debug_command != Debug_Command_Continue)
             emu_debug_command = Debug_Command_None;
 
         if (emu_debug_command == Debug_Command_None && executed)
@@ -403,7 +402,7 @@ void emu_update(void)
             emu_debug_monitor_notify_stopped(breakpoint_hit, pc);
         }
 
-        if (active)
+        if (executed)
             emu_debug_update();
     }
     else
@@ -1992,7 +1991,7 @@ static void render_debug_sprites(int count, bool accumulated)
                 }
                 else
                 {
-                    while (sr.address != data_end && !bbox_done)
+                    while (sr.address != data_end)
                     {
                         u32 header = shift_reg_get_bits(&sr, 5, data_end);
                         if (header == 0 || header == k_sprite_sreg_eof)
@@ -2003,15 +2002,12 @@ static void render_debug_sprites(int count, bool accumulated)
 
                         if (is_lit)
                         {
-                            while (cnt-- && !bbox_done)
+                            while (cnt--)
                             {
                                 u32 pi = shift_reg_get_bits(&sr, bpp, data_end);
 
                                 if (pi == k_sprite_sreg_eof)
-                                {
-                                    bbox_done = true;
                                     break;
-                                }
 
                                 h_accum += (u32)cur_sprhsiz_bb;
                                 s32 pc = (s32)(h_accum >> 8);
@@ -2029,10 +2025,7 @@ static void render_debug_sprites(int count, bool accumulated)
                         {
                             u32 pi = shift_reg_get_bits(&sr, bpp, data_end);
                             if (pi == k_sprite_sreg_eof)
-                            {
-                                bbox_done = true;
                                 break;
-                            }
 
                             while (cnt--)
                             {
@@ -2120,8 +2113,6 @@ static void render_debug_sprites(int count, bool accumulated)
             oy = MAX(oy, 0);
 
         // Second pass: render pixels
-        bool render_done = false;
-
         sr.ram = ram;
         sr.address = 0;
         sr.current = 0;
@@ -2142,7 +2133,7 @@ static void render_debug_sprites(int count, bool accumulated)
         s32 base_hpos_r = 0;
         safety = 0;
 
-        while (safety++ < k_suzy_scb_max_lines && !render_done)
+        while (safety++ < k_suzy_scb_max_lines)
         {
             u8 sprdoff = ram[cur_sprdline_r];
             if (sprdoff > k_sprite_max_line_size)
@@ -2173,7 +2164,7 @@ static void render_debug_sprites(int count, bool accumulated)
             s16 pixel_height = MIN((s16)(vsizacum >> 8), (s16)k_sprite_buf_h);
             vsizacum &= 0x00FF;
 
-            for (int row = 0; row < pixel_height && !render_done; row++)
+            for (int row = 0; row < pixel_height; row++)
             {
                 s32 start_x = base_hpos_r;
                 if (pos.left != start_pos.left)
@@ -2215,7 +2206,7 @@ static void render_debug_sprites(int count, bool accumulated)
                 }
                 else
                 {
-                    while (sr.address != data_end && !render_done)
+                    while (sr.address != data_end)
                     {
                         u32 header = shift_reg_get_bits(&sr, 5, data_end);
                         if (header == 0 || header == k_sprite_sreg_eof)
@@ -2226,14 +2217,11 @@ static void render_debug_sprites(int count, bool accumulated)
 
                         if (is_lit)
                         {
-                            while (cnt-- && !render_done)
+                            while (cnt--)
                             {
                                 u32 pi = shift_reg_get_bits(&sr, bpp, data_end);
                                 if (pi == k_sprite_sreg_eof)
-                                {
-                                    render_done = true;
                                     break;
-                                }
 
                                 u8 pen = info.pen_map[pi & 0x0F];
                                 bool transparent = is_sprite_pen_transparent(info.type, pen);
@@ -2261,10 +2249,7 @@ static void render_debug_sprites(int count, bool accumulated)
                         {
                             u32 pi = shift_reg_get_bits(&sr, bpp, data_end);
                             if (pi == k_sprite_sreg_eof)
-                            {
-                                render_done = true;
                                 break;
-                            }
 
                             u8 pen = info.pen_map[pi & 0x0F];
                             bool transparent = is_sprite_pen_transparent(info.type, pen);
@@ -2294,23 +2279,17 @@ static void render_debug_sprites(int count, bool accumulated)
                     }
                 }
 
-                if (!render_done)
-                {
-                    cur_y += dy;
-                    tiltacum = (u16)(tiltacum + tilt_val);
-                    base_hpos_r += (s16)tiltacum >> 8;
-                    tiltacum &= 0x00FF;
-                    cur_sprhsiz_r += stretch_val;
-                }
+                cur_y += dy;
+                tiltacum = (u16)(tiltacum + tilt_val);
+                base_hpos_r += (s16)tiltacum >> 8;
+                tiltacum &= 0x00FF;
+                cur_sprhsiz_r += stretch_val;
             }
 
-            if (!render_done)
-            {
-                if (vertical_stretch)
-                    cur_sprvsiz_r += (s16)stretch_val * (s16)pixel_height;
+            if (vertical_stretch)
+                cur_sprvsiz_r += (s16)stretch_val * (s16)pixel_height;
 
-                cur_sprdline_r = next_ptr;
-            }
+            cur_sprdline_r = next_ptr;
         }
     }
 
