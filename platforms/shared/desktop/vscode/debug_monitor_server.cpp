@@ -886,6 +886,8 @@ json DebugMonitorServer::HandleStatus()
     bool paused = emu_is_paused();
     bool idle = emu_is_debug_idle();
     bool empty = emu_is_empty();
+    bool stopped = paused || idle || empty;
+    DebugMonitorStopReason stop_reason = (paused && !idle) ? DM_STOP_PAUSE : m_stop_reason;
 
     M6502::M6502_State* state = m_core->GetM6502()->GetState();
 
@@ -894,8 +896,8 @@ json DebugMonitorServer::HandleStatus()
         {"idle", idle},
         {"empty", empty},
         {"pc", state->PC.GetValue()},
-        {"run_state", m_run_state == DM_STATE_RUNNING ? "running" : "stopped"},
-        {"stop_reason", GetStopReasonName(m_stop_reason)}
+        {"run_state", stopped ? "stopped" : "running"},
+        {"stop_reason", GetStopReasonName(stop_reason)}
     };
 }
 
