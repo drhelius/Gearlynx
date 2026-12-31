@@ -1678,8 +1678,6 @@ INLINE void Mikey::UartRxReflectHead()
         u8 flags = m_state.uart.rxq_flags[h];
         m_state.uart.rx_data  = m_state.uart.rxq_data[h];
         m_state.uart.par_bit  = IS_SET_BIT(flags, 0);
-        m_state.uart.par_err  = IS_SET_BIT(flags, 1);
-        m_state.uart.fram_err = IS_SET_BIT(flags, 2);
         m_state.uart.rx_break = IS_SET_BIT(flags, 3);
         m_state.uart.rx_ready = true;
     }
@@ -1727,6 +1725,8 @@ INLINE void Mikey::UartRxPush(u8 data, bool parbit, bool parerr, bool framerr, b
 #endif
 
     m_state.uart.rx_age_cycles = 0;
+    m_state.uart.par_err = m_state.uart.par_err || parerr;
+    m_state.uart.fram_err = m_state.uart.fram_err || framerr;
 
     m_state.uart.rxq_data[slot] = data;
     m_state.uart.rxq_flags[slot] = flags;
@@ -1865,7 +1865,7 @@ INLINE void Mikey::UartReceiveWire(bool level, bool peer_low)
         parity_error = m_uart_rx_wire_parity != m_state.uart.par_even;
 
     UartRxPush(m_uart_rx_wire_data, m_uart_rx_wire_parity, parity_error,
-        !level, !level && m_uart_rx_wire_data == 0,
+        !level && m_uart_rx_wire_data != 0, !level && m_uart_rx_wire_data == 0,
         m_uart_rx_wire_link ? TRACE_MIKEY_UART_SOURCE_COMLYNX :
         TRACE_MIKEY_UART_SOURCE_LOOPBACK);
 
