@@ -358,7 +358,8 @@ void emu_update(void)
                 debug_run.stop_on_irq = SET_BIT(debug_run.stop_on_irq, i);
         }
 
-        bool executed = (emu_debug_command != Debug_Command_None);
+        bool active = (emu_debug_command != Debug_Command_None);
+        bool executed = active && !core->IsPaused();
 
         if (executed)
         {
@@ -373,7 +374,7 @@ void emu_update(void)
                 frame_completed = true;
         }
 
-        if (breakpoint_hit || emu_debug_command == Debug_Command_StepFrame || emu_debug_command == Debug_Command_Step)
+        if (executed && (breakpoint_hit || emu_debug_command == Debug_Command_StepFrame || emu_debug_command == Debug_Command_Step))
         {
             emu_debug_pc_changed = true;
 
@@ -385,7 +386,7 @@ void emu_update(void)
         if (breakpoint_hit)
             emu_debug_command = Debug_Command_None;
 
-        if (emu_debug_command == Debug_Command_StepFrame && emu_debug_step_frames_pending > 0)
+        if (executed && emu_debug_command == Debug_Command_StepFrame && emu_debug_step_frames_pending > 0)
         {
             emu_debug_step_frames_pending--;
             if (emu_debug_step_frames_pending > 0)
@@ -393,7 +394,7 @@ void emu_update(void)
             else
                 emu_debug_command = Debug_Command_None;
         }
-        else if (emu_debug_command != Debug_Command_Continue)
+        else if (executed && emu_debug_command != Debug_Command_Continue)
             emu_debug_command = Debug_Command_None;
 
         if (emu_debug_command == Debug_Command_None && executed)
@@ -402,7 +403,7 @@ void emu_update(void)
             emu_debug_monitor_notify_stopped(breakpoint_hit, pc);
         }
 
-        if (executed)
+        if (active)
             emu_debug_update();
     }
     else
