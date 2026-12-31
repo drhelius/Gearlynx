@@ -1205,6 +1205,9 @@ static void menu_debug(void)
         {
             emu_set_sprite_bounding_box(config_debug.debug ? config_debug.sprite_bounding_box_mode : GLYNX_SPRITE_BOUNDING_BOX_DISABLED, config_debug.sprite_bounding_box_decay);
             emu_set_debug_output(config_debug.debug && config_debug.debug_output_enabled);
+
+            if (!config_debug.debug)
+                emu_debug_cancel_step();
         }
 
         ImGui::Separator();

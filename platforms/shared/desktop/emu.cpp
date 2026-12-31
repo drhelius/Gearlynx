@@ -1182,6 +1182,15 @@ void emu_debug_enable(void)
         emu_debug_command = Debug_Command_Continue;
 }
 
+void emu_debug_cancel_step(void)
+{
+    core->GetM6502()->ClearRunToBreakpoint();
+    emu_debug_step_frames_pending = 0;
+
+    if (emu_debug_command != Debug_Command_Continue)
+        emu_debug_command = Debug_Command_None;
+}
+
 void emu_debug_override_start(bool paused)
 {
     debug_start_override = true;
