@@ -66,6 +66,7 @@ Mikey::Mikey(Suzy* suzy, Input* input, Media* media, M6502* m6502, Bus* bus, Ran
     m_uart_rx_wire_link = false;
     memset(m_timer_source_masks, 0, sizeof(m_timer_source_masks));
     m_timer_service_mask = 0;
+    m_timer_link_mask = 0;
     m_timer_status_mask = 0;
     m_timer_active_source_mask = 0;
     m_timer_source_key = 0xFF;
@@ -155,7 +156,7 @@ void Mikey::LogTimerEvent(u8 event, int timer, u8 reg, u8 raw)
     entry.timer.backup = state->backup;
     entry.timer.counter = state->counter;
     entry.timer.control_a = state->control_a;
-    entry.timer.control_b = state->control_b;
+    entry.timer.control_b = GetTimerStatus(state->control_a, state->control_b);
     if (event == TRACE_MIKEY_TIMER_REGISTER)
     {
         switch (reg)
@@ -163,7 +164,7 @@ void Mikey::LogTimerEvent(u8 event, int timer, u8 reg, u8 raw)
             case 0: entry.timer.effective = state->backup; break;
             case 1: entry.timer.effective = state->control_a; break;
             case 2: entry.timer.effective = state->counter; break;
-            default: entry.timer.effective = state->control_b; break;
+            default: entry.timer.effective = entry.timer.control_b; break;
         }
     }
     else
@@ -299,7 +300,7 @@ void Mikey::LogAudioEvent(u8 event, int channel, u8 reg, u8 raw)
             case 4: entry.audio.effective = state->backup; break;
             case 5: entry.audio.effective = state->control; break;
             case 6: entry.audio.effective = state->counter; break;
-            default: entry.audio.effective = state->other; break;
+            default: entry.audio.effective = GetTimerStatus(state->control, state->other); break;
         }
     }
     else if (event == TRACE_MIKEY_AUDIO_CLOCK)
@@ -654,6 +655,7 @@ void Mikey::ResetTimers()
     m_state.timer_source_phase = m_random->Next(7) + 1;
     memset(m_timer_source_masks, 0, sizeof(m_timer_source_masks));
     m_timer_service_mask = 0;
+    m_timer_link_mask = 0;
     m_timer_status_mask = 0;
     m_timer_active_source_mask = 0;
     m_timer_source_countdown = 0;
@@ -673,6 +675,22 @@ void Mikey::ResetTimers()
     m_timer_source_countdown = CalculateNextTimerSourceCycles(m_state.timer_source_phase);
 
     m_lcd_screen->ConfigureLineTiming();
+}
+
+u8 Mikey::GetTimerStatus(u8 control, u8 status)
+{
+    if (IS_NOT_SET_BIT(control, 3))
+        return status;
+
+    int prescaler = control & 0x07;
+
+    if (prescaler == 7)
+        return UNSET_BIT(status, 2);
+
+    u32 period = k_mikey_timer_period_cycles[prescaler];
+    u32 elapsed = (m_state.timer_source_phase - k_mikey_timer_source_phase[prescaler]) & (period - 1);
+
+    return (prescaler == 0 || elapsed < (period >> 1)) ? SET_BIT(status, 2) : UNSET_BIT(status, 2);
 }
 
 void Mikey::ResetAudio()
@@ -1158,6 +1176,11 @@ void Mikey::Serialize(StateSerializer& s, int version)
         m_uart_rx_wire_parity = false;
         m_uart_rx_wire_link = false;
     }
+
+    if (version >= 31)
+        G_SERIALIZE(s, m_timer_link_mask);
+    else if (s.IsLoading())
+        m_timer_link_mask = 0;
 
     if (version >= 30)
         G_SERIALIZE(s, m_state.rest_released);

@@ -234,7 +234,7 @@ void gui_debug_window_psg(void)
                 EditableRegister8("COUNTER   ", addr_str, base_addr + 6, channel->counter, MikeyWriteCallback8, mikey);
 
                 snprintf(addr_str, sizeof(addr_str), "%04X", base_addr + 7);
-                EditableRegister8("OTHER     ", addr_str, base_addr + 7, channel->other, MikeyWriteCallback8, mikey);
+                EditableRegister8("OTHER     ", addr_str, base_addr + 7, mikey->GetTimerStatus(channel->control, channel->other), MikeyWriteCallback8, mikey);
 
                 snprintf(addr_str, sizeof(addr_str), "FD%02X", 0x40 + c);
                 EditableRegister8("ATTEN     ", addr_str, MIKEY_ATTEN_A + c, ch_atten, MikeyWriteCallback8, mikey);

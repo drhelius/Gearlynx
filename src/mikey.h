@@ -95,6 +95,7 @@ public:
     Mikey_State* GetState();
     LcdScreen* GetLcdScreen();
     void SetSuzyDone();
+    u8 GetTimerStatus(u8 control, u8 status);
     void SetTraceLogger(TraceLogger* trace_logger);
     void SetProfiler(Profiler* profiler);
     void SetDebugOutputEnabled(bool enabled);
@@ -125,6 +126,7 @@ private:
 #endif
     void ResetPalette();
     u32 GetTimerAccessCycles(int timer);
+    void WaitTimerSlot(int slot);
     u8 ReadColor(u16 address);
     void WriteColor(u16 address, u8 value, bool debug = false);
     template<bool debug = false> u8 ReadTimer(u16 address);
@@ -140,6 +142,8 @@ private:
     void ClockTimerDomain(int prescaler, u32 remaining_cycles);
     void RebuildTimerCaches();
     void UpdateTimerServiceMask(int unit);
+    void LinkTimer(int unit);
+    void DelayLinkedClock(int unit);
     void UpdateTimerStatusMask(int unit);
     void ExpireTimerStatus(u32 phase, u32 cycles);
     void ExpireTimerStatusSlot(int slot);
@@ -252,6 +256,7 @@ private:
     u32 m_video_line_remainder;
     u16 m_timer_source_masks[7];
     u16 m_timer_service_mask;
+    u16 m_timer_link_mask;
     u16 m_timer_status_mask;
     u8 m_timer_active_source_mask;
     u16 m_timer_source_distance[1024];
@@ -281,6 +286,7 @@ static const int k_mikey_timer_forward_links[8] = { 2, 3, 4, 5, -1, 7, -1, 8 };
 static const int k_mikey_timer_backward_links[8] = { -1, 11, 0, 1, 2, 3, -1, 5 };
 static const int k_mikey_audio_forward_links[4] = { 1, 2, 3, -1 };
 static const int k_mikey_audio_backward_links[4] = { -1, 0, 1, 2 };
+static const int k_mikey_audio_slots[4] = { 8, 10, 12, 14 };
 
 static const u32 k_mikey_refresh_period_cycles = 256;
 static const u32 k_mikey_refresh_inject_cycles = 4;

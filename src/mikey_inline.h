@@ -633,10 +633,20 @@ inline void Mikey::WriteColor(u16 address, u8 value, bool debug)
 
 INLINE u32 Mikey::GetTimerAccessCycles(int timer)
 {
-    u32 elapsed = m_m6502->GetInstructionTicks() + m_bus->GetCycles();
+    u32 elapsed = m_m6502->GetInstructionTicks() + m_bus->GetCycles() - m_cpu_read_cycles;
     u32 phase = (m_state.timer_source_phase + elapsed) & 0x0F;
     u32 slot = (u32)timer;
     return (slot - phase) & 0x0F;
+}
+
+INLINE void Mikey::WaitTimerSlot(int slot)
+{
+    SynchronizeCPURead();
+
+    u32 wait = GetTimerAccessCycles(slot);
+    m_bus->InjectCycles(wait);
+    Advance(wait);
+    m_cpu_read_cycles += wait;
 }
 
 template<bool debug>
@@ -649,8 +659,7 @@ inline u8 Mikey::ReadTimer(u16 address)
 
     if (!debug)
     {
-        m_bus->InjectCycles(GetTimerAccessCycles(i));
-        SynchronizeCPURead();
+        WaitTimerSlot(i);
     }
 
     GLYNX_Mikey_Timer* t = &m_state.timers[i];
@@ -668,7 +677,7 @@ inline u8 Mikey::ReadTimer(u16 address)
         return t->counter;
     case 3:
         DebugMikey("Reading Timer %d Control B: %02X", i, t->control_b);
-        return t->control_b;
+        return GetTimerStatus(t->control_a, t->control_b);
     default:
         return 0xFF;
     }
@@ -684,8 +693,7 @@ inline void Mikey::WriteTimer(u16 address, u8 value)
 
     if (!debug)
     {
-        m_bus->InjectCycles(GetTimerAccessCycles(i));
-        SynchronizeCPURead();
+        WaitTimerSlot(i);
     }
 
     GLYNX_Mikey_Timer* t = &m_state.timers[i];
@@ -718,6 +726,7 @@ inline void Mikey::WriteTimer(u16 address, u8 value)
                 m_timer_active_source_mask = UNSET_BIT(m_timer_active_source_mask, old_prescaler);
         }
 
+        t->control_b = GetTimerStatus(old_control_a, t->control_b);
         t->control_a = value;
 
         t->internal_period_cycles = k_mikey_timer_period_cycles[new_prescaler];
@@ -796,7 +805,7 @@ inline u8 Mikey::ReadAudio(u16 address)
 
     if (!debug)
     {
-        m_bus->InjectCycles(GetTimerAccessCycles(i + 8));
+        WaitTimerSlot(k_mikey_audio_slots[i]);
     }
 
     GLYNX_Mikey_Audio* c = &m_state.audio[i];
@@ -818,7 +827,7 @@ inline u8 Mikey::ReadAudio(u16 address)
     case 6:
         return c->counter;
     case 7:
-        return c->other;
+        return GetTimerStatus(c->control, c->other);
     default:
         return 0xFF;
     }
@@ -834,8 +843,7 @@ inline void Mikey::WriteAudio(u16 address, u8 value)
 
     if (!debug)
     {
-        m_bus->InjectCycles(GetTimerAccessCycles(i + 8));
-        SynchronizeCPURead();
+        WaitTimerSlot(k_mikey_audio_slots[i]);
     }
 
 #ifndef GLYNX_DISABLE_VGMRECORDER
@@ -873,17 +881,18 @@ inline void Mikey::WriteAudio(u16 address, u8 value)
 
         if (IS_SET_BIT(old_control, 3) && old_prescaler < 7)
         {
-            m_timer_source_masks[old_prescaler] = UNSET_BIT(m_timer_source_masks[old_prescaler], i + 8);
+            m_timer_source_masks[old_prescaler] = UNSET_BIT(m_timer_source_masks[old_prescaler], k_mikey_audio_slots[i]);
             if (m_timer_source_masks[old_prescaler] == 0)
                 m_timer_active_source_mask = UNSET_BIT(m_timer_active_source_mask, old_prescaler);
         }
 
+        c->other = GetTimerStatus(old_control, c->other);
         c->control = value;
         c->internal_period_cycles = k_mikey_timer_period_cycles[new_prescaler];
 
         if (IS_SET_BIT(value, 3) && new_prescaler < 7)
         {
-            m_timer_source_masks[new_prescaler] = SET_BIT(m_timer_source_masks[new_prescaler], i + 8);
+            m_timer_source_masks[new_prescaler] = SET_BIT(m_timer_source_masks[new_prescaler], k_mikey_audio_slots[i]);
             m_timer_active_source_mask = SET_BIT(m_timer_active_source_mask, new_prescaler);
         }
 
@@ -903,7 +912,7 @@ inline void Mikey::WriteAudio(u16 address, u8 value)
             c->internal_mix = true;
 
         RebuildTapsMask(c);
-        UpdateTimerServiceMask(i + 8);
+        UpdateTimerServiceMask(k_mikey_audio_slots[i]);
         RebuildTimerSourceDistances();
         m_timer_source_countdown = CalculateNextTimerSourceCycles(m_state.timer_source_phase);
         break;
@@ -922,8 +931,8 @@ inline void Mikey::WriteAudio(u16 address, u8 value)
         }
         c->other = value & 0xF8;
         RebuildLFSR(c);
-        UpdateTimerStatusMask(i + 8);
-        UpdateTimerServiceMask(i + 8);
+        UpdateTimerStatusMask(k_mikey_audio_slots[i]);
+        UpdateTimerServiceMask(k_mikey_audio_slots[i]);
         break;
     default:
         break;
@@ -1036,7 +1045,7 @@ INLINE void Mikey::SynchronizeCPURead()
 {
     u32 cycles = m_m6502->GetInstructionTicks() + m_bus->GetCycles();
 
-    while (cycles > m_cpu_read_cycles)
+    for (int i = 0; i < 8 && cycles > m_cpu_read_cycles; i++)
     {
         Advance(cycles - m_cpu_read_cycles);
         m_cpu_read_cycles = cycles;
@@ -1131,16 +1140,22 @@ INLINE void Mikey::UpdateTimerHardware(u32 cycles)
         if (source_event)
             m_timer_source_countdown = CalculateNextTimerSourceCycles(phase);
 
+        if (IS_SET_BIT(m_timer_link_mask, slot))
+        {
+            DelayLinkedClock(slot);
+            continue;
+        }
+
         ExpireTimerStatusSlot(slot);
 
-        if (slot < 12 && IS_SET_BIT(m_timer_service_mask, slot))
+        if (IS_SET_BIT(m_timer_service_mask, slot))
         {
             m_timer_service_mask = UNSET_BIT(m_timer_service_mask, slot);
 
             if (slot < 8)
                 ServiceTimer(slot);
             else
-                ServiceAudio(slot - 8);
+                ServiceAudio((slot - 8) >> 1);
 
             UpdateTimerStatusMask(slot);
             UpdateTimerServiceMask(slot);
@@ -1185,12 +1200,12 @@ INLINE void Mikey::ExpireTimerStatus(u32 phase, u32 cycles)
     u16 slot_mask;
 
     if (cycles >= 16)
-        slot_mask = 0x0FFF;
+        slot_mask = 0xFFFF;
     else
     {
         u32 start = (phase + 1) & 0x0F;
         u32 range = ((1U << cycles) - 1) << start;
-        slot_mask = (u16)((range | (range >> 16)) & 0x0FFF);
+        slot_mask = (u16)(range | (range >> 16));
     }
 
     u16 expired = m_timer_status_mask & slot_mask;
@@ -1204,13 +1219,13 @@ INLINE void Mikey::ExpireTimerStatus(u32 phase, u32 cycles)
         if (unit < 8)
             m_state.timers[unit].control_b &= 0xFC;
         else
-            m_state.audio[unit - 8].other &= 0xFC;
+            m_state.audio[(unit - 8) >> 1].other &= 0xFC;
     }
 }
 
 INLINE void Mikey::ExpireTimerStatusSlot(int slot)
 {
-    if (slot >= 12 || IS_NOT_SET_BIT(m_timer_status_mask, slot))
+    if (IS_NOT_SET_BIT(m_timer_status_mask, slot))
         return;
 
     m_timer_status_mask = UNSET_BIT(m_timer_status_mask, slot);
@@ -1218,7 +1233,7 @@ INLINE void Mikey::ExpireTimerStatusSlot(int slot)
     if (slot < 8)
         m_state.timers[slot].control_b &= 0xFC;
     else
-        m_state.audio[slot - 8].other &= 0xFC;
+        m_state.audio[(slot - 8) >> 1].other &= 0xFC;
 }
 
 INLINE void Mikey::ClockTimerDomain(int prescaler, u32 remaining_cycles)
@@ -1241,7 +1256,7 @@ INLINE void Mikey::ClockTimerDomain(int prescaler, u32 remaining_cycles)
         }
         else
         {
-            ClockAudio(unit - 8);
+            ClockAudio((unit - 8) >> 1);
             UpdateTimerStatusMask(unit);
         }
     }
@@ -1275,12 +1290,12 @@ INLINE void Mikey::RebuildTimerCaches()
         int prescaler = control & 7;
         if (IS_SET_BIT(control, 3) && prescaler < 7)
         {
-            m_timer_source_masks[prescaler] = SET_BIT(m_timer_source_masks[prescaler], channel + 8);
+            m_timer_source_masks[prescaler] = SET_BIT(m_timer_source_masks[prescaler], k_mikey_audio_slots[channel]);
             m_timer_active_source_mask = SET_BIT(m_timer_active_source_mask, prescaler);
         }
 
-        UpdateTimerStatusMask(channel + 8);
-        UpdateTimerServiceMask(channel + 8);
+        UpdateTimerStatusMask(k_mikey_audio_slots[channel]);
+        UpdateTimerServiceMask(k_mikey_audio_slots[channel]);
     }
 
     RebuildTimerSourceDistances();
@@ -1294,7 +1309,7 @@ INLINE void Mikey::UpdateTimerStatusMask(int unit)
     if (unit < 8)
         active = (m_state.timers[unit].control_b & 0x03) != 0;
     else
-        active = (m_state.audio[unit - 8].other & 0x03) != 0;
+        active = (m_state.audio[(unit - 8) >> 1].other & 0x03) != 0;
 
     if (active)
         m_timer_status_mask = SET_BIT(m_timer_status_mask, unit);
@@ -1311,22 +1326,55 @@ INLINE void Mikey::UpdateTimerServiceMask(int unit)
         GLYNX_Mikey_Timer* t = &m_state.timers[unit];
         bool linked = IS_SET_BIT(t->control_a, 3) && t->internal_period_cycles == 0;
         bool reset_done = IS_SET_BIT(t->control_a, 6) && IS_SET_BIT(t->control_b, 3);
-        bool blocked = IS_NOT_SET_BIT(t->control_a, 4) && IS_SET_BIT(t->control_b, 3) && !reset_done;
-        active = linked && (reset_done || (t->internal_pending_ticks > 0 && !blocked));
+        active = linked && (reset_done || t->internal_pending_ticks > 0);
     }
     else
     {
-        GLYNX_Mikey_Audio* c = &m_state.audio[unit - 8];
+        GLYNX_Mikey_Audio* c = &m_state.audio[(unit - 8) >> 1];
         bool linked = IS_SET_BIT(c->control, 3) && c->internal_period_cycles == 0;
         bool reset_done = IS_SET_BIT(c->control, 6) && IS_SET_BIT(c->other, 3);
-        bool blocked = IS_NOT_SET_BIT(c->control, 4) && IS_SET_BIT(c->other, 3) && !reset_done;
-        active = linked && (reset_done || (c->internal_pending_ticks > 0 && !blocked));
+        active = linked && (reset_done || c->internal_pending_ticks > 0);
     }
 
     if (active)
         m_timer_service_mask = SET_BIT(m_timer_service_mask, unit);
     else
         m_timer_service_mask = UNSET_BIT(m_timer_service_mask, unit);
+}
+
+INLINE void Mikey::LinkTimer(int unit)
+{
+    m_timer_status_mask = SET_BIT(m_timer_status_mask, unit);
+    UpdateTimerServiceMask(unit);
+
+    if (unit >= (int)(m_state.timer_source_phase & 0x0F) && IS_SET_BIT(m_timer_service_mask, unit))
+        m_timer_link_mask = SET_BIT(m_timer_link_mask, unit);
+}
+
+INLINE void Mikey::DelayLinkedClock(int unit)
+{
+    bool timer = unit < 8;
+    int channel = (unit - 8) >> 1;
+    u32* pending = timer ? &m_state.timers[unit].internal_pending_ticks : &m_state.audio[channel].internal_pending_ticks;
+    u8* status = timer ? &m_state.timers[unit].control_b : &m_state.audio[channel].other;
+
+    m_timer_link_mask = UNSET_BIT(m_timer_link_mask, unit);
+
+    u32 held = MIN(*pending, 1U);
+    *pending -= held;
+
+    if (timer)
+        ServiceTimer(unit);
+    else
+        ServiceAudio(channel);
+
+    *pending += held;
+
+    if (held > 0)
+        *status = SET_BIT(*status, 1);
+
+    UpdateTimerStatusMask(unit);
+    UpdateTimerServiceMask(unit);
 }
 
 INLINE void Mikey::ClockTimer(int i)
@@ -1380,11 +1428,11 @@ INLINE void Mikey::ServiceTimer(int i)
     if (IS_SET_BIT(t->control_a, 6))
         t->control_b = UNSET_BIT(t->control_b, 3);
 
-    if (IS_NOT_SET_BIT(t->control_a, 4) && IS_SET_BIT(t->control_b, 3))
-        return;
-
     int tick = t->internal_pending_ticks;
     t->internal_pending_ticks = 0;
+
+    if (IS_NOT_SET_BIT(t->control_a, 4) && IS_SET_BIT(t->control_b, 3))
+        return;
 
     if (tick > 0)
         t->control_b = SET_BIT(t->control_b, 1);
@@ -1401,14 +1449,10 @@ INLINE bool Mikey::BorrowInTimer(int i, GLYNX_Mikey_Timer* t)
     if (t->counter > 0)
     {
         t->counter--;
-        if (t->internal_period_cycles != 0)
-            t->control_b = UNSET_BIT(t->control_b, 2); // reset Last clock
     }
     else
     {
         t->control_b = SET_BIT(t->control_b, 0); // Borrow Out
-        if (t->internal_period_cycles != 0)
-            t->control_b = SET_BIT(t->control_b, 2); // Last clock
         t->control_b = SET_BIT(t->control_b, 3); // Timer Done
 
         int link = k_mikey_timer_forward_links[i];
@@ -1420,17 +1464,13 @@ INLINE bool Mikey::BorrowInTimer(int i, GLYNX_Mikey_Timer* t)
             {
                 m_state.timers[link].internal_pending_ticks++;
                 m_state.timers[link].control_b = SET_BIT(m_state.timers[link].control_b, 1);
-                m_timer_status_mask = SET_BIT(m_timer_status_mask, link);
-                if (IS_NOT_SET_BIT(m_timer_service_mask, link))
-                    UpdateTimerServiceMask(link);
+                LinkTimer(link);
             }
             else
             {
                 m_state.audio[0].internal_pending_ticks++;
                 m_state.audio[0].other = SET_BIT(m_state.audio[0].other, 1);
-                m_timer_status_mask = SET_BIT(m_timer_status_mask, 8);
-                if (IS_NOT_SET_BIT(m_timer_service_mask, 8))
-                    UpdateTimerServiceMask(8);
+                LinkTimer(8);
             }
 #if !defined(GLYNX_DISABLE_DISASSEMBLER)
             TraceTimerEvent(TRACE_MIKEY_TIMER_LINK, i, (u8)link, 0);
@@ -1490,11 +1530,11 @@ INLINE void Mikey::ServiceAudio(int i)
     if (IS_SET_BIT(c->control, 6))
         c->other = UNSET_BIT(c->other, 3);
 
-    if (IS_NOT_SET_BIT(c->control, 4) && IS_SET_BIT(c->other, 3))
-        return;
-
     int tick = c->internal_pending_ticks;
     c->internal_pending_ticks = 0;
+
+    if (IS_NOT_SET_BIT(c->control, 4) && IS_SET_BIT(c->other, 3))
+        return;
 
     if (tick > 0)
         c->other = SET_BIT(c->other, 1);
@@ -1515,14 +1555,10 @@ INLINE bool Mikey::BorrowInChannel(int i, GLYNX_Mikey_Audio* c)
     if (c->counter > 0)
     {
         c->counter--;
-        if (c->internal_period_cycles != 0)
-            c->other = UNSET_BIT(c->other, 2); // reset Last clock
     }
     else
     {
         c->other = SET_BIT(c->other, 0); // Borrow Out
-        if (c->internal_period_cycles != 0)
-            c->other = SET_BIT(c->other, 2); // Last clock
         c->other = SET_BIT(c->other, 3); // Timer done
 
         int link = k_mikey_audio_forward_links[i];
@@ -1532,17 +1568,13 @@ INLINE bool Mikey::BorrowInChannel(int i, GLYNX_Mikey_Audio* c)
         {
             m_state.audio[link].internal_pending_ticks++;
             m_state.audio[link].other = SET_BIT(m_state.audio[link].other, 1);
-            m_timer_status_mask = SET_BIT(m_timer_status_mask, link + 8);
-            if (IS_NOT_SET_BIT(m_timer_service_mask, link + 8))
-                UpdateTimerServiceMask(link + 8);
+            LinkTimer(k_mikey_audio_slots[link]);
         }
         else // audio ch 3 links to timer 1
         {
             m_state.timers[1].internal_pending_ticks++;
             m_state.timers[1].control_b = SET_BIT(m_state.timers[1].control_b, 1);
-            m_timer_status_mask = SET_BIT(m_timer_status_mask, 1);
-            if (IS_NOT_SET_BIT(m_timer_service_mask, 1))
-                UpdateTimerServiceMask(1);
+            LinkTimer(1);
         }
 
         const bool one_shot = IS_NOT_SET_BIT(c->control, 4);

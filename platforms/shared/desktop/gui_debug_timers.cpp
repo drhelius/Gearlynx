@@ -102,7 +102,7 @@ void gui_debug_window_timers(void)
                 EditableRegister8("COUNTER   ", addr_str, base_addr + 2, timer->counter, MikeyWriteCallback8, mikey);
 
                 snprintf(addr_str, sizeof(addr_str), "%04X", base_addr + 3);
-                EditableRegister8("CONTROL B ", addr_str, base_addr + 3, timer->control_b, MikeyWriteCallback8, mikey);
+                EditableRegister8("CONTROL B ", addr_str, base_addr + 3, mikey->GetTimerStatus(timer->control_a, timer->control_b), MikeyWriteCallback8, mikey);
 
                 ImGui::Separator();
 

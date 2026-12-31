@@ -909,7 +909,7 @@ json DebugAdapter::GetMikeyRegisters(u16 address)
         snprintf(name, sizeof(name), "TIM%dCNT", t);
         AddRegister(registers, ss, name, base + 2, timer->counter, address);
         snprintf(name, sizeof(name), "TIM%dCTLB", t);
-        AddRegister(registers, ss, name, base + 3, timer->control_b, address);
+        AddRegister(registers, ss, name, base + 3, mikey->GetTimerStatus(timer->control_a, timer->control_b), address);
     }
 
     // Audio registers ($FD20-$FD3F)
@@ -934,7 +934,7 @@ json DebugAdapter::GetMikeyRegisters(u16 address)
         snprintf(name, sizeof(name), "AUD%dCOUNT", c);
         AddRegister(registers, ss, name, base + 6, audio->counter, address);
         snprintf(name, sizeof(name), "AUD%dMISC", c);
-        AddRegister(registers, ss, name, base + 7, audio->other, address);
+        AddRegister(registers, ss, name, base + 7, mikey->GetTimerStatus(audio->control, audio->other), address);
     }
 
     // Attenuation registers ($FD40-$FD43)
@@ -1106,7 +1106,8 @@ json DebugAdapter::GetMikeyTimers(int timer)
         AddRegister(registers, ss, "backup", base_addr, timer_data->backup, 0xFFFF);
         AddRegister(registers, ss, "control_a", base_addr + 1, timer_data->control_a, 0xFFFF);
         AddRegister(registers, ss, "counter", base_addr + 2, timer_data->counter, 0xFFFF);
-        AddRegister(registers, ss, "control_b", base_addr + 3, timer_data->control_b, 0xFFFF);
+        u8 control_b = m_core->GetMikey()->GetTimerStatus(timer_data->control_a, timer_data->control_b);
+        AddRegister(registers, ss, "control_b", base_addr + 3, control_b, 0xFFFF);
         timer_obj["registers"] = registers;
 
         // Status flags
@@ -1212,7 +1213,8 @@ json DebugAdapter::GetMikeyAudio(int channel)
         AddRegister(registers, ss, "backup", base_addr + 4, channel_data->backup, 0xFFFF);
         AddRegister(registers, ss, "control", base_addr + 5, channel_data->control, 0xFFFF);
         AddRegister(registers, ss, "counter", base_addr + 6, channel_data->counter, 0xFFFF);
-        AddRegister(registers, ss, "other", base_addr + 7, channel_data->other, 0xFFFF);
+        u8 other = m_core->GetMikey()->GetTimerStatus(channel_data->control, channel_data->other);
+        AddRegister(registers, ss, "other", base_addr + 7, other, 0xFFFF);
         AddRegister(registers, ss, "atten", 0xFD40 + c, ch_atten, 0xFFFF);
         channel_obj["registers"] = registers;
 
