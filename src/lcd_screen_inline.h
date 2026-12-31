@@ -43,7 +43,7 @@ INLINE void LcdScreen::Update(u32 cycles)
 
     while (m_state.dma_burst_count < k_dma_bursts_per_line && m_state.dma_next_at <= m_state.current_cycle)
     {
-        DoDMA();
+        DoDMA(m_state.current_cycle - m_state.dma_next_at);
         m_state.dma_burst_count++;
         m_state.dma_next_at += k_dma_spacing_cycles;
     }
@@ -83,7 +83,7 @@ INLINE void LcdScreen::FinishLine()
     }
 }
 
-INLINE void LcdScreen::FirstDMA()
+INLINE void LcdScreen::FirstDMA(u32 elapsed)
 {
     Mikey::Mikey_State* mikey_state = m_mikey->GetState();
 
@@ -95,7 +95,7 @@ INLINE void LcdScreen::FirstDMA()
 
     m_state.dma_buffer_half = 0;
 
-    DoDMA();
+    DoDMA(elapsed);
 }
 
 INLINE void LcdScreen::ConfigureLineTiming()
@@ -144,7 +144,7 @@ INLINE LcdScreen::LcdScreen_State* LcdScreen::GetState()
     return &m_state;
 }
 
-INLINE void LcdScreen::DoDMA()
+INLINE void LcdScreen::DoDMA(u32 elapsed)
 {
     u8* dst = &m_state.dma_buffer[m_state.dma_buffer_half];
     u8 dispctl = m_mikey->GetState()->DISPCTL;
@@ -174,7 +174,7 @@ INLINE void LcdScreen::DoDMA()
             }
         }
 
-        m_bus->InjectSuzyStolenCycles(k_dma_burst_cycles);
+        m_mikey->StealBusCycles(elapsed, k_dma_burst_cycles);
     }
     else
     {

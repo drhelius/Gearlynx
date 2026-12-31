@@ -563,6 +563,16 @@ INLINE bool Mikey::IsPoweredOn()
     return IS_SET_BIT(m_state.SYSCTL1, 1);
 }
 
+INLINE void Mikey::StealBusCycles(u32 elapsed, u32 cycles)
+{
+    if (m_suzy->IsPipelineRunning() && m_m6502->IsHalted())
+        m_suzy->RequestBus(elapsed, cycles);
+    else if (m_suzy->IsBlitterBusy() && !m_suzy->IsPipelineRunning())
+        m_bus->InjectSuzyStolenCycles(cycles);
+    else
+        m_bus->InjectCycles(cycles);
+}
+
 INLINE LcdScreen* Mikey::GetLcdScreen()
 {
     return m_lcd_screen;
@@ -2110,7 +2120,12 @@ INLINE void Mikey::UpdateVideo(u32 cycles)
     {
         m_state.refresh_cycle_counter -= k_mikey_refresh_period_cycles;
         // Coalesce refresh with enabled LCD transfers on visible lines.
-        if (IS_NOT_SET_BIT(m_state.DISPCTL, 0) || m_lcd_screen->GetState()->in_vblank)
+        if (IS_SET_BIT(m_state.DISPCTL, 0) && !m_lcd_screen->GetState()->in_vblank)
+            continue;
+
+        if (m_suzy->IsPipelineRunning())
+            StealBusCycles(m_state.refresh_cycle_counter, k_mikey_refresh_inject_cycles);
+        else
             m_bus->InjectCycles(k_mikey_refresh_inject_cycles);
     }
 }

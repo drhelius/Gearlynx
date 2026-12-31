@@ -156,6 +156,10 @@ void Suzy::ResetTraceEventPairing()
 {
     ResetTraceMathEventPairing();
     m_trace_sprite_active = false;
+    m_trace_engine_time = m_state.pipe_time;
+    m_trace_row_time = m_state.pipe_time;
+    m_trace_source_pixels = 0;
+    m_trace_output_pixels = 0;
 }
 #endif
 
@@ -187,7 +191,7 @@ void Suzy::LogSpriteEvent(u8 event, u8 reason)
     entry.sprite.type = m_state.SPRCTL0 & 7;
     entry.sprite.is_end = event == TRACE_SUZY_SPRITE_ENGINE_END;
     entry.sprite.skipped = event == TRACE_SUZY_SPRITE_SKIP;
-    entry.sprite.total_cycles = m_sprite_total_cycles;
+    entry.sprite.total_cycles = IsPipelineRunning() ? m_state.pipe_time - m_trace_engine_time : m_sprite_total_cycles;
     entry.sprite.collision_id = m_state.SPRCOLL & 0x0F;
     if (event == TRACE_SUZY_SPRITE_COLLISION)
     {
@@ -197,9 +201,12 @@ void Suzy::LogSpriteEvent(u8 event, u8 reason)
     else
         entry.sprite.depository = m_state.fred;
     entry.sprite.everon = m_state.everon;
-    entry.sprite.source_pixels = m_state.row_source_pixels;
-    entry.sprite.output_pixels = m_state.row_output_pixels;
-    entry.sprite.charged_cycles = m_state.row_timing_charged_ticks;
+    if (event == TRACE_SUZY_SPRITE_ROW)
+    {
+        entry.sprite.source_pixels = m_trace_source_pixels;
+        entry.sprite.output_pixels = m_trace_output_pixels;
+        entry.sprite.charged_cycles = m_state.pipe_time - m_trace_row_time;
+    }
     m_trace_logger->TraceLog(entry);
 
     if (event == TRACE_SUZY_SPRITE_ENGINE_START)
@@ -469,18 +476,15 @@ void Suzy::LoadState(std::istream& stream, int version)
     ResetTraceEventPairing();
 #endif
 
-    if (version < 14)
-    {
-        if (m_state.sprsys_spritesbusy && (m_state.sprite_cycles > 0))
-            m_state.fsm_phase = SUZY_PHASE_LEGACY_DELAY;
-        else
-        {
-            m_state.fsm_phase = SUZY_PHASE_IDLE;
-            m_state.sprsys_spritesbusy = false;
-            m_state.sprite_cycles = 0;
-        }
-    }
+    m_state.pipe_request_count = MIN(m_state.pipe_request_count, 4);
+    m_state.pipe_burst_count = MIN(m_state.pipe_burst_count, 4);
+    m_state.pipe_group_bytes = MIN(m_state.pipe_group_bytes, 4);
 
+    if (m_state.fsm_phase == SUZY_PHASE_IDLE)
+    {
+        m_state.sprsys_spritesbusy = false;
+        m_state.sprite_cycles = 0;
+    }
 }
 
 void Suzy::Serialize(StateSerializer& s, int version)
@@ -537,83 +541,105 @@ void Suzy::Serialize(StateSerializer& s, int version)
     G_SERIALIZE(s, m_state.fred);
     G_SERIALIZE(s, m_state.everon);
 
-    if (version >= 14)
+    if (version >= 31)
     {
         G_SERIALIZE(s, m_state.fsm_phase);
         G_SERIALIZE(s, m_state.spr_quadrant);
         G_SERIALIZE(s, m_state.quad_row);
         G_SERIALIZE(s, m_state.quad_pixel_height);
-        G_SERIALIZE(s, m_state.sprite_row_started);
         G_SERIALIZE(s, m_state.row_x);
         G_SERIALIZE(s, m_state.row_emit_count);
         G_SERIALIZE(s, m_state.row_h_accum);
-        G_SERIALIZE(s, m_state.row_render);
+        G_SERIALIZE(s, m_state.row_dx);
+        G_SERIALIZE(s, m_state.row_dy);
+        G_SERIALIZE(s, m_state.row_offset);
+        G_SERIALIZE(s, m_state.row_size_left);
         G_SERIALIZE(s, m_state.row_pen);
         G_SERIALIZE(s, m_state.pack_state);
         G_SERIALIZE(s, m_state.pack_count);
         G_SERIALIZE(s, m_state.pack_pen);
         G_SERIALIZE(s, m_state.pack_is_literal);
         G_SERIALIZE(s, m_state.pack_pixel_pair);
+        G_SERIALIZE(s, m_state.row_collision_burst_mask);
+        G_SERIALIZE(s, m_state.row_collision_read_burst_mask);
+        G_SERIALIZE(s, m_state.lcd_dma_pending_ticks);
+        G_SERIALIZE(s, m_state.pipe_clock);
+        G_SERIALIZE(s, m_state.pipe_run_clock);
+        G_SERIALIZE(s, m_state.pipe_time);
+        G_SERIALIZE(s, m_state.pipe_bus_time);
+        G_SERIALIZE(s, m_state.pipe_flush_time);
+        G_SERIALIZE_ARRAY(s, m_state.pipe_request_time, 4);
+        G_SERIALIZE_ARRAY(s, m_state.pipe_request_ticks, 4);
+        G_SERIALIZE(s, m_state.pipe_request_count);
+        G_SERIALIZE(s, m_state.pipe_source_pending);
+        G_SERIALIZE(s, m_state.pipe_bus_source);
+        G_SERIALIZE(s, m_state.pipe_source_bytes);
+        G_SERIALIZE(s, m_state.pipe_source_issued);
+        G_SERIALIZE(s, m_state.pipe_source_bits);
+        G_SERIALIZE(s, m_state.pipe_source_time);
+        G_SERIALIZE_ARRAY(s, m_state.pipe_source_arrival, 16);
+        G_SERIALIZE_ARRAY(s, m_state.pipe_refill_time, 4);
+        G_SERIALIZE(s, m_state.pipe_refill_count);
+        G_SERIALIZE(s, m_state.pipe_byte_ready);
+        G_SERIALIZE(s, m_state.pipe_byte_pixels);
+        G_SERIALIZE(s, m_state.pipe_byte_opaque);
+        G_SERIALIZE(s, m_state.pipe_byte_collision);
+        G_SERIALIZE(s, m_state.pipe_byte_collision_read);
+        G_SERIALIZE(s, m_state.pipe_group_bytes);
+        G_SERIALIZE(s, m_state.pipe_group_video);
+        G_SERIALIZE(s, m_state.pipe_group_collision);
+        G_SERIALIZE(s, m_state.pipe_burst_count);
+        G_SERIALIZE_ARRAY(s, m_state.pipe_burst_time, 4);
+        G_SERIALIZE_ARRAY(s, m_state.pipe_burst_bytes, 4);
+        G_SERIALIZE_ARRAY(s, m_state.pipe_burst_video, 4);
+        G_SERIALIZE_ARRAY(s, m_state.pipe_burst_collision, 4);
+        G_SERIALIZE_ARRAY(s, m_state.pipe_burst_split, 4);
+        G_SERIALIZE(s, m_state.pipe_fifo_pushed);
+        G_SERIALIZE(s, m_state.pipe_fifo_released);
+        G_SERIALIZE_ARRAY(s, m_state.pipe_fifo_release, 16);
+    }
+    else if (s.IsLoading())
+        SerializeLegacySpriteState(s, version);
+}
+
+void Suzy::SerializeLegacySpriteState(StateSerializer& s, int version)
+{
+    const u8 legacy_phase_scb_fetch = 2;
+    const u8 legacy_phase_scb_next = 12;
+    u8 legacy_phase = 0;
+    u8 legacy_data[76];
+    u32 dma_pending_ticks = 0;
+
+    if (version >= 14)
+    {
+        G_SERIALIZE(s, legacy_phase);
+        G_SERIALIZE_ARRAY(s, legacy_data, 19);
     }
 
     if (version >= 19)
     {
-        G_SERIALIZE(s, m_state.row_collision_burst_mask);
-        G_SERIALIZE(s, m_state.row_collision_read_burst_mask);
-        G_SERIALIZE(s, m_state.row_video_burst_mask);
-        G_SERIALIZE(s, m_state.row_video_read_burst_mask);
-        G_SERIALIZE(s, m_state.row_timing_bus_ticks);
-        G_SERIALIZE(s, m_state.row_timing_internal_ticks);
-        G_SERIALIZE(s, m_state.row_timing_internal_base_ticks);
-        G_SERIALIZE(s, m_state.row_timing_charged_ticks);
-        G_SERIALIZE(s, m_state.row_source_bytes);
-        G_SERIALIZE(s, m_state.row_source_pixels);
-        G_SERIALIZE(s, m_state.row_output_pixels);
-        G_SERIALIZE(s, m_state.row_packed_packet_ticks);
-        G_SERIALIZE(s, m_state.row_packed_rle_seen);
-        G_SERIALIZE(s, m_state.row_packed_literal_excess);
-        G_SERIALIZE(s, m_state.row_packed_builder_stall_ticks);
-        G_SERIALIZE(s, m_state.row_packed_literal_start_pixels);
-        G_SERIALIZE(s, m_state.row_packed_literal_run);
-        G_SERIALIZE(s, m_state.row_video_pixels);
-        G_SERIALIZE(s, m_state.row_video_words);
-        G_SERIALIZE(s, m_state.row_expansion_outputs);
-        G_SERIALIZE(s, m_state.expansion_fifo_primed);
-        G_SERIALIZE(s, m_state.row_lcd_dma_granted);
-        G_SERIALIZE(s, m_state.lcd_dma_pending_ticks);
-        G_SERIALIZE(s, m_state.row_collision_group_mask);
-        G_SERIALIZE(s, m_state.row_collision_read_group_mask);
-        G_SERIALIZE(s, m_state.row_pipeline_warm);
-        G_SERIALIZE(s, m_state.scb_control_line_pending);
+        G_SERIALIZE_ARRAY(s, legacy_data, 76);
+        G_SERIALIZE(s, dma_pending_ticks);
+        G_SERIALIZE_ARRAY(s, legacy_data, 10);
     }
-    else if (s.IsLoading())
+
+    m_state.pipe_clock = 0;
+    m_state.row_collision_burst_mask = 0;
+    m_state.row_collision_read_burst_mask = 0;
+    ResetPipeline();
+    m_state.lcd_dma_pending_ticks = dma_pending_ticks;
+
+    if (version < 14)
+        legacy_phase = (m_state.sprsys_spritesbusy && (m_state.sprite_cycles > 0)) ? 1 : 0;
+
+    if (legacy_phase <= SUZY_PHASE_LEGACY_DELAY)
     {
-        m_state.row_collision_burst_mask = 0;
-        m_state.row_collision_read_burst_mask = 0;
-        m_state.row_video_burst_mask = 0;
-        m_state.row_video_read_burst_mask = 0;
-        m_state.row_timing_bus_ticks = 0;
-        m_state.row_timing_internal_ticks = 0;
-        m_state.row_timing_internal_base_ticks = 0;
-        m_state.row_timing_charged_ticks = 0;
-        m_state.row_source_bytes = 0;
-        m_state.row_source_pixels = 0;
-        m_state.row_output_pixels = 0;
-        m_state.row_packed_packet_ticks = 0;
-        m_state.row_packed_rle_seen = false;
-        m_state.row_packed_literal_excess = 0;
-        m_state.row_packed_builder_stall_ticks = 0;
-        m_state.row_packed_literal_start_pixels = 0;
-        m_state.row_packed_literal_run = false;
-        m_state.row_video_pixels = 0;
-        m_state.row_video_words = 0;
-        m_state.row_expansion_outputs = 0;
-        m_state.expansion_fifo_primed = false;
-        m_state.row_lcd_dma_granted = false;
-        m_state.lcd_dma_pending_ticks = 0;
-        m_state.row_collision_group_mask = 0;
-        m_state.row_collision_read_group_mask = 0;
-        m_state.row_pipeline_warm = false;
-        m_state.scb_control_line_pending = false;
+        m_state.fsm_phase = legacy_phase;
+        return;
     }
+
+    m_state.fsm_phase = legacy_phase == legacy_phase_scb_next ? SUZY_PHASE_SCB_NEXT : SUZY_PHASE_SCB_FETCH;
+
+    if (legacy_phase > legacy_phase_scb_fetch && legacy_phase < legacy_phase_scb_next)
+        m_state.SCBNEXT.value = m_state.SCBADR.value;
 }

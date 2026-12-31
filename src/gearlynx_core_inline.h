@@ -30,20 +30,33 @@
 
 INLINE bool GearlynxCore::RunCycle(u32& clock_cycles)
 {
+    bool halted = m_m6502->IsHalted();
     u32 cpu_cycles = m_m6502->RunInstruction();
     u32 bus_cycles = m_bus->ConsumeCycles();
     u32 suzy_stolen_cycles = m_bus->ConsumeSuzyStolenCycles();
     clock_cycles = cpu_cycles + bus_cycles;
-    u32 suzy_cycles = m_suzy->ApplyBusStall(&clock_cycles, suzy_stolen_cycles);
+    halted = halted && m_m6502->IsHalted();
+
+    if (halted && m_suzy->IsPipelineRunning())
+        clock_cycles = m_suzy->GetHaltedCycles(clock_cycles);
+
+    u32 suzy_cycles = m_suzy->ApplyLegacyBusStall(&clock_cycles, suzy_stolen_cycles);
     m_total_cycles += clock_cycles;
     SynchronizeComLynx();
+    m_suzy->AdvancePipelineClock(clock_cycles, halted);
 
     bool vblank;
     if (m_m6502->IsHalted())
     {
         vblank = m_mikey->Clock(clock_cycles);
+
+        if (halted)
+            m_suzy->RunPipeline(clock_cycles, m_m6502->IsHalted() ? 0 : MIN(m_mikey->GetIRQAge(), clock_cycles));
+
         if (m_m6502->IsHalted())
             m_suzy->Clock(suzy_cycles);
+        else
+            m_suzy->ReleaseBus();
     }
     else
     {

@@ -90,44 +90,56 @@ public:
         u8 spr_quadrant;
         s16 quad_row;
         s16 quad_pixel_height;
-        bool sprite_row_started;
-        bool row_pipeline_warm;
-        bool scb_control_line_pending;
         s16 row_x;
         s16 row_emit_count;
         u16 row_h_accum;
-        u32 row_expansion_outputs;
-        u8 row_render;
+        s8 row_dx;
+        s8 row_dy;
+        s8 row_offset;
+        bool row_size_left;
         u8 row_pen;
         u8 pack_state;
         u8 pack_count;
         u8 pack_pen;
         u8 pack_is_literal;
         u8 pack_pixel_pair;
-        bool row_packed_rle_seen;
         u32 row_collision_burst_mask;
         u32 row_collision_read_burst_mask;
-        u32 row_collision_group_mask;
-        u32 row_collision_read_group_mask;
-        u32 row_video_burst_mask;
-        u32 row_video_read_burst_mask;
-        u32 row_timing_bus_ticks;
-        u32 row_timing_internal_ticks;
-        u32 row_timing_internal_base_ticks;
-        u32 row_timing_charged_ticks;
-        u32 row_source_bytes;
-        u32 row_source_pixels;
-        u32 row_output_pixels;
-        u32 row_packed_packet_ticks;
-        s32 row_packed_literal_excess;
-        u32 row_packed_builder_stall_ticks;
-        u32 row_packed_literal_start_pixels;
-        bool row_packed_literal_run;
-        u32 row_video_pixels;
-        u32 row_video_words;
-        bool expansion_fifo_primed;
-        bool row_lcd_dma_granted;
         u32 lcd_dma_pending_ticks;
+        u32 pipe_clock;
+        u32 pipe_run_clock;
+        u32 pipe_time;
+        u32 pipe_bus_time;
+        u32 pipe_flush_time;
+        u32 pipe_request_time[4];
+        u8 pipe_request_ticks[4];
+        u8 pipe_request_count;
+        bool pipe_source_pending;
+        bool pipe_bus_source;
+        u16 pipe_source_bytes;
+        u16 pipe_source_issued;
+        u32 pipe_source_bits;
+        u32 pipe_source_time;
+        u32 pipe_source_arrival[16];
+        u32 pipe_refill_time[4];
+        u16 pipe_refill_count;
+        bool pipe_byte_ready;
+        u8 pipe_byte_pixels;
+        u8 pipe_byte_opaque;
+        u8 pipe_byte_collision;
+        bool pipe_byte_collision_read;
+        u8 pipe_group_bytes;
+        u8 pipe_group_video;
+        u8 pipe_group_collision;
+        u8 pipe_burst_count;
+        u32 pipe_burst_time[4];
+        u8 pipe_burst_bytes[4];
+        u8 pipe_burst_video[4];
+        u8 pipe_burst_collision[4];
+        u8 pipe_burst_split[4];
+        u16 pipe_fifo_pushed;
+        u16 pipe_fifo_released;
+        u32 pipe_fifo_release[16];
     };
 
     // Math register macros - these are physically the same as sprite registers
@@ -153,7 +165,13 @@ public:
     void Init(Memory* memory, Mikey* mikey);
     void Reset();
     void Clock(u32 cycles);
-    u32 ApplyBusStall(u32* cycles, u32 stolen_cycles);
+    u32 ApplyLegacyBusStall(u32* cycles, u32 stolen_cycles);
+    void AdvancePipelineClock(u32 cycles, bool halted);
+    void RunPipeline(u32 cycles, u32 idle_cycles);
+    void ReleaseBus();
+    bool IsPipelineRunning();
+    u32 GetHaltedCycles(u32 cycles);
+    void RequestBus(u32 elapsed, u32 ticks);
     template<bool debug = false> u8 Read(u16 address);
     template<bool debug = false> void Write(u16 address, u8 value);
     Suzy_State* GetState();
@@ -214,14 +232,15 @@ private:
         SUZY_PHASE_SCB_FETCH,
         SUZY_PHASE_SCB_RELOAD,
         SUZY_PHASE_PALETTE,
-        SUZY_PHASE_QUAD_INIT,
         SUZY_PHASE_LINE_FETCH,
+        SUZY_PHASE_ROW_FETCH,
         SUZY_PHASE_ROW_BEGIN,
         SUZY_PHASE_ROW_PAINT,
-        SUZY_PHASE_ROW_END,
+        SUZY_PHASE_ROW_FLUSH,
         SUZY_PHASE_QUAD_END,
         SUZY_PHASE_SPR_END,
-        SUZY_PHASE_SCB_NEXT
+        SUZY_PHASE_SCB_NEXT,
+        SUZY_PHASE_FINISH
     };
 
     enum SuzyPackState
@@ -234,57 +253,49 @@ private:
 
     void SpritesGo();
     void AddSpriteCycles(u32 cycles);
-    bool RowPipelineIsWarm();
-    void ClearRowPipelineTiming();
-    void ResetRowPipelineTiming(bool visible, bool process_pixels = true, bool literal_2bpp_natural_eof = false);
-    void UpdateRowPipelineTiming();
-    void UpdateRowPipelineInternalTiming(u32 pipeline_pixels, int literal_bpp);
-    void UpdateRowPipeline2bppTiming();
-    void UpdateRowPipeline3bppTiming();
-    void DiscardRowPipeline3bppClippedOutput();
-    void UpdateRowPipeline4bppTiming();
-    void FinalizeRowPipelineLowerDepthCollisionTiming(s32 dx);
-    u32 GetRowPipelinePackedLiteralTicks(bool finalizing);
-    void UpdateRowPipelinePackedTiming();
-    void FinalizeRowPipelinePackedLiteralRun();
-    void FinalizeRowPipelinePackedTiming();
-    void AddRowPipelineBusTicks(u32 ticks);
-    void AddRowPipelineSourceByte();
-    u32 GetRowPipelinePixelTicks(u32 pixels, int literal_bpp);
-    void AddRowPipelineSourcePixel(int literal_bpp);
-    void AddRowPipelinePackedPacket(bool literal, u32 count);
-    void AddRowPipelineOutputPixel(int literal_bpp);
-    void AddRowPipelineVideoPixel(int literal_bpp);
-    void AddRowPipelineVideoReadPixel(int literal_bpp);
-    void AddRowPipelineCollisionPixel();
-    void AddRowPipelineCollisionReadPixel();
-    void AddRowPipelineCollisionBusTicks(u32 ticks, int literal_bpp);
-    void AddRowPipelineVideoWord();
-    void StepBlitter(u32 cycles);
-    bool ConsumeBlitterCycleDebt(u32* cycles);
-    void StepBlitterPhase();
+    void ResetPipeline();
+    bool AcquireBus(u32 time, u32* start);
+    bool FetchPipelineBytes(u32 time, u16 address, u32 bytes, u32* start);
+    void ScheduleSourceBurst();
+    void ConsumeSource(u32 time, u32 bits);
+    bool RunPipelineBurst(u32 limit);
+    bool WaitSource(u32 bits);
+    void QueuePipelineGroup(u32 time);
+    void PrefetchSource();
+    bool PushPipelineByte();
+    void AddPipelinePixel(s32 x, bool transparent, u32 collision);
+    void BeginSpriteRowSource(u32 start);
+    bool StepSpriteRow();
+    void ScalePen();
+    bool StepSpritePixel();
+    void FinishSpriteRowSource(u32 time);
+    void FinishSpriteRowData(u32 left);
+    bool FlushSpriteRow();
+    void BeginSpriteRow(u32 start);
+    void AdvanceSpriteRow(u32 ticks);
+    void MoveSpriteRow();
+    void BeginQuadrant();
+    void StepLegacyDelay(u32 cycles);
+    void StepBlitter();
+    bool StepBlitterPhase();
     void FinishBlitter();
     void SignalBlitterDone();
-    void AdvanceSpriteRow(s32 dy, bool charge_transform_timing);
     void DrawSprite();
     u32 CalculateFastLiteralRowTicks(u32 source_bytes, u32 source_pixels,
             u32 output_pixels, s32 x, s32 dx, int bpp, u16 hsiz);
     void DrawSpriteLineLiteral(u16 data_begin, u16 data_end, s32 x, s32 y, s32 dx, int bpp, int type, u16 hsiz, u32 haccum_init, bool collide, u8 collision_id);
     void DrawSpriteLinePacked(u16 data_begin, u16 data_end, s32 x, s32 y, s32 dx, int bpp, int type, u16 hsiz, u32 haccum_init, bool collide, u8 collision_id);
-    bool DrawSpriteLineLiteralStep(u16 data_end, s32 dx, int bpp, int type, bool collide, u8 collision_id);
-    bool DrawSpriteLinePackedStep(u16 data_end, s32 dx, int bpp, int type, bool collide, u8 collision_id);
-    bool DrawSpriteEmitPen(u8 pen, s32 dx, int type, bool collide, u8 collision_id, int literal_bpp);
 #if !defined(GLYNX_DISABLE_DISASSEMBLER)
     void BeginSpriteBoundingBox();
     void AddSpriteBoundingBox();
 #endif
-    void AddPackedPixelTicks(bool pipeline_timing, bool charge_timing);
+    void AddPackedPixelTicks(bool charge_timing);
     void DrawPixel(s32 x, s32 y, u8 pen, int type, bool collide, u8 collision_id, bool pipeline_timing, int literal_bpp);
     u8 RamRead(u16 address);
     u16 RamReadWord(u16 address);
     void RamWrite(u16 address, u8 value);
-    void ShiftRegisterReset(u16 address, bool pipeline_timing);
-    u32 ShiftRegisterGetBits(int n, u16 stop_addr, bool pipeline_timing);
+    void ShiftRegisterReset(u16 address);
+    u32 ShiftRegisterGetBits(int n, u16 stop_addr);
     void UpdateMath(u32 cycles);
     void MathRunMultiply();
     void MathRunDivide();
@@ -308,6 +319,7 @@ private:
     void LogCartridgeEvent(u8 event, u8 value, bool write, u8 bank);
     void ComputeQuadLUT();
     void Serialize(StateSerializer& s, int version);
+    void SerializeLegacySpriteState(StateSerializer& s, int version);
 
 private:
     struct QuadPos
@@ -339,6 +351,10 @@ private:
     bool m_trace_math_div_by_zero;
     bool m_trace_math_valid;
     bool m_trace_sprite_active;
+    u32 m_trace_engine_time;
+    u32 m_trace_row_time;
+    u32 m_trace_source_pixels;
+    u32 m_trace_output_pixels;
 #endif
     QuadPos m_quad_lut[4][4][4] = {};
     bool m_fast_sprite_rendering;

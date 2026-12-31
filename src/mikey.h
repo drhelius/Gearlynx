@@ -94,6 +94,7 @@ public:
     bool IsPoweredOn();
     Mikey_State* GetState();
     LcdScreen* GetLcdScreen();
+    void StealBusCycles(u32 elapsed, u32 cycles);
     void SetSuzyDone();
     u32 GetCpuPhase();
     u32 GetIRQAge();

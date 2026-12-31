@@ -912,7 +912,7 @@ void Mikey::HorizontalBlank()
 #if !defined(GLYNX_DISABLE_DISASSEMBLER)
             TraceDisplayEvent(TRACE_MIKEY_DISPLAY_DMA_START, 0, 0, visible_line);
 #endif
-            m_lcd_screen->FirstDMA();
+            m_lcd_screen->FirstDMA(m_video_line_remainder);
             m_lcd_screen->SetVBlank(false);
             m_input->ApplyPendingState();
 #if !defined(GLYNX_DISABLE_DISASSEMBLER)

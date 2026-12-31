@@ -61,7 +61,7 @@ public:
     void ResetVisibleLine(u8 line);
     void ClearLine(u8 line);
     void FinishLine();
-    void FirstDMA();
+    void FirstDMA(u32 elapsed);
     void ConfigureLineTiming();
     void UpdatePalette(int index, u16 color);
     void EndFrame(GLYNX_Rotation rotation);
@@ -78,7 +78,7 @@ public:
 
 private:
     void InitPalettes();
-    void DoDMA();
+    void DoDMA(u32 elapsed);
     void DrawPixel();
     void Serialize(StateSerializer& s);
 
