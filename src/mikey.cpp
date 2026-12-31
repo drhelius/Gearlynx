@@ -975,6 +975,13 @@ void Mikey::LoadState(std::istream& stream, int version)
     RebuildTimerCaches();
 
     m_lcd_screen->LoadState(stream);
+
+    if (version < 31)
+    {
+        for (int i = 0; i < 4; i++)
+            CalculateCutoff(i);
+    }
+
 #if !defined(GLYNX_DISABLE_DISASSEMBLER)
     ResetTraceDiagnostics(false);
 #endif

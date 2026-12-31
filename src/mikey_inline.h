@@ -775,6 +775,9 @@ inline void Mikey::WriteTimer(u16 address, u8 value)
         break;
     }
 
+    if (i == 7 && reg < 2)
+        CalculateCutoff(0);
+
 #if !defined(GLYNX_DISABLE_DISASSEMBLER)
     if (!debug)
         TraceTimerEvent(TRACE_MIKEY_TIMER_REGISTER, i, (u8)reg, value);
@@ -1606,35 +1609,35 @@ INLINE void Mikey::RebuildLFSR(GLYNX_Mikey_Audio* channel)
 
 inline void Mikey::CalculateCutoff(u8 channel)
 {
-    GLYNX_Mikey_Audio* c = &m_state.audio[channel];
+    for (int i = channel; i < 4; i++)
+    {
+        GLYNX_Mikey_Audio* c = &m_state.audio[i];
 
-    // When channel is disabled games can use direct PCM writes
-    if (IS_NOT_SET_BIT(c->control, 3))
-    {
-        c->internal_mix = true;
-        return;
-    }
+        // When channel is disabled games can use direct PCM writes
+        if (IS_NOT_SET_BIT(c->control, 3))
+        {
+            c->internal_mix = true;
+            continue;
+        }
 
-    if (c->internal_period_cycles != 0)
-    {
-        u32 cycles = (c->backup + 1) * c->internal_period_cycles;
-        c->internal_mix = (cycles >= 32);
-    }
-    else
-    {
-        int link = k_mikey_audio_backward_links[channel];
-        if (link >= 0)
+        int link = i;
+        u32 clocks = c->backup + 1;
+
+        while (link > 0 && clocks < 32 && (m_state.audio[link].control & 0x07) == 7)
         {
-            u32 cycles = (m_state.audio[link].backup + 1) * m_state.audio[link].internal_period_cycles;
-            cycles *= (c->backup + 1);
-            c->internal_mix = (cycles >= 32);
+            link--;
+            clocks *= m_state.audio[link].backup + 1;
         }
-        else // channel 0 links to timer 7
+
+        u32 period = m_state.audio[link].internal_period_cycles;
+
+        if (period == 0 && link == 0)
         {
-            u32 cycles = (m_state.timers[7].backup + 1) * m_state.timers[7].internal_period_cycles;
-            cycles *= (c->backup + 1);
-            c->internal_mix = (cycles >= 32);
+            clocks *= m_state.timers[7].backup + 1;
+            period = m_state.timers[7].internal_period_cycles;
         }
+
+        c->internal_mix = (period == 0) || (clocks * period >= 32);
     }
 }
 
