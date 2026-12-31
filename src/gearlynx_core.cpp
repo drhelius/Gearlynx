@@ -1108,7 +1108,7 @@ bool GearlynxCore::LoadState(std::istream& stream)
     m_audio->LoadState(stream, header.version);
     if (!stream.good())
         return false;
-    m_input->LoadState(stream);
+    m_input->LoadState(stream, header.version);
     if (!stream.good())
         return false;
     m_media->LoadState(stream, header.version);

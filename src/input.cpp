@@ -47,10 +47,14 @@ void Input::SaveState(std::ostream& stream)
     Serialize(serializer);
 }
 
-void Input::LoadState(std::istream& stream)
+void Input::LoadState(std::istream& stream, int version)
 {
     StateSerializer serializer(stream);
     Serialize(serializer);
+
+    if (version < 31)
+        m_state = (m_state & 0xFF00) | ApplyLeftHand((u8)(m_state & 0xFF));
+
     m_pending_state = m_state;
 }
 

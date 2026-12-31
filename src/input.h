@@ -44,10 +44,11 @@ public:
     void WriteJoystick(u8 value);
     void WriteSwitches(u8 value);
     void SaveState(std::ostream& stream);
-    void LoadState(std::istream& stream);
+    void LoadState(std::istream& stream, int version);
 
 private:
     GLYNX_Keys MapDirectional(GLYNX_Keys key) const;
+    u8 ApplyLeftHand(u8 value) const;
     void Serialize(StateSerializer& s);
 
 private:

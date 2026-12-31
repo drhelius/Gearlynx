@@ -29,7 +29,6 @@ INLINE GLYNX_Keys Input::MapDirectional(GLYNX_Keys key) const
 {
     GLYNX_Keys mapped = key;
     GLYNX_Rotation rotation = m_media->GetRotation();
-    bool lefthanded = m_suzy->GetState()->sprsys_lefthand;
 
     switch (rotation)
     {
@@ -68,18 +67,6 @@ INLINE GLYNX_Keys Input::MapDirectional(GLYNX_Keys key) const
 
         default:
             break;
-    }
-
-    if (lefthanded)
-    {
-        if (mapped == GLYNX_KEY_UP)
-            mapped = GLYNX_KEY_DOWN;
-        else if (mapped == GLYNX_KEY_DOWN)
-            mapped = GLYNX_KEY_UP;
-        else if (mapped == GLYNX_KEY_LEFT)
-            mapped = GLYNX_KEY_RIGHT;
-        else if (mapped == GLYNX_KEY_RIGHT)
-            mapped = GLYNX_KEY_LEFT;
     }
 
     return mapped;
@@ -127,9 +114,17 @@ INLINE void Input::ApplyPendingState()
     m_state = m_pending_state;
 }
 
+INLINE u8 Input::ApplyLeftHand(u8 value) const
+{
+    if (!m_suzy->GetState()->sprsys_lefthand)
+        return value;
+
+    return (value & 0x0F) | ((value & 0x50) << 1) | ((value & 0xA0) >> 1);
+}
+
 INLINE u8 Input::ReadJoystick()
 {
-    return (u8)(m_state & 0xFF);
+    return ApplyLeftHand((u8)(m_state & 0xFF));
 }
 
 INLINE u8 Input::ReadSwitches()
@@ -139,6 +134,7 @@ INLINE u8 Input::ReadSwitches()
 
 INLINE void Input::WriteJoystick(u8 value)
 {
+    value = ApplyLeftHand(value);
     m_state = (m_state & 0xFF00) | value;
     m_pending_state = (m_pending_state & 0xFF00) | value;
 }
