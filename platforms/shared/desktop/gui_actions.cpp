@@ -276,14 +276,13 @@ void gui_action_save_all_sprites(const char* folder_path)
     if (!emu_get_core()->GetMedia()->IsReady())
         return;
 
-    int count = emu_debug_scb_count;
-    if (count > 64)
-        count = 64;
-
     bool saved = true;
 
-    for (int i = 0; i < count; i++)
+    for (int i = 0; i < emu_debug_scb_count; i++)
     {
+        if (emu_debug_sprite_widths[i] <= 0)
+            continue;
+
         char file_path[512];
         snprintf(file_path, sizeof(file_path), "%s/sprite_%02d.png", folder_path, i);
 

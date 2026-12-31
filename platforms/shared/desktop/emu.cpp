@@ -1569,7 +1569,7 @@ static void update_debug_sprites(void)
 
         if (reload_palette)
         {
-            const int bytes_to_read = 8;
+            const int bytes_to_read = (tmpadr & 0x00FF) == 0xFA ? 6 : 8;
             for (int i = 0; i < bytes_to_read; i++)
             {
                 u8 byte = ram[tmpadr++];
@@ -1994,7 +1994,10 @@ static void render_debug_sprites(int count)
                         bbox_done = true;
                         break;
                     }
+                }
 
+                if (!bbox_done)
+                {
                     cur_y += dy;
                     tiltacum = (u16)(tiltacum + tilt_val);
                     base_hpos_bb += (s16)tiltacum >> 8;
