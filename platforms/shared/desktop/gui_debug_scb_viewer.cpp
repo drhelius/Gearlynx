@@ -69,10 +69,14 @@ void gui_debug_window_scb_viewer(void)
     int count = emu_debug_scb_count;
 
     static int selected_sprite = -1;
+    bool refresh = ImGui::IsWindowAppearing();
 
     ImGui::PushItemWidth(140.0f);
     if (ImGui::Combo("##scb_mode", &config_debug.scb_viewer_mode, "Real Time\0Accumulated\0\0"))
+    {
         selected_sprite = -1;
+        refresh = true;
+    }
     ImGui::PopItemWidth();
 
     if (ImGui::IsItemHovered())
@@ -92,7 +96,9 @@ void gui_debug_window_scb_viewer(void)
 
     if (config_debug.scb_viewer_mode == 0)
     {
-        ImGui::Checkbox("Auto", &config_debug.scb_viewer_auto);
+        if (ImGui::Checkbox("Auto", &config_debug.scb_viewer_auto))
+            refresh = true;
+
         ImGui::SameLine();
 
         if (config_debug.scb_viewer_auto)
@@ -117,13 +123,22 @@ void gui_debug_window_scb_viewer(void)
             ImVec2 character_size = ImGui::CalcTextSize("X");
             ImGui::PushItemWidth((6.0f * character_size.x) + (2 * ImGui::GetFrameHeight()));
             if (ImGui::InputScalar("##scb_addr", ImGuiDataType_U16, &addr, &step, &step_fast, "%04X", ImGuiInputTextFlags_CharsHexadecimal | ImGuiInputTextFlags_CharsUppercase))
+            {
                 config_debug.scb_viewer_address = addr;
+                refresh = true;
+            }
+
             ImGui::PopItemWidth();
         }
 
         ImGui::SameLine();
     }
 
+    if (refresh && !gui_is_rom_loading() && !emu_is_rom_loading())
+    {
+        emu_debug_update();
+        count = emu_debug_scb_count;
+    }
 
     ImGui::TextColored(orange, " SCBADR"); ImGui::SameLine();
     ImGui::TextColored(white, "$%04X", suzy_state->SCBADR.value); ImGui::SameLine();

@@ -28,6 +28,7 @@
 #include "lcd_screen.h"
 #include "sound_queue.h"
 #include "config.h"
+#include "application.h"
 #include "rewind.h"
 #include "runahead.h"
 #include "video_recorder.h"
@@ -86,7 +87,8 @@ static const char* get_configurated_dir(int option, const char* path);
 static void init_debug(void);
 static void destroy_debug(void);
 static void reset_debug(void);
-static void update_debug(void);
+static void update_scb_accumulation(void);
+static bool is_scb_viewer_open(void);
 static void update_debug_framebuffers(void);
 static void update_debug_sprites(void);
 static void update_debug_sprites_accumulated(void);
@@ -297,6 +299,10 @@ void emu_update(void)
         return;
 
     emu_mcp_pump_commands();
+
+    if (loading_state.load() != Loading_State_None)
+        return;
+
     emu_debug_monitor_pump_commands();
     emu_comlynx_pump();
 
@@ -359,6 +365,7 @@ void emu_update(void)
             Debug_Command debug_command = emu_debug_command;
             rewind_commit_seek();
             emu_debug_monitor_notify_resumed();
+            update_scb_accumulation();
             breakpoint_hit = core->RunToVBlank(emu_frame_buffer, audio_buffer, &sampleCount, &debug_run);
             frame_executed = true;
 
@@ -396,13 +403,14 @@ void emu_update(void)
         }
 
         if (executed)
-            update_debug();
+            emu_debug_update();
     }
     else
     {
         if (!core->IsPaused())
         {
             rewind_commit_seek();
+            update_scb_accumulation();
 
             int runahead = emu_comlynx_is_active() ? 0 : runahead_get_frames();
             if (runahead > 0)
@@ -846,6 +854,10 @@ bool emu_load_state_slot(int index)
     }
 
     emu_debug_state_restored();
+
+    if (config_debug.debug)
+        emu_debug_update();
+
     events_sync_input();
     rewind_reset();
     return true;
@@ -870,6 +882,10 @@ bool emu_load_state_file(const char* file_path)
         return false;
 
     emu_debug_state_restored();
+
+    if (config_debug.debug)
+        emu_debug_update();
+
     events_sync_input();
     rewind_reset();
     return true;
@@ -1046,9 +1062,13 @@ void emu_debug_state_restored(void)
     reset_mcp_audio();
 
     emu_get_core()->GetM6502()->ResetDebuggerExecutionState();
+#if !defined(GLYNX_DISABLE_DISASSEMBLER)
+    emu_get_core()->GetSuzy()->SetSCBAccumulationEnabled(false);
+#endif
     emu_debug_command = Debug_Command_None;
     emu_debug_step_frames_pending = 0;
     emu_debug_pc_changed = true;
+    emu_debug_scb_count = 0;
 }
 
 void emu_debug_step_over(void)
@@ -1382,28 +1402,36 @@ static void reset_debug(void)
     }
 }
 
-static void update_debug(void)
+void emu_debug_refresh_sprites(void)
+{
+    if (is_scb_viewer_open() && config_debug.scb_viewer_mode == 0)
+        update_debug_sprites();
+    else
+        update_debug_sprites_accumulated();
+
+    render_debug_sprites(emu_debug_scb_count);
+}
+
+void emu_debug_update(void)
 {
     if (config_debug.show_frame_buffers || config_debug.show_scb_viewer)
         update_debug_framebuffers();
 
+    if (config_debug.show_scb_viewer && (emu_is_paused() || emu_is_debug_idle()))
+        emu_debug_refresh_sprites();
+}
+
+static void update_scb_accumulation(void)
+{
 #if !defined(GLYNX_DISABLE_DISASSEMBLER)
-    bool accumulate = config_debug.show_scb_viewer && config_debug.scb_viewer_mode == 1;
-    core->GetSuzy()->SetSCBAccumulationEnabled(accumulate);
+    bool viewer = is_scb_viewer_open() && config_debug.scb_viewer_mode == 1;
+    core->GetSuzy()->SetSCBAccumulationEnabled(viewer || emu_mcp_is_running());
 #endif
+}
 
-    if (config_debug.show_scb_viewer)
-    {
-        if (emu_is_paused() || emu_is_debug_idle())
-        {
-            if (config_debug.scb_viewer_mode == 1)
-                update_debug_sprites_accumulated();
-            else
-                update_debug_sprites();
-
-            render_debug_sprites(emu_debug_scb_count);
-        }
-    }
+static bool is_scb_viewer_open(void)
+{
+    return IsValidPointer(application_sdl_window) && config_debug.debug && config_debug.show_scb_viewer;
 }
 
 static void update_debug_framebuffers(void)
@@ -1806,6 +1834,10 @@ static void render_debug_sprites(int count)
         memset(buf, 0, k_sprite_buf_w * k_sprite_buf_h * 4);
         emu_debug_sprite_widths[s] = 0;
         emu_debug_sprite_heights[s] = 0;
+        info.bbox_x = 0;
+        info.bbox_y = 0;
+        info.bbox_w = 0;
+        info.bbox_h = 0;
 
         if (info.skipped)
         {
@@ -2249,6 +2281,9 @@ static void render_debug_sprites(int count)
     // Clear remaining slots
     for (int idx = count; idx < DEBUG_MAX_SPRITES; idx++)
     {
+        if (emu_debug_sprite_widths[idx] == 0)
+            continue;
+
         memset(emu_debug_sprite_buffers[idx], 0, k_sprite_buf_w * k_sprite_buf_h * 4);
         emu_debug_sprite_widths[idx] = 0;
         emu_debug_sprite_heights[idx] = 0;
@@ -2626,7 +2661,7 @@ void emu_render_current_frame(void)
     lcd_screen->EndFrame(core->GetMedia()->GetRotation());
 
     if (config_debug.debug)
-        update_debug();
+        emu_debug_update();
 }
 
 void emu_reset_rewind_timing(void)

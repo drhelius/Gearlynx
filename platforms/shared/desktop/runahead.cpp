@@ -28,6 +28,7 @@ static u8* runahead_buffer = NULL;
 static s16* runahead_audio = NULL;
 static size_t runahead_buffer_size = 0;
 static std::stack<M6502::GLYNX_CallStackEntry> runahead_call_stack;
+static std::vector<Suzy::GLYNX_SCB_Info> runahead_scb_list;
 
 static bool ensure_buffer(void);
 
@@ -80,6 +81,7 @@ void runahead_run(int frames, u8* frame_buffer, s16* sample_buffer, int* sample_
     }
 
     runahead_call_stack = *core->GetM6502()->GetDisassemblerCallStack();
+    runahead_scb_list = *core->GetSuzy()->GetFrameSCBList();
 
     // Run the speculative frames with the same input, discarding their audio
     // and keeping only the last rendered frame.
@@ -101,7 +103,10 @@ void runahead_run(int frames, u8* frame_buffer, s16* sample_buffer, int* sample_
         emu_debug_state_restored();
     }
     else
+    {
         *core->GetM6502()->GetDisassemblerCallStack() = runahead_call_stack;
+        *core->GetSuzy()->GetFrameSCBList() = runahead_scb_list;
+    }
 }
 
 static bool ensure_buffer(void)

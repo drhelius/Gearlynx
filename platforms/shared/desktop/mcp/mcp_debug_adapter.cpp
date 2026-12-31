@@ -1841,7 +1841,15 @@ json DebugAdapter::GetSprite(int index, const std::string& format, bool checkerb
         return result;
     }
 
-    if (index < 0 || index >= DEBUG_MAX_SPRITES || index >= emu_debug_scb_count)
+    emu_debug_refresh_sprites();
+
+    if (emu_debug_scb_count == 0)
+    {
+        result["error"] = "No sprites drawn in the last frame. Run or step to another frame";
+        return result;
+    }
+
+    if (index < 0 || index >= emu_debug_scb_count)
     {
         result["error"] = "Invalid sprite index";
         return result;
@@ -2229,6 +2237,10 @@ json DebugAdapter::LoadStateFile(const std::string& file_path)
     }
 
     emu_debug_state_restored();
+
+    if (config_debug.debug)
+        emu_debug_update();
+
     events_sync_input();
     rewind_reset();
 

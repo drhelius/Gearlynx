@@ -175,6 +175,8 @@ EXTERN bool emu_get_start_paused(void);
 EXTERN void emu_set_disassembler_syntax(int syntax);
 EXTERN bool emu_save_screenshot(const char* file_path);
 EXTERN bool emu_save_sprite(const char* file_path, int index, bool checkerboard);
+EXTERN void emu_debug_update(void);
+EXTERN void emu_debug_refresh_sprites(void);
 EXTERN int emu_get_sprite_png(int index, bool checkerboard, unsigned char** out_buffer);
 EXTERN int emu_get_screenshot_png(unsigned char** out_buffer);
 EXTERN int emu_get_framebuffer_png(int buffer_index, unsigned char** out_buffer);

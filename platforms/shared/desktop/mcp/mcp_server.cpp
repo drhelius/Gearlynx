@@ -1024,7 +1024,7 @@ json McpServer::BuildToolList()
             {"properties", {
                 {"index", {
                     {"type", "integer"},
-                    {"description", "Sprite index in current SCB chain, 0-based."}
+                    {"description", "Sprite index, 0-based, in the SCBs drawn in the last frame, or in the chain shown by the SCB viewer in Real Time mode."}
                 }},
                 {"format", {
                     {"type", "string"},

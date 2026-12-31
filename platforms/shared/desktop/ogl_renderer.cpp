@@ -654,6 +654,9 @@ static void update_debug_textures(void)
                 GL_RGBA, GL_UNSIGNED_BYTE, (GLvoid*) emu_debug_framebuffer[s]);
     }
 
+    if (!config_debug.show_scb_viewer)
+        return;
+
     for (int s = 0; s < DEBUG_MAX_SPRITES; s++)
     {
         int w = emu_debug_sprite_widths[s];
