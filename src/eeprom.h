@@ -36,6 +36,7 @@ public:
     bool IsAvailable();
     bool IsSelected();
     s32 GetSize();
+    u16 GetAddressMask();
     void ProcessIO(u8 iodir, u8 iodat);
 #if !defined(GLYNX_DISABLE_DISASSEMBLER)
     void ProcessEepromCounter(u16 counter, bool trace = true);
@@ -49,7 +50,7 @@ public:
     void ClearDirty();
     void Erase();
     void SaveState(std::ostream& stream);
-    void LoadState(std::istream& stream);
+    void LoadState(std::istream& stream, int version);
 
 private:
     void SetType(GLYNX_EEPROM type);

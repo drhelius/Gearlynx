@@ -1361,7 +1361,7 @@ void Media::LoadState(std::istream& stream, int version)
     if (legacy_sd_only_eeprom)
         m_eeprom_instance->Reset(m_active_eeprom);
     if (legacy_eeprom_state || m_eeprom_instance->IsAvailable())
-        m_eeprom_instance->LoadState(stream);
+        m_eeprom_instance->LoadState(stream, version);
     if (legacy_sd_only_eeprom)
         m_eeprom_instance->Reset(GLYNX_EEPROM_NONE);
     if (!stream.good())

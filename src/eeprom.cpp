@@ -117,6 +117,11 @@ s32 EEPROM::GetSize()
     return size;
 }
 
+u16 EEPROM::GetAddressMask()
+{
+    return (u16)(((m_type & GLYNX_EEPROM_8BIT) ? GetSize() : (GetSize() >> 1)) - 1);
+}
+
 #if !defined(GLYNX_DISABLE_DISASSEMBLER)
 void EEPROM::ProcessEepromCounter(u16 counter, bool trace)
 #else
@@ -191,7 +196,7 @@ void EEPROM::ProcessEepromCounter(u16 counter)
                 //Debug("EEPROM: CMD data=%04X mask=%04X", m_data, m_done_mask);
                 // Extract opcode (2 bits after start bit)
                 s32 opcode = (m_data >> m_addr_bits) & 0x03;
-                m_addr = m_data & ((1 << m_addr_bits) - 1);
+                m_addr = m_data & GetAddressMask();
 
                 switch (opcode)
                 {
@@ -207,6 +212,7 @@ void EEPROM::ProcessEepromCounter(u16 counter)
 #else
                         TraceEEPROMEvent(TRACE_EEPROM_READ, m_addr, m_read_data);
 #endif
+                        m_data = 0x01;
                         m_audin_output = false;  // Dummy bit
                         m_programming = false;   // Reading, not programming
                         m_state = EE_WAIT;
@@ -337,6 +343,13 @@ void EEPROM::ProcessEepromCounter(u16 counter)
             else
             {
                 // Read mode: shift out read data from MSB
+                if (m_data & ((m_type & GLYNX_EEPROM_8BIT) ? 0x200 : 0x20000))
+                {
+                    m_addr = (m_addr + 1) & GetAddressMask();
+                    m_read_data = (m_type & GLYNX_EEPROM_8BIT) ? ((u8*)m_rom_data)[m_addr] : m_rom_data[m_addr];
+                    m_data = 0x02;
+                }
+
                 if (m_type & GLYNX_EEPROM_8BIT)
                     m_audin_output = (m_read_data & 0x80) != 0;
                 else
@@ -385,13 +398,13 @@ void EEPROM::SetType(GLYNX_EEPROM type)
             m_addr_bits = 6;
             break;
         case GLYNX_EEPROM_93C56:
-            m_addr_bits = 7;
+            m_addr_bits = 8;
             break;
         case GLYNX_EEPROM_93C66:
             m_addr_bits = 8;
             break;
         case GLYNX_EEPROM_93C76:
-            m_addr_bits = 9;
+            m_addr_bits = 10;
             break;
         case GLYNX_EEPROM_93C86:
             m_addr_bits = 10;
@@ -427,11 +440,13 @@ void EEPROM::SaveState(std::ostream& stream)
     Serialize(serializer);
 }
 
-void EEPROM::LoadState(std::istream& stream)
+void EEPROM::LoadState(std::istream& stream, int version)
 {
     StateSerializer serializer(stream);
     Serialize(serializer);
-    m_addr &= (u16)((1 << m_addr_bits) - 1);
+    m_addr &= GetAddressMask();
+    if (version < 31 && m_state == EE_WAIT)
+        m_data = 0x01;
 #if !defined(GLYNX_DISABLE_DISASSEMBLER)
     m_trace_programming = false;
 #endif
