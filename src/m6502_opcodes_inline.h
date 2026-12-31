@@ -32,6 +32,7 @@ INLINE void M6502::OPCodes_ADC(u8 value)
     if (IsSetFlag(FLAG_DECIMAL))
     {
         m_s.cycles++;
+        m_irq_bus_cycles = m_bus->GetCycles();
 
         result = (u16)(a & 0x0F) + (u16)(value & 0x0F) + (IsSetFlag(FLAG_CARRY) ? 1 : 0);
         if(result > 0x09)
@@ -99,21 +100,22 @@ INLINE void M6502::OPCodes_ASL_Memory(u16 address)
         ClearFlag(FLAG_CARRY);
 }
 
-INLINE void M6502::OPcodes_Branch(bool condition)
+INLINE void M6502::OPcodes_Branch(bool condition, bool bit_branch)
 {
     s8 displacement = RelativeAddressing();
+    m_stream_open = m_stream_open && !bit_branch;
 
     if (condition)
     {
         u16 address = m_s.PC.GetValue();
         u16 result = static_cast<u16>(address + displacement);
+        ClockStreamCycle(address);
         m_s.PC.SetValue(result);
         m_s.cycles++;
         if (PageCrossed(address, result))
             m_s.cycles++;
 
-        if (result != address)
-            m_stream_open = false;
+        m_stream_open = false;
     }
 }
 
@@ -154,10 +156,12 @@ INLINE void M6502::OPCodes_BRK()
         }
     }
 
+    FetchOperand8();
     StackPush16(pc + 1);
     StackPush8(m_s.P.GetValue() | FLAG_BREAK);
     ClearFlag(FLAG_DECIMAL);
     SetFlag(FLAG_INTERRUPT);
+    m_s.irq_pending = false;
 
     m_s.PC.SetLow(MemRead8(0xFFFE));
     m_s.PC.SetHigh(MemRead8(0xFFFF));
@@ -316,6 +320,7 @@ INLINE void M6502::OPCodes_SBC(u8 value)
     if (IsSetFlag(FLAG_DECIMAL))
     {
         m_s.cycles++;
+        m_irq_bus_cycles = m_bus->GetCycles();
 
         u16 tmp = (m_s.A.GetValue() & 0x0f) - (value & 0x0f) - (IsSetFlag(FLAG_CARRY) ? 0 : 1);
         result = m_s.A.GetValue() - value - (IsSetFlag(FLAG_CARRY) ? 0 : 1);

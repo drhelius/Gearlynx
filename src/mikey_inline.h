@@ -257,8 +257,17 @@ INLINE void Mikey::Write(u16 address, u8 value)
         case MIKEY_INTRST:        // 0xFD80
         {
             DebugMikey("Clearing IRQs: %02X (was %02X)", value, m_state.irq_pending);
+            if (!debug)
+                SynchronizeCPURead();
+            bool asserted = (m_state.irq_pending & m_state.irq_mask) != 0;
+            u64 assert_cycle = m_irq_assert_cycle;
             m_state.irq_pending &= ~value;
             UartRelevelIRQ();
+            if (asserted && (m_state.irq_pending & m_state.irq_mask) != 0)
+            {
+                m_irq_assert_cycle = assert_cycle;
+                UpdateIRQs();
+            }
 #if !defined(GLYNX_DISABLE_DISASSEMBLER)
             if (!debug)
                 TraceInterruptEvent(TRACE_MIKEY_INTERRUPT_REGISTER, 0, value);
@@ -267,7 +276,9 @@ INLINE void Mikey::Write(u16 address, u8 value)
         }
         case MIKEY_INTSET:        // 0xFD81
             DebugMikey("Setting IRQs: %02X (was %02X)", value, m_state.irq_pending);
-            m_state.irq_pending |= value;
+            if (!debug)
+                SynchronizeCPURead();
+            RaiseIRQs(value);
             UpdateIRQs();
 #if !defined(GLYNX_DISABLE_DISASSEMBLER)
             if (!debug)
@@ -352,6 +363,9 @@ INLINE void Mikey::Write(u16 address, u8 value)
         case MIKEY_SERCTL:        // 0xFD8C
         {
             DebugMikey("Setting SERCTL to %02X (was %02X)", value, m_state.SERCTL);
+            if (!debug)
+                SynchronizeCPURead();
+
             bool was_tx_brk = m_state.uart.tx_brk;
             bool was_break_asserted = m_state.uart.tx_open && m_state.uart.tx_brk;
 
@@ -402,10 +416,7 @@ INLINE void Mikey::Write(u16 address, u8 value)
                 }
             }
 
-            if (m_state.uart.tx_int_en || m_state.uart.rx_int_en)
-                m_state.irq_mask = SET_BIT(m_state.irq_mask, 4);
-            else
-                m_state.irq_mask = UNSET_BIT(m_state.irq_mask, 4);
+            SetIRQMask(4, m_state.uart.tx_int_en || m_state.uart.rx_int_en);
 
 #if !defined(GLYNX_DISABLE_DISASSEMBLER)
             if (!debug)
@@ -631,6 +642,11 @@ inline void Mikey::WriteColor(u16 address, u8 value, bool debug)
 #endif
 }
 
+INLINE u32 Mikey::GetCpuPhase()
+{
+    return m_state.timer_source_phase + m_m6502->GetInstructionTicks() + m_bus->GetCycles();
+}
+
 INLINE u32 Mikey::GetTimerAccessCycles(int timer)
 {
     u32 elapsed = m_m6502->GetInstructionTicks() + m_bus->GetCycles() - m_cpu_read_cycles;
@@ -751,12 +767,7 @@ inline void Mikey::WriteTimer(u16 address, u8 value)
 
         // Timer 4 (UART) does NOT use CTRLA[7] for its IRQ; it's masked by SERCTL
         if (i != 4)
-        {
-            if (IS_SET_BIT(value, 7))
-                m_state.irq_mask = SET_BIT(m_state.irq_mask, i);
-            else
-                m_state.irq_mask = UNSET_BIT(m_state.irq_mask, i);
-        }
+            SetIRQMask(i, IS_SET_BIT(value, 7));
 
         // RESET TIMER DONE is level-triggered
         if (IS_SET_BIT(value, 6))
@@ -1489,7 +1500,7 @@ INLINE bool Mikey::BorrowInTimer(int i, GLYNX_Mikey_Timer* t)
         // IRQ on borrow attempt (except timer 4 / UART baud)
         if (IS_SET_BIT(t->control_a, 7) && (i != 4))
         {
-            m_state.irq_pending = SET_BIT(m_state.irq_pending, i);
+            RaiseIRQs((u8)(1 << i));
 
 #if !defined(GLYNX_DISABLE_DISASSEMBLER)
             TraceTimerEvent(TRACE_MIKEY_TIMER_IRQ, i);
@@ -1673,11 +1684,35 @@ inline void Mikey::CalculateCutoff(u8 channel)
     }
 }
 
+INLINE void Mikey::RaiseIRQs(u8 irqs)
+{
+    if ((m_state.irq_pending & m_state.irq_mask) == 0 && !m_m6502->IsIRQLatched())
+        m_irq_assert_cycle = m_comlynx_cycle;
+
+    m_state.irq_pending |= irqs;
+}
+
+INLINE void Mikey::SetIRQMask(int irq, bool enabled)
+{
+    bool asserted = (m_state.irq_pending & m_state.irq_mask) != 0;
+    m_state.irq_mask = enabled ? SET_BIT(m_state.irq_mask, irq) : UNSET_BIT(m_state.irq_mask, irq);
+
+    if (!asserted && (m_state.irq_pending & m_state.irq_mask) != 0 && !m_m6502->IsIRQLatched())
+        m_irq_assert_cycle = m_comlynx_cycle;
+
+    UpdateIRQs();
+}
+
+INLINE u32 Mikey::GetIRQAge()
+{
+    return (u32)MIN(m_comlynx_cycle - m_irq_assert_cycle, (u64)0xFFFFFFFF);
+}
+
 INLINE void Mikey::UpdateIRQs()
 {
     u8 effective_irqs = m_state.irq_pending & m_state.irq_mask;
     TraceInterruptEvent(TRACE_MIKEY_INTERRUPT_LINE);
-    m_m6502->AssertIRQ(effective_irqs != 0, effective_irqs);
+    m_m6502->AssertIRQ(effective_irqs != 0, effective_irqs, GetIRQAge());
 
     if ((effective_irqs != 0) && m_m6502->IsHalted())
         m_m6502->Halt(false);
@@ -1695,7 +1730,7 @@ INLINE void Mikey::UartRelevelIRQ()
     bool rx_level = (m_state.uart.rx_int_en && m_state.uart.rx_ready);
 
     if (tx_level || rx_level)
-        m_state.irq_pending = SET_BIT(m_state.irq_pending, 4);
+        RaiseIRQs(0x10);
 
     bool level = tx_level || rx_level;
     TraceUARTEvent(TRACE_MIKEY_UART_IRQ, level ? 1 : 0,

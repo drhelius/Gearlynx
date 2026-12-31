@@ -51,6 +51,7 @@ INLINE bool GearlynxCore::RunCycle(u32& clock_cycles)
         vblank = m_mikey->Clock(clock_cycles);
     }
     m_audio->Clock(clock_cycles);
+    m_m6502->CheckBreakpoints();
 
     return vblank;
 }

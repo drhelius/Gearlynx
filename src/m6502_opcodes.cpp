@@ -35,7 +35,7 @@ void M6502::OPCode0x01()
 void M6502::OPCode0x02()
 {
     UnofficialOPCode();
-    m_s.PC.Increment();
+    FetchOperand8();
 }
 
 void M6502::OPCode0x03()
@@ -113,7 +113,7 @@ void M6502::OPCode0x0E()
 void M6502::OPCode0x0F()
 {
     // BBR0 ZP,rr
-    OPcodes_Branch(IS_NOT_SET_BIT(MemRead8(ZeroPageAddressing()), 0));
+    OPcodes_Branch(IS_NOT_SET_BIT(MemRead8(ZeroPageAddressing()), 0), true);
 }
 
 void M6502::OPCode0x10()
@@ -209,16 +209,18 @@ void M6502::OPCode0x1E()
 void M6502::OPCode0x1F()
 {
     // BBR1 ZP,rr
-    OPcodes_Branch(IS_NOT_SET_BIT(MemRead8(ZeroPageAddressing()), 1));
+    OPcodes_Branch(IS_NOT_SET_BIT(MemRead8(ZeroPageAddressing()), 1), true);
 }
 
 void M6502::OPCode0x20()
 {
     // JSR $nn
-    u16 dest = AbsoluteAddressing();
-    u16 pc = m_s.PC.GetValue();
+    u8 low = FetchOperand8();
+    u16 pc = m_s.PC.GetValue() + 1;
     StackPush16(pc - 1);
+    u16 dest = Address16(FetchOperand8(), low);
     m_s.PC.SetValue(dest);
+    m_stream_open = false;
 
 #if !defined(GLYNX_DISABLE_DISASSEMBLER)
     PushCallStack(pc - 3, dest, pc, false);
@@ -234,7 +236,7 @@ void M6502::OPCode0x21()
 void M6502::OPCode0x22()
 {
     UnofficialOPCode();
-    m_s.PC.Increment();
+    FetchOperand8();
 }
 
 void M6502::OPCode0x23()
@@ -314,7 +316,7 @@ void M6502::OPCode0x2E()
 void M6502::OPCode0x2F()
 {
     // BBR2 ZP,rr
-    OPcodes_Branch(IS_NOT_SET_BIT(MemRead8(ZeroPageAddressing()), 2));
+    OPcodes_Branch(IS_NOT_SET_BIT(MemRead8(ZeroPageAddressing()), 2), true);
 }
 
 void M6502::OPCode0x30()
@@ -410,7 +412,7 @@ void M6502::OPCode0x3E()
 void M6502::OPCode0x3F()
 {
     // BBR3 ZP,rr
-    OPcodes_Branch(IS_NOT_SET_BIT(MemRead8(ZeroPageAddressing()), 3));
+    OPcodes_Branch(IS_NOT_SET_BIT(MemRead8(ZeroPageAddressing()), 3), true);
 }
 
 void M6502::OPCode0x40()
@@ -435,7 +437,7 @@ void M6502::OPCode0x41()
 void M6502::OPCode0x42()
 {
     UnofficialOPCode();
-    m_s.PC.Increment();
+    FetchOperand8();
 }
 
 void M6502::OPCode0x43()
@@ -447,7 +449,7 @@ void M6502::OPCode0x43()
 void M6502::OPCode0x44()
 {
     UnofficialOPCode();
-    m_s.PC.Increment();
+    FetchOperand8();
 }
 
 void M6502::OPCode0x45()
@@ -496,6 +498,7 @@ void M6502::OPCode0x4C()
 {
     // JMP hhll
     m_s.PC.SetValue(AbsoluteAddressing());
+    m_stream_open = false;
 }
 
 void M6502::OPCode0x4D()
@@ -513,7 +516,7 @@ void M6502::OPCode0x4E()
 void M6502::OPCode0x4F()
 {
     // BBR4 ZP,rr
-    OPcodes_Branch(IS_NOT_SET_BIT(MemRead8(ZeroPageAddressing()), 4));
+    OPcodes_Branch(IS_NOT_SET_BIT(MemRead8(ZeroPageAddressing()), 4), true);
 }
 
 void M6502::OPCode0x50()
@@ -543,7 +546,7 @@ void M6502::OPCode0x53()
 void M6502::OPCode0x54()
 {
     UnofficialOPCode();
-    m_s.PC.Increment();
+    FetchOperand8();
 }
 
 void M6502::OPCode0x55()
@@ -591,7 +594,7 @@ void M6502::OPCode0x5B()
 void M6502::OPCode0x5C()
 {
     UnofficialOPCode();
-    m_s.PC.Increment(2);
+    FetchOperand16();
 }
 
 void M6502::OPCode0x5D()
@@ -609,7 +612,7 @@ void M6502::OPCode0x5E()
 void M6502::OPCode0x5F()
 {
     // BBR5 ZP,r
-    OPcodes_Branch(IS_NOT_SET_BIT(MemRead8(ZeroPageAddressing()), 5));
+    OPcodes_Branch(IS_NOT_SET_BIT(MemRead8(ZeroPageAddressing()), 5), true);
 }
 
 void M6502::OPCode0x60()
@@ -630,7 +633,7 @@ void M6502::OPCode0x61()
 void M6502::OPCode0x62()
 {
     UnofficialOPCode();
-    m_s.PC.Increment();
+    FetchOperand8();
 }
 
 void M6502::OPCode0x63()
@@ -710,7 +713,7 @@ void M6502::OPCode0x6E()
 void M6502::OPCode0x6F()
 {
     // BBR6 ZP,rr
-    OPcodes_Branch(IS_NOT_SET_BIT(MemRead8(ZeroPageAddressing()), 6));
+    OPcodes_Branch(IS_NOT_SET_BIT(MemRead8(ZeroPageAddressing()), 6), true);
 }
 
 void M6502::OPCode0x70()
@@ -808,7 +811,7 @@ void M6502::OPCode0x7E()
 void M6502::OPCode0x7F()
 {
     // BBR7 ZP,rr
-    OPcodes_Branch(IS_NOT_SET_BIT(MemRead8(ZeroPageAddressing()), 7));
+    OPcodes_Branch(IS_NOT_SET_BIT(MemRead8(ZeroPageAddressing()), 7), true);
 }
 
 void M6502::OPCode0x80()
@@ -826,7 +829,7 @@ void M6502::OPCode0x81()
 void M6502::OPCode0x82()
 {
     UnofficialOPCode();
-    m_s.PC.Increment();
+    FetchOperand8();
 }
 
 void M6502::OPCode0x83()
@@ -904,7 +907,7 @@ void M6502::OPCode0x8E()
 void M6502::OPCode0x8F()
 {
     // BBS0 ZP,rr
-    OPcodes_Branch(IS_SET_BIT(MemRead8(ZeroPageAddressing()), 0));
+    OPcodes_Branch(IS_SET_BIT(MemRead8(ZeroPageAddressing()), 0), true);
 }
 
 void M6502::OPCode0x90()
@@ -916,7 +919,7 @@ void M6502::OPCode0x90()
 void M6502::OPCode0x91()
 {
     // STA (ZP),Y
-    OPCodes_Store(&m_s.A, ZeroPageIndirectIndexedAddressing());
+    OPCodes_Store(&m_s.A, ZeroPageIndirectIndexedAddressing(false));
 }
 
 void M6502::OPCode0x92()
@@ -964,7 +967,7 @@ void M6502::OPCode0x98()
 void M6502::OPCode0x99()
 {
     // STA hhll,Y
-    OPCodes_Store(&m_s.A, AbsoluteAddressing(&m_s.Y));
+    OPCodes_Store(&m_s.A, AbsoluteAddressing(&m_s.Y, false));
 }
 
 void M6502::OPCode0x9A()
@@ -988,19 +991,19 @@ void M6502::OPCode0x9C()
 void M6502::OPCode0x9D()
 {
     // STA hhll,X
-    OPCodes_Store(&m_s.A, AbsoluteAddressing(&m_s.X));
+    OPCodes_Store(&m_s.A, AbsoluteAddressing(&m_s.X, false));
 }
 
 void M6502::OPCode0x9E()
 {
     // STZ hhll,X
-    OPCodes_STZ(AbsoluteAddressing(&m_s.X));
+    OPCodes_STZ(AbsoluteAddressing(&m_s.X, false));
 }
 
 void M6502::OPCode0x9F()
 {
     // BBS1 ZP,rr
-    OPcodes_Branch(IS_SET_BIT(MemRead8(ZeroPageAddressing()), 1));
+    OPcodes_Branch(IS_SET_BIT(MemRead8(ZeroPageAddressing()), 1), true);
 }
 
 void M6502::OPCode0xA0()
@@ -1096,7 +1099,7 @@ void M6502::OPCode0xAE()
 void M6502::OPCode0xAF()
 {
     // BBS2 ZP,rr
-    OPcodes_Branch(IS_SET_BIT(MemRead8(ZeroPageAddressing()), 2));
+    OPcodes_Branch(IS_SET_BIT(MemRead8(ZeroPageAddressing()), 2), true);
 }
 
 void M6502::OPCode0xB0()
@@ -1192,7 +1195,7 @@ void M6502::OPCode0xBE()
 void M6502::OPCode0xBF()
 {
     // BBS3 ZP,rr
-    OPcodes_Branch(IS_SET_BIT(MemRead8(ZeroPageAddressing()), 3));
+    OPcodes_Branch(IS_SET_BIT(MemRead8(ZeroPageAddressing()), 3), true);
 }
 
 void M6502::OPCode0xC0()
@@ -1210,7 +1213,7 @@ void M6502::OPCode0xC1()
 void M6502::OPCode0xC2()
 {
     UnofficialOPCode();
-    m_s.PC.Increment();
+    FetchOperand8();
 }
 
 void M6502::OPCode0xC3()
@@ -1288,7 +1291,7 @@ void M6502::OPCode0xCE()
 void M6502::OPCode0xCF()
 {
     // BBS4 ZP,rr
-    OPcodes_Branch(IS_SET_BIT(MemRead8(ZeroPageAddressing()), 4));
+    OPcodes_Branch(IS_SET_BIT(MemRead8(ZeroPageAddressing()), 4), true);
 }
 
 void M6502::OPCode0xD0()
@@ -1318,7 +1321,7 @@ void M6502::OPCode0xD3()
 void M6502::OPCode0xD4()
 {
     UnofficialOPCode();
-    m_s.PC.Increment();
+    FetchOperand8();
 }
 
 void M6502::OPCode0xD5()
@@ -1366,7 +1369,7 @@ void M6502::OPCode0xDB()
 void M6502::OPCode0xDC()
 {
     UnofficialOPCode();
-    m_s.PC.Increment(2);
+    FetchOperand16();
 }
 
 void M6502::OPCode0xDD()
@@ -1378,13 +1381,13 @@ void M6502::OPCode0xDD()
 void M6502::OPCode0xDE()
 {
     // DEC hhll,X
-    OPCodes_DEC_Mem(AbsoluteAddressing(&m_s.X));
+    OPCodes_DEC_Mem(AbsoluteAddressing(&m_s.X, false));
 }
 
 void M6502::OPCode0xDF()
 {
     // BBS5 ZP,rr
-    OPcodes_Branch(IS_SET_BIT(MemRead8(ZeroPageAddressing()), 5));
+    OPcodes_Branch(IS_SET_BIT(MemRead8(ZeroPageAddressing()), 5), true);
 }
 
 void M6502::OPCode0xE0()
@@ -1402,7 +1405,7 @@ void M6502::OPCode0xE1()
 void M6502::OPCode0xE2()
 {
     UnofficialOPCode();
-    m_s.PC.Increment();
+    FetchOperand8();
 }
 
 void M6502::OPCode0xE3()
@@ -1479,7 +1482,7 @@ void M6502::OPCode0xEE()
 void M6502::OPCode0xEF()
 {
     // BBS6 ZP,rr
-    OPcodes_Branch(IS_SET_BIT(MemRead8(ZeroPageAddressing()), 6));
+    OPcodes_Branch(IS_SET_BIT(MemRead8(ZeroPageAddressing()), 6), true);
 }
 
 void M6502::OPCode0xF0()
@@ -1509,7 +1512,7 @@ void M6502::OPCode0xF3()
 void M6502::OPCode0xF4()
 {
     UnofficialOPCode();
-    m_s.PC.Increment();
+    FetchOperand8();
 }
 
 void M6502::OPCode0xF5()
@@ -1559,7 +1562,7 @@ void M6502::OPCode0xFB()
 void M6502::OPCode0xFC()
 {
     UnofficialOPCode();
-    m_s.PC.Increment(2);
+    FetchOperand16();
 }
 
 void M6502::OPCode0xFD()
@@ -1571,13 +1574,13 @@ void M6502::OPCode0xFD()
 void M6502::OPCode0xFE()
 {
     // INC hhll,X
-    OPCodes_INC_Mem(AbsoluteAddressing(&m_s.X));
+    OPCodes_INC_Mem(AbsoluteAddressing(&m_s.X, false));
 }
 
 void M6502::OPCode0xFF()
 {
     // BBS7 ZP,rr
-    OPcodes_Branch(IS_SET_BIT(MemRead8(ZeroPageAddressing()), 7));
+    OPcodes_Branch(IS_SET_BIT(MemRead8(ZeroPageAddressing()), 7), true);
 }
 
 void M6502::OPCodes_LynxI_NOP()

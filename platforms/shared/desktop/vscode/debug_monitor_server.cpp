@@ -974,7 +974,7 @@ json DebugMonitorServer::HandleHardwareStatus()
         {"total_ticks", cpu->total_ticks},
         {"halted", cpu->halted},
         {"irq_asserted", cpu->irq_asserted},
-        {"irq_pending", cpu->irq_pending},
+        {"irq_pending", cpu->irq_pending && cpu->debug_irq_mask != 0},
         {"timers", timers},
         {"audio", audio},
         {"lcd", lcd},

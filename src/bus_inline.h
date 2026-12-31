@@ -37,6 +37,11 @@ INLINE u32 Bus::GetCycles() const
     return m_cycles;
 }
 
+INLINE bool Bus::IsStallPending() const
+{
+    return (m_cycles | m_suzy_stolen_cycles) != 0;
+}
+
 INLINE u32 Bus::ConsumeCycles()
 {
     u32 ret = m_cycles;

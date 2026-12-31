@@ -46,6 +46,8 @@ class Random;
 class TraceLogger;
 class Profiler;
 
+static const u32 k_m6502_irq_sample_ticks = 6;
+
 class M6502
 {
 public:
@@ -93,12 +95,14 @@ public:
     void Init(Memory* memory);
     void Reset(bool is_lynx2);
     u32 RunInstruction();
-    void AssertIRQ(bool asserted, u8 irq_mask);
+    void AssertIRQ(bool asserted, u8 irq_mask, u32 age);
+    bool IsIRQLatched() const;
     void Halt(bool halted);
     bool IsHalted();
     u32 GetInstructionTicks();
     M6502_State* GetState();
     void DisassembleNextOPCode();
+    void CheckBreakpoints();
     void DisassembleAhead(int count);
     void DisassembleAhead(u16 start_address, int count, int depth);
     bool ResolveDisassemblerAddress(u16 address, bool decode);
@@ -163,6 +167,7 @@ private:
     bool m_vblank_watch_armed;
     u32 m_vblank_watch_misses;
     bool m_cpu_breakpoint_hit;
+    bool m_check_breakpoints;
     bool m_memory_breakpoint_hit;
     bool m_debug_brk_breakpoint_hit;
     bool m_breakpoint_hit_address_valid;
@@ -181,8 +186,13 @@ private:
     u16 m_prev_opcode_address;
     u8 m_page_mode_tick_discount;
     bool m_irq_sample_after_opcode;
+    bool m_irq_latched;
+    u32 m_irq_age;
+    u32 m_irq_sample_ticks;
+    u32 m_irq_bus_cycles;
 
 private:
+    bool IsIRQReady();
     void HandleIRQ();
     void CheckIRQs();
     void SetBreakpointHitAddress(u16 address);
@@ -191,13 +201,13 @@ private:
     void LogInstructionEvent();
     void LogIRQEvent(u16 pc, u16 vector);
 
-    void CheckBreakpoints();
     void RefreshMemoryHooks();
     void ResetVBlankWatch();
     void PushCallStack(u16 src, u16 dest, u16 back, bool irq);
     void PopCallStack(u8 stack_bytes);
     NO_INLINE void ProfilerEnter(u16 address, bool irq);
 
+    void ClockStreamCycle(u16 address);
     u8 FetchOpcode8();
     u8 FetchOperand8();
     u16 FetchOperand16();
@@ -224,10 +234,10 @@ private:
     u16 ZeroPageAddressing(EightBitRegister* reg);
     u16 ZeroPageIndirectAddressing();
     u16 ZeroPageIndexedIndirectAddressing();
-    u16 ZeroPageIndirectIndexedAddressing();
+    u16 ZeroPageIndirectIndexedAddressing(bool page_penalty = true);
     s8 RelativeAddressing();
     u16 AbsoluteAddressing();
-    u16 AbsoluteAddressing(EightBitRegister* reg);
+    u16 AbsoluteAddressing(EightBitRegister* reg, bool page_penalty = true);
     u16 AbsoluteIndirectAddressing();
     u16 AbsoluteIndexedIndirectAddressing();
 
@@ -245,7 +255,7 @@ private:
     void OPCodes_AND(u8 value);
     void OPCodes_ASL_Accumulator();
     void OPCodes_ASL_Memory(u16 address);
-    void OPcodes_Branch(bool condition);
+    void OPcodes_Branch(bool condition, bool bit_branch = false);
     void OPCodes_BIT(u16 address);
     void OPCodes_BIT_Immediate(u8 value);
     void OPCodes_BRK();

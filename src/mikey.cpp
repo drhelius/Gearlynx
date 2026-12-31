@@ -54,6 +54,7 @@ Mikey::Mikey(Suzy* suzy, Input* input, Media* media, M6502* m6502, Bus* bus, Ran
     m_comlynx_turbo_user_data = NULL;
     m_comlynx_cable_connected = false;
     m_comlynx_cycle = 0;
+    m_irq_assert_cycle = 0;
     m_uart_last_bit_cycle = 0;
     m_uart_tx_wire_start = 0;
     m_uart_tx_wire_bit_cycles = 0;
@@ -1178,9 +1179,15 @@ void Mikey::Serialize(StateSerializer& s, int version)
     }
 
     if (version >= 31)
+    {
+        G_SERIALIZE(s, m_irq_assert_cycle);
         G_SERIALIZE(s, m_timer_link_mask);
+    }
     else if (s.IsLoading())
+    {
+        m_irq_assert_cycle = 0;
         m_timer_link_mask = 0;
+    }
 
     if (version >= 30)
         G_SERIALIZE(s, m_state.rest_released);

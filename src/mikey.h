@@ -95,6 +95,8 @@ public:
     Mikey_State* GetState();
     LcdScreen* GetLcdScreen();
     void SetSuzyDone();
+    u32 GetCpuPhase();
+    u32 GetIRQAge();
     u8 GetTimerStatus(u8 control, u8 status);
     void SetTraceLogger(TraceLogger* trace_logger);
     void SetProfiler(Profiler* profiler);
@@ -162,6 +164,8 @@ private:
     void RebuildLFSR(GLYNX_Mikey_Audio* channel);
     void CalculateCutoff(u8 channel);
     void UpdateIRQs();
+    void RaiseIRQs(u8 irqs);
+    void SetIRQMask(int irq, bool enabled);
     void UartRelevelIRQ();
     void UartRxReflectHead();
     void UartRxPush(u8 data, bool parbit, bool parerr, bool framerr, bool rxbreak, u8 source);
@@ -233,6 +237,7 @@ private:
     void* m_comlynx_user_data;
     bool m_comlynx_cable_connected;
     u64 m_comlynx_cycle;
+    u64 m_irq_assert_cycle;
     u64 m_uart_last_bit_cycle;
     u64 m_uart_tx_wire_start;
     u32 m_uart_tx_wire_bit_cycles;

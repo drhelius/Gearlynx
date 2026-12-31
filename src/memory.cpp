@@ -200,6 +200,9 @@ void Memory::SetupDefaultMemoryMap()
 
 u8 Memory::SuzyRead(u16 address)
 {
+    if (address < 0xFC80)
+        m_bus->InjectCycles(2 - ((m_mikey->GetCpuPhase() + k_bus_cycles_suzy_read) & 1));
+
     return m_suzy->Read(address);
 }
 

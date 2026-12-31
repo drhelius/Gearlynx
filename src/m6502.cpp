@@ -57,6 +57,7 @@ M6502::M6502(Bus* bus, Random* random)
     ResetVBlankWatch();
     RefreshMemoryHooks();
     m_cpu_breakpoint_hit = false;
+    m_check_breakpoints = false;
     m_memory_breakpoint_hit = false;
     m_debug_brk_breakpoint_hit = false;
     m_breakpoint_hit_address_valid = false;
@@ -72,6 +73,10 @@ M6502::M6502(Bus* bus, Random* random)
     m_stream_open = false;
     m_page_mode_tick_discount = 0;
     m_irq_sample_after_opcode = false;
+    m_irq_latched = false;
+    m_irq_age = 0;
+    m_irq_sample_ticks = 0;
+    m_irq_bus_cycles = 0;
 }
 
 M6502::~M6502()
@@ -173,6 +178,7 @@ void M6502::Reset(bool is_lynx2)
     m_s.last_ticks = 0;
     m_s.total_ticks = 0;
     m_cpu_breakpoint_hit = false;
+    m_check_breakpoints = false;
     m_memory_breakpoint_hit = false;
     m_debug_brk_breakpoint_hit = false;
     m_breakpoint_hit_address_valid = false;
@@ -186,6 +192,10 @@ void M6502::Reset(bool is_lynx2)
     m_stream_open = false;
     m_page_mode_tick_discount = 0;
     m_irq_sample_after_opcode = false;
+    m_irq_latched = false;
+    m_irq_age = 0;
+    m_irq_sample_ticks = 0;
+    m_irq_bus_cycles = 0;
     ClearDisassemblerCallStack();
     ResetVBlankWatch();
 }
@@ -479,6 +489,7 @@ void M6502::ResetDebuggerExecutionState()
     m_run_to_breakpoint.enabled = false;
     m_run_to_breakpoint_hit = false;
     m_cpu_breakpoint_hit = false;
+    m_check_breakpoints = false;
     m_memory_breakpoint_hit = false;
     m_debug_brk_breakpoint_hit = false;
     m_breakpoint_hit_address_valid = false;
@@ -592,4 +603,18 @@ void M6502::Serialize(StateSerializer& s, int version)
     G_SERIALIZE(s, m_s.page_mode_discounts);
     G_SERIALIZE(s, m_stream_open);
     G_SERIALIZE(s, m_page_mode_tick_discount);
+
+    if (version >= 31)
+    {
+        G_SERIALIZE(s, m_irq_latched);
+        G_SERIALIZE(s, m_irq_age);
+        G_SERIALIZE(s, m_irq_sample_ticks);
+    }
+    else if (s.IsLoading())
+    {
+        m_s.irq_pending = false;
+        m_irq_latched = false;
+        m_irq_age = 0;
+        m_irq_sample_ticks = 0;
+    }
 }

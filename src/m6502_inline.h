@@ -43,8 +43,13 @@ INLINE u32 M6502::RunInstruction()
     m_s.page_mode_discounts = 0;
     m_irq_sample_after_opcode = false;
 
+    if (m_bus->IsStallPending())
+        m_stream_open = false;
+
     if (unlikely(m_s.halted))
     {
+        m_irq_latched = false;
+
         if (m_s.irq_asserted)
         {
             Halt(false);
@@ -52,6 +57,7 @@ INLINE u32 M6502::RunInstruction()
             CheckIRQs();
             if(m_s.irq_pending && !m_skip_irq_on_step)
                 HandleIRQ();
+            m_s.irq_pending = false;
         }
         else
         {
@@ -60,24 +66,38 @@ INLINE u32 M6502::RunInstruction()
             return 8;
         }
     }
+    else if (IsIRQReady())
+    {
+        m_irq_latched = false;
+        m_prev_opcode_address = m_s.PC.GetValue();
+        HandleIRQ();
+        m_s.irq_pending = false;
+        DisassembleNextOPCode();
+    }
     else
     {
+        m_irq_bus_cycles = m_bus->GetCycles();
+        m_irq_latched = false;
         m_prev_opcode_address = m_s.PC.GetValue();
         TraceInstructionEvent();
         u8 opcode = FetchOpcode8();
         m_s.cycles += m_opcode_cycles[opcode];
 
-        CheckIRQs();
+        if (m_opcode_sizes[opcode] == 1 && m_opcode_cycles[opcode] > 1)
+            ClockStreamCycle(m_s.PC.GetValue());
+
+        m_s.irq_pending = !IsSetFlag(FLAG_INTERRUPT);
         m_opcodes[opcode](this);
 
-        if (m_irq_sample_after_opcode && !m_s.irq_pending)
-            CheckIRQs();
+        if (m_irq_sample_after_opcode)
+            m_s.irq_pending = !IsSetFlag(FLAG_INTERRUPT);
 
-        if(m_s.irq_pending && !m_s.onebyte_un_nop && !m_skip_irq_on_step)
-            HandleIRQ();
+        if (m_s.onebyte_un_nop || m_s.halted)
+            m_s.irq_pending = false;
+
+        m_irq_sample_ticks = k_m6502_irq_sample_ticks + m_bus->GetCycles() - m_irq_bus_cycles;
 
         DisassembleNextOPCode();
-
     }
 
     u32 ticks = (m_s.cycles * k_bus_cycles_int_tick_factor) - (u32)m_s.page_mode_discounts;
@@ -88,9 +108,17 @@ INLINE u32 M6502::RunInstruction()
     return ticks;
 }
 
+INLINE bool M6502::IsIRQReady()
+{
+    return m_s.irq_pending && (m_s.irq_asserted || m_irq_latched) && m_irq_age >= m_irq_sample_ticks &&
+        !m_skip_irq_on_step;
+}
+
 inline void M6502::HandleIRQ()
 {
     u16 pc = m_s.PC.GetValue();
+    m_stream_open = (pc & 0x0F) != 0x0F;
+    ClockStreamCycle(pc);
     StackPush16(pc);
     StackPush8(m_s.P.GetValue() & ~FLAG_BREAK);
     SetFlag(FLAG_INTERRUPT);
@@ -103,6 +131,7 @@ inline void M6502::HandleIRQ()
 
 #if !defined(GLYNX_DISABLE_DISASSEMBLER)
     m_s.debug_next_irq = 3;
+    m_cpu_breakpoint_hit = (m_s.debug_irq_mask & m_breakpoints_irq_enabled) != 0;
     u16 dest = m_s.PC.GetValue();
     PushCallStack(pc, dest, pc, true);
 
@@ -127,10 +156,17 @@ INLINE void M6502::CheckIRQs()
     m_s.irq_pending = IsSetFlag(FLAG_INTERRUPT) ? false : m_s.irq_asserted;
 }
 
-INLINE void M6502::AssertIRQ(bool asserted, u8 irq_mask)
+INLINE bool M6502::IsIRQLatched() const
 {
+    return m_irq_latched;
+}
+
+INLINE void M6502::AssertIRQ(bool asserted, u8 irq_mask, u32 age)
+{
+    m_irq_latched = m_irq_latched || (!asserted && m_s.irq_asserted);
+    m_irq_age = age;
     m_s.irq_asserted = asserted;
-    m_s.debug_irq_mask = irq_mask;
+    m_s.debug_irq_mask = m_irq_latched ? m_s.debug_irq_mask : irq_mask;
 }
 
 INLINE void M6502::Halt(bool halted)
@@ -175,19 +211,23 @@ INLINE void M6502::SetBreakpointHitAddress(u16 address)
     m_breakpoint_hit_address = address;
 }
 
+INLINE void M6502::ClockStreamCycle(u16 address)
+{
+    m_s.page_mode_discounts += (u8)m_stream_open & m_page_mode_tick_discount;
+    m_stream_open = ((address & 0x0F) != 0x0F) & !m_s.irq_asserted;
+}
+
 INLINE u8 M6502::FetchOpcode8()
 {
     const u16 addr = m_s.PC.GetValue();
 
-    bool page_mode = m_stream_open && ((addr & 0x0F) != 0);
+    if (m_stream_open && !m_s.irq_asserted)
+        m_s.page_mode_discounts += m_page_mode_tick_discount;
+
+    m_stream_open = (addr & 0x0F) != 0x0F;
 
     u8 value = m_memory->Read(addr);
     m_s.PC.Increment();
-
-    m_stream_open = true;
-
-    if (page_mode)
-        m_s.page_mode_discounts += m_page_mode_tick_discount;
 
     return value;
 }
@@ -196,15 +236,10 @@ INLINE u8 M6502::FetchOperand8()
 {
     const u16 addr = m_s.PC.GetValue();
 
-    bool page_mode = m_stream_open && ((addr & 0x0F) != 0);
+    ClockStreamCycle(addr);
 
     u8 value = m_memory->Read(addr);
     m_s.PC.Increment();
-
-    m_stream_open = true;
-
-    if (page_mode)
-        m_s.page_mode_discounts += m_page_mode_tick_discount;
 
     return value;
 }
@@ -213,31 +248,27 @@ INLINE u16 M6502::FetchOperand16()
 {
     const u16 addr = m_s.PC.GetValue();
 
-    u8 discounts = m_stream_open && ((addr & 0x0F) != 0) ? 1 : 0;
+    ClockStreamCycle(addr);
+    ClockStreamCycle(addr + 1);
 
-    if (((addr + 1) & 0x0F) != 0)
-        discounts++;
-
-    const u8 l = m_memory->Read(addr);
-    const u8 h = m_memory->Read(addr + 1);
+    u8 l = m_memory->Read(addr);
+    u8 h = m_memory->Read(addr + 1);
     m_s.PC.SetValue(addr + 2);
 
-    m_stream_open = true;
-
-    m_s.page_mode_discounts += discounts * m_page_mode_tick_discount;
-
-    return (static_cast<u16>(h) << 8) | l;
+    return Address16(h, l);
 }
 
 INLINE u8 M6502::MemRead8(u16 address)
 {
     m_stream_open = false;
+    m_irq_bus_cycles = m_bus->GetCycles();
     return m_memory->Read(address);
 }
 
 INLINE void M6502::MemWrite8(u16 address, u8 value)
 {
     m_stream_open = false;
+    m_irq_bus_cycles = m_bus->GetCycles();
     m_memory->Write(address, value);
 }
 
@@ -323,7 +354,9 @@ INLINE u16 M6502::ZeroPageAddressing()
 
 INLINE u16 M6502::ZeroPageAddressing(EightBitRegister* reg)
 {
-    return ZERO_PAGE_ADDR | ((FetchOperand8() + reg->GetValue()) & 0xFF);
+    u8 address = FetchOperand8();
+    ClockStreamCycle(m_s.PC.GetValue() - 1);
+    return ZERO_PAGE_ADDR | ((address + reg->GetValue()) & 0xFF);
 }
 
 INLINE u16 M6502::ZeroPageIndirectAddressing()
@@ -336,18 +369,22 @@ INLINE u16 M6502::ZeroPageIndirectAddressing()
 
 INLINE u16 M6502::ZeroPageIndexedIndirectAddressing()
 {
-    u16 address = (ZeroPageAddressing() + m_s.X.GetValue()) & 0x00FF;
+    u16 address = ZeroPageAddressing(&m_s.X);
     u8 l = MemRead8(address);
     u8 h = MemRead8((address + 1) & 0x00FF);
     return Address16(h, l);
 }
 
-INLINE u16 M6502::ZeroPageIndirectIndexedAddressing()
+INLINE u16 M6502::ZeroPageIndirectIndexedAddressing(bool page_penalty)
 {
     u16 address = ZeroPageAddressing();
     u8 l = MemRead8(address);
     u8 h = MemRead8((address + 1) & 0x00FF);
-    return Address16(h, l) + m_s.Y.GetValue();
+    u16 base = Address16(h, l);
+    u16 result = base + m_s.Y.GetValue();
+    if (page_penalty && PageCrossed(base, result))
+        m_s.cycles++;
+    return result;
 }
 
 INLINE s8 M6502::RelativeAddressing()
@@ -360,10 +397,12 @@ INLINE u16 M6502::AbsoluteAddressing()
     return FetchOperand16();
 }
 
-INLINE u16 M6502::AbsoluteAddressing(EightBitRegister* reg)
+INLINE u16 M6502::AbsoluteAddressing(EightBitRegister* reg, bool page_penalty)
 {
     u16 address = FetchOperand16();
     u16 result = address + reg->GetValue();
+    if (page_penalty && PageCrossed(address, result))
+        m_s.cycles++;
     return result;
 }
 
@@ -460,11 +499,14 @@ INLINE void M6502::PopCallStack(u8 stack_bytes)
 INLINE void M6502::CheckBreakpoints()
 {
 #if !defined(GLYNX_DISABLE_DISASSEMBLER)
+    if (!m_check_breakpoints)
+        return;
 
-    bool irq_hit = (m_s.irq_asserted && ((m_s.debug_irq_mask & m_breakpoints_irq_enabled) != 0));
-
-    m_cpu_breakpoint_hit = (irq_hit && m_s.debug_next_irq == 3);
+    m_check_breakpoints = false;
     m_run_to_breakpoint_hit = false;
+
+    if (IsIRQReady())
+        return;
 
     if (m_run_to_breakpoint_requested)
     {
@@ -514,7 +556,7 @@ INLINE void M6502::CheckBreakpoints()
 INLINE void M6502::DisassembleNextOPCode()
 {
 #if !defined(GLYNX_DISABLE_DISASSEMBLER)
-    CheckBreakpoints();
+    m_check_breakpoints = true;
 
     u16 address = m_s.PC.GetValue();
     GLYNX_Disassembler_Record* record = m_memory->GetOrCreateDisassemblerRecord(address);
