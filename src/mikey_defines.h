@@ -37,11 +37,12 @@
 // Bit times from loading an idle transmitter, or releasing a break, to TXRDY
 #define GLYNX_UART_TX_READY_BITS 2
 
-// The first bit clock after reset comes from the rising top bit of the divider
-#define GLYNX_UART_PRESCALER_RESET 4
+// Value of the free running bit clock divider after reset, inferred from hardware
+#define GLYNX_UART_PRESCALER_RESET 3
 
-// TXRDY and TXEMPTY follow the Timer 4 borrow by one timer service rotation
-#define GLYNX_UART_TX_STATUS_CYCLES 16
+// SERCTL shows TXRDY and TXEMPTY two timer service rotations after the Timer 4
+// borrow, while the transmit interrupt is requested at the borrow itself
+#define GLYNX_UART_TX_STATUS_CYCLES 32
 
 #define GLYNX_UART_TX_STATUS_READY 0x01
 #define GLYNX_UART_TX_STATUS_EMPTY 0x02

@@ -406,11 +406,11 @@ INLINE void Mikey::Write(u16 address, u8 value)
                 m_state.uart.tx_empty = false;
                 m_state.uart.tx_ready = false;
             }
-            else
+            else if (was_tx_brk && !m_state.uart.tx_active)
             {
-                if (was_tx_brk && !m_state.uart.tx_active && m_state.uart.tx_hold_valid)
+                if (m_state.uart.tx_hold_valid)
                     m_state.uart.tx_ready_bits = GLYNX_UART_TX_READY_BITS;
-                else if (!m_state.uart.tx_active && !m_state.uart.tx_hold_valid)
+                else
                 {
                     m_state.uart.tx_empty = true;
                     m_state.uart.tx_ready = true;
@@ -1774,7 +1774,8 @@ INLINE void Mikey::SetSuzyDone()
 
 INLINE void Mikey::UartRelevelIRQ()
 {
-    bool tx_level = (m_state.uart.tx_int_en && m_state.uart.tx_ready);
+    bool tx_ready = m_state.uart.tx_ready || (m_uart_tx_status & GLYNX_UART_TX_STATUS_READY) != 0;
+    bool tx_level = (m_state.uart.tx_int_en && tx_ready);
     bool rx_level = (m_state.uart.rx_int_en && m_state.uart.rx_ready);
 
     if (tx_level || rx_level)
@@ -1795,6 +1796,8 @@ INLINE void Mikey::UartRaiseTxStatus(u8 status, bool turbo)
 
     if (turbo)
         UartUpdateTxStatus();
+    else
+        UartRelevelIRQ();
 }
 
 INLINE void Mikey::UartUpdateTxStatus()
@@ -2014,20 +2017,21 @@ INLINE void Mikey::UartReceiveWire(bool level, bool peer_low)
 template<bool turbo>
 inline void Mikey::UartClock()
 {
+    if (!turbo)
+        m_state.uart.prescaler = (m_state.uart.prescaler + 1) & 7;
+
     // If break is asserted, keep line busy and do not advance a normal frame
     if (m_state.uart.tx_brk)
     {
+        if (turbo || m_state.uart.prescaler == 0)
+            m_uart_last_bit_cycle = m_comlynx_cycle;
+
         m_state.uart.tx_empty = false;
         return;
     }
 
-    if (!turbo)
-    {
-        m_state.uart.prescaler = (m_state.uart.prescaler + 1) & 7;
-
-        if (m_state.uart.prescaler != 0)
-            return;
-    }
+    if (!turbo && m_state.uart.prescaler != 0)
+        return;
 
     u64 measured_bit_cycles = m_uart_last_bit_cycle == 0 ? 0 :
         m_comlynx_cycle - m_uart_last_bit_cycle;

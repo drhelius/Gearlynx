@@ -841,7 +841,8 @@ void Mikey::ResetTraceDiagnostics(bool log_reset)
     m_uart_trace_control = 0xFF;
     m_uart_trace_turbo = 0xFF;
     m_trace_effective_irqs = m_state.irq_pending & m_state.irq_mask;
-    m_trace_uart_irq = (m_state.uart.tx_int_en && m_state.uart.tx_ready) ||
+    bool tx_ready = m_state.uart.tx_ready || (m_uart_tx_status & GLYNX_UART_TX_STATUS_READY) != 0;
+    m_trace_uart_irq = (m_state.uart.tx_int_en && tx_ready) ||
         (m_state.uart.rx_int_en && m_state.uart.rx_ready);
     for (u8 dir = 0; dir < 2; dir++)
     {
