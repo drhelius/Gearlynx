@@ -339,8 +339,80 @@ void Suzy::Reset()
     m_scb_accumulation_enabled = false;
     m_frame_scb_list.clear();
     m_frame_scb_list_display.clear();
+    m_frame_scb_data.clear();
+    m_frame_scb_data_display.clear();
 #endif
 }
+
+#if !defined(GLYNX_DISABLE_DISASSEMBLER)
+
+void Suzy::AccumulateSCB(bool skipped)
+{
+    GLYNX_SCB_Info info = {};
+    info.scb_address = m_state.SCBADR.value;
+    info.scb_next = m_state.SCBNEXT.value;
+    info.sprctl0 = m_state.SPRCTL0;
+    info.sprctl1 = m_state.SPRCTL1;
+    info.sprcoll = m_state.SPRCOLL;
+    info.skipped = skipped;
+    info.hoff = (s16)m_state.HOFF.value;
+    info.voff = (s16)m_state.VOFF.value;
+
+    if (!skipped)
+    {
+        info.hpos = (s16)m_state.HPOSSTRT.value;
+        info.vpos = (s16)m_state.VPOSSTRT.value;
+        info.sprdline = m_state.SPRDLINE.value;
+        info.sprhsiz = m_state.SPRHSIZ.value;
+        info.sprvsiz = m_state.SPRVSIZ.value;
+        info.stretch = m_state.STRETCH.value;
+        info.tilt = m_state.TILT.value;
+        info.hsizoff = m_state.HSIZOFF.value;
+        info.vsizoff = m_state.VSIZOFF.value;
+        info.vertical_stretch = m_state.sprsys_vstrech;
+        memcpy(info.pen_map, m_state.pen_map, 16);
+        CaptureSpriteData(info);
+    }
+
+    m_frame_scb_list.push_back(info);
+}
+
+void Suzy::CaptureSpriteData(GLYNX_SCB_Info& info)
+{
+    u32 size = 0;
+
+    for (int i = 0; i < k_suzy_scb_max_lines && size < k_suzy_scb_max_sprite_data; i++)
+    {
+        u8 line_size = m_ram[(u16)(info.sprdline + size)];
+
+        if (line_size == 0)
+        {
+            size++;
+            break;
+        }
+
+        size += line_size;
+    }
+
+    size = MIN(size, k_suzy_scb_max_sprite_data);
+
+    u32 offset = (u32)m_frame_scb_data.size();
+
+    if (offset + size > k_suzy_scb_max_frame_data)
+        return;
+
+    u32 first = MIN(size, 0x10000 - (u32)info.sprdline);
+    const u8* source = m_ram + info.sprdline;
+
+    m_frame_scb_data.insert(m_frame_scb_data.end(), source, source + first);
+    m_frame_scb_data.insert(m_frame_scb_data.end(), m_ram, m_ram + (size - first));
+
+    info.data_captured = true;
+    info.data_offset = offset;
+    info.data_size = size;
+}
+
+#endif
 
 void Suzy::MathRunMultiply()
 {

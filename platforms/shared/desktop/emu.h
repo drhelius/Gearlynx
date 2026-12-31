@@ -55,7 +55,8 @@ enum Debug_SCB_Status
     Debug_SCB_Status_Skipped,
     Debug_SCB_Status_Offscreen,
     Debug_SCB_Status_NoPixels,
-    Debug_SCB_Status_Invalid
+    Debug_SCB_Status_Invalid,
+    Debug_SCB_Status_NotCaptured
 };
 
 struct GLYNX_Debug_SCB_Info
@@ -88,6 +89,9 @@ struct GLYNX_Debug_SCB_Info
     int bbox_h;
     s16 hoff;
     s16 voff;
+    u16 hsizoff;
+    u16 vsizoff;
+    bool vertical_stretch;
 };
 
 EXTERN u8* emu_frame_buffer;

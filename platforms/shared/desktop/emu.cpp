@@ -92,7 +92,7 @@ static bool is_scb_viewer_open(void);
 static void update_debug_framebuffers(void);
 static void update_debug_sprites(void);
 static void update_debug_sprites_accumulated(void);
-static void render_debug_sprites(int count);
+static void render_debug_sprites(int count, bool accumulated);
 static bool is_sprite_pen_transparent(int type, u8 pen);
 static u8* create_sprite_checkerboard(const u8* source, int width, int height);
 static void get_video_recording_size(const GLYNX_Runtime_Info& runtime, int* width, int* height);
@@ -1405,12 +1405,14 @@ static void reset_debug(void)
 
 void emu_debug_refresh_sprites(void)
 {
-    if (is_scb_viewer_open() && config_debug.scb_viewer_mode == 0)
-        update_debug_sprites();
-    else
-        update_debug_sprites_accumulated();
+    bool accumulated = !is_scb_viewer_open() || config_debug.scb_viewer_mode != 0;
 
-    render_debug_sprites(emu_debug_scb_count);
+    if (accumulated)
+        update_debug_sprites_accumulated();
+    else
+        update_debug_sprites();
+
+    render_debug_sprites(emu_debug_scb_count, accumulated);
 }
 
 void emu_debug_update(void)
@@ -1625,6 +1627,9 @@ static void update_debug_sprites(void)
         memcpy(info.pen_map, pen_map, 16);
         info.hoff = (s16)suzy_state->HOFF.value;
         info.voff = (s16)suzy_state->VOFF.value;
+        info.hsizoff = suzy_state->HSIZOFF.value;
+        info.vsizoff = suzy_state->VSIZOFF.value;
+        info.vertical_stretch = suzy_state->sprsys_vstrech;
 
         count++;
         scb_addr = scb_next;
@@ -1691,6 +1696,9 @@ static void update_debug_sprites_accumulated(void)
         memcpy(info.pen_map, src.pen_map, 16);
         info.hoff = src.hoff;
         info.voff = src.voff;
+        info.hsizoff = src.hsizoff;
+        info.vsizoff = src.vsizoff;
+        info.vertical_stretch = src.vertical_stretch;
     }
 
     emu_debug_scb_count = count;
@@ -1715,7 +1723,6 @@ static const int k_sprite_buf_w = 512;
 static const int k_sprite_buf_h = 512;
 static const u32 k_sprite_sreg_eof = 0xFFFFFFFFu;
 static const u8 k_sprite_max_line_size = 200;
-static const int k_sprite_max_lines = 512;
 
 static const int k_sprite_quad_seq[4][4] = {
     { 0, 2, 3, 1 },
@@ -1733,7 +1740,7 @@ static void shift_reg_reset(SpriteShiftReg* sr, u16 addr)
 
 static u32 shift_reg_get_bits(SpriteShiftReg* sr, int n, u16 stop_addr)
 {
-    if (sr->address >= stop_addr)
+    if (sr->address == stop_addr)
         return k_sprite_sreg_eof;
 
     int bits_in_current = sr->bit + 1;
@@ -1814,19 +1821,36 @@ static u8* create_sprite_checkerboard(const u8* source, int width, int height)
     return output;
 }
 
-static void render_debug_sprites(int count)
+static u8* load_captured_sprite(int index)
 {
-    u8* ram = core->GetMemory()->GetRAM();
+#if !defined(GLYNX_DISABLE_DISASSEMBLER)
+    static u8 captured_ram[0x10000];
+
+    const Suzy::GLYNX_SCB_Info& src = (*core->GetSuzy()->GetFrameSCBList())[index];
+
+    if (!src.data_captured)
+        return NULL;
+
+    const u8* data = core->GetSuzy()->GetFrameSCBData()->data() + src.data_offset;
+    u32 first = MIN(src.data_size, 0x10000 - (u32)src.sprdline);
+
+    memcpy(captured_ram + src.sprdline, data, first);
+    memcpy(captured_ram, data + first, src.data_size - first);
+
+    return captured_ram;
+#else
+    UNUSED(index);
+    return NULL;
+#endif
+}
+
+static void render_debug_sprites(int count, bool accumulated)
+{
     u32* palette = core->GetMikey()->GetLcdScreen()->GetRGBA8888Palette();
     if (!palette)
         return;
 
-    Suzy::Suzy_State* suzy_state = core->GetSuzy()->GetState();
     Mikey::Mikey_State* mikey_state = core->GetMikey()->GetState();
-
-    u16 hsizoff = suzy_state->HSIZOFF.value;
-    u16 vsizoff = suzy_state->VSIZOFF.value;
-    bool vertical_stretch = suzy_state->sprsys_vstrech;
 
     for (int s = 0; s < count; s++)
     {
@@ -1846,6 +1870,14 @@ static void render_debug_sprites(int count)
             continue;
         }
 
+        u8* ram = accumulated ? load_captured_sprite(s) : core->GetMemory()->GetRAM();
+
+        if (!IsValidPointer(ram))
+        {
+            info.status = Debug_SCB_Status_NotCaptured;
+            continue;
+        }
+
         info.status = Debug_SCB_Status_NoPixels;
 
         int bpp = info.bpp;
@@ -1855,6 +1887,9 @@ static void render_debug_sprites(int count)
         u16 cur_sprvsiz = info.sprvsiz;
         u16 stretch_val = info.stretch;
         u16 tilt_val = info.tilt;
+        u16 hsizoff = info.hsizoff;
+        u16 vsizoff = info.vsizoff;
+        bool vertical_stretch = info.vertical_stretch;
         int flip = (info.h_flip ? 1 : 0) | (info.v_flip ? 2 : 0);
         bool start_up = IS_SET_BIT(info.sprctl1, 1);
         bool start_left = IS_SET_BIT(info.sprctl1, 0);
@@ -1893,7 +1928,7 @@ static void render_debug_sprites(int count)
         s32 base_hpos_bb = 0;
         int safety = 0;
 
-        while (safety++ < k_sprite_max_lines && !bbox_done)
+        while (safety++ < k_suzy_scb_max_lines && !bbox_done)
         {
             u8 sprdoff = ram[cur_sprdline_bb];
             if (sprdoff > k_sprite_max_line_size)
@@ -1937,7 +1972,7 @@ static void render_debug_sprites(int count)
 
                 if (literal_only)
                 {
-                    while (sr.address < data_end)
+                    while (sr.address != data_end)
                     {
                         u32 pi = shift_reg_get_bits(&sr, bpp, data_end);
                         if (pi == k_sprite_sreg_eof)
@@ -1957,7 +1992,7 @@ static void render_debug_sprites(int count)
                 }
                 else
                 {
-                    while (sr.address < data_end && !bbox_done)
+                    while (sr.address != data_end && !bbox_done)
                     {
                         u32 header = shift_reg_get_bits(&sr, 5, data_end);
                         if (header == 0 || header == k_sprite_sreg_eof)
@@ -2107,7 +2142,7 @@ static void render_debug_sprites(int count)
         s32 base_hpos_r = 0;
         safety = 0;
 
-        while (safety++ < k_sprite_max_lines && !render_done)
+        while (safety++ < k_suzy_scb_max_lines && !render_done)
         {
             u8 sprdoff = ram[cur_sprdline_r];
             if (sprdoff > k_sprite_max_line_size)
@@ -2150,7 +2185,7 @@ static void render_debug_sprites(int count)
 
                 if (literal_only)
                 {
-                    while (sr.address < data_end)
+                    while (sr.address != data_end)
                     {
                         u32 pi = shift_reg_get_bits(&sr, bpp, data_end);
                         if (pi == k_sprite_sreg_eof)
@@ -2180,7 +2215,7 @@ static void render_debug_sprites(int count)
                 }
                 else
                 {
-                    while (sr.address < data_end && !render_done)
+                    while (sr.address != data_end && !render_done)
                     {
                         u32 header = shift_reg_get_bits(&sr, 5, data_end);
                         if (header == 0 || header == k_sprite_sreg_eof)

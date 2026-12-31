@@ -52,7 +52,8 @@ static const char* k_scb_status_names[] =
     "SKIP",
     "OFFSCREEN",
     "NO PIXELS",
-    "INVALID"
+    "INVALID",
+    "NOT CAPTURED"
 };
 
 void gui_debug_window_scb_viewer(void)

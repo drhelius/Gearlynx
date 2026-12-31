@@ -763,12 +763,19 @@ INLINE std::vector<Suzy::GLYNX_SCB_Info>* Suzy::GetFrameSCBList()
     return &m_frame_scb_list_display;
 }
 
+INLINE std::vector<u8>* Suzy::GetFrameSCBData()
+{
+    return &m_frame_scb_data_display;
+}
+
 INLINE void Suzy::SwapFrameSCBList()
 {
     if (m_scb_accumulation_enabled)
     {
         m_frame_scb_list_display.swap(m_frame_scb_list);
+        m_frame_scb_data_display.swap(m_frame_scb_data);
         m_frame_scb_list.clear();
+        m_frame_scb_data.clear();
     }
 }
 
@@ -779,6 +786,8 @@ INLINE void Suzy::SetSCBAccumulationEnabled(bool enabled)
     {
         m_frame_scb_list.clear();
         m_frame_scb_list_display.clear();
+        m_frame_scb_data.clear();
+        m_frame_scb_data_display.clear();
     }
 }
 #endif
@@ -1642,18 +1651,7 @@ INLINE bool Suzy::StepBlitterPhase()
                 TraceSpriteEvent(TRACE_SUZY_SPRITE_SKIP, TRACE_SUZY_SPRITE_SKIP_DISABLED);
 
                 if (m_scb_accumulation_enabled)
-                {
-                    GLYNX_SCB_Info si = {};
-                    si.scb_address = m_state.SCBADR.value;
-                    si.scb_next = m_state.SCBNEXT.value;
-                    si.sprctl0 = m_state.SPRCTL0;
-                    si.sprctl1 = m_state.SPRCTL1;
-                    si.sprcoll = m_state.SPRCOLL;
-                    si.skipped = true;
-                    si.hoff = (s16)m_state.HOFF.value;
-                    si.voff = (s16)m_state.VOFF.value;
-                    m_frame_scb_list.push_back(si);
-                }
+                    AccumulateSCB(true);
 #endif
                 m_state.fsm_phase = SUZY_PHASE_SCB_NEXT;
                 break;
@@ -1725,26 +1723,7 @@ INLINE bool Suzy::StepBlitterPhase()
 
 #if !defined(GLYNX_DISABLE_DISASSEMBLER)
             if (m_scb_accumulation_enabled)
-            {
-                GLYNX_SCB_Info si = {};
-                si.scb_address = m_state.SCBADR.value;
-                si.scb_next = m_state.SCBNEXT.value;
-                si.sprctl0 = m_state.SPRCTL0;
-                si.sprctl1 = m_state.SPRCTL1;
-                si.sprcoll = m_state.SPRCOLL;
-                si.hpos = (s16)m_state.HPOSSTRT.value;
-                si.vpos = (s16)m_state.VPOSSTRT.value;
-                si.sprdline = m_state.SPRDLINE.value;
-                si.sprhsiz = m_state.SPRHSIZ.value;
-                si.sprvsiz = m_state.SPRVSIZ.value;
-                si.stretch = m_state.STRETCH.value;
-                si.tilt = m_state.TILT.value;
-                si.skipped = false;
-                si.hoff = (s16)m_state.HOFF.value;
-                si.voff = (s16)m_state.VOFF.value;
-                memcpy(si.pen_map, m_state.pen_map, 16);
-                m_frame_scb_list.push_back(si);
-            }
+                AccumulateSCB(false);
 
             TraceSpriteEvent(TRACE_SUZY_SPRITE_SCB);
 #endif
@@ -1994,18 +1973,7 @@ INLINE void Suzy::DrawSprite()
 #endif
 #if !defined(GLYNX_DISABLE_DISASSEMBLER)
         if (m_scb_accumulation_enabled)
-        {
-            GLYNX_SCB_Info si = {};
-            si.scb_address = m_state.SCBADR.value;
-            si.scb_next = m_state.SCBNEXT.value;
-            si.sprctl0 = m_state.SPRCTL0;
-            si.sprctl1 = m_state.SPRCTL1;
-            si.sprcoll = m_state.SPRCOLL;
-            si.skipped = true;
-            si.hoff = (s16)m_state.HOFF.value;
-            si.voff = (s16)m_state.VOFF.value;
-            m_frame_scb_list.push_back(si);
-        }
+            AccumulateSCB(true);
 #endif
         return;
     }
@@ -2095,26 +2063,7 @@ INLINE void Suzy::DrawSprite()
 
 #if !defined(GLYNX_DISABLE_DISASSEMBLER)
     if (m_scb_accumulation_enabled)
-    {
-        GLYNX_SCB_Info si = {};
-        si.scb_address = m_state.SCBADR.value;
-        si.scb_next = m_state.SCBNEXT.value;
-        si.sprctl0 = m_state.SPRCTL0;
-        si.sprctl1 = m_state.SPRCTL1;
-        si.sprcoll = m_state.SPRCOLL;
-        si.hpos = (s16)m_state.HPOSSTRT.value;
-        si.vpos = (s16)m_state.VPOSSTRT.value;
-        si.sprdline = m_state.SPRDLINE.value;
-        si.sprhsiz = m_state.SPRHSIZ.value;
-        si.sprvsiz = m_state.SPRVSIZ.value;
-        si.stretch = m_state.STRETCH.value;
-        si.tilt = m_state.TILT.value;
-        si.skipped = false;
-        si.hoff = (s16)m_state.HOFF.value;
-        si.voff = (s16)m_state.VOFF.value;
-        memcpy(si.pen_map, m_state.pen_map, 16);
-        m_frame_scb_list.push_back(si);
-    }
+        AccumulateSCB(false);
 #endif
 
     m_state.everon = false;

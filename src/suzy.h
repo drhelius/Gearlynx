@@ -211,8 +211,15 @@ public:
         bool skipped;
         s16 hoff;
         s16 voff;
+        u16 hsizoff;
+        u16 vsizoff;
+        bool vertical_stretch;
+        bool data_captured;
+        u32 data_offset;
+        u32 data_size;
     };
     std::vector<GLYNX_SCB_Info>* GetFrameSCBList();
+    std::vector<u8>* GetFrameSCBData();
     void SwapFrameSCBList();
     void SetSCBAccumulationEnabled(bool enabled);
     void SetSpriteBoundingBox(GLYNX_Sprite_Bounding_Box_Mode mode, int decay);
@@ -288,6 +295,8 @@ private:
 #if !defined(GLYNX_DISABLE_DISASSEMBLER)
     void BeginSpriteBoundingBox();
     void AddSpriteBoundingBox();
+    void AccumulateSCB(bool skipped);
+    void CaptureSpriteData(GLYNX_SCB_Info& info);
 #endif
     void AddPackedPixelTicks(bool charge_timing);
     void DrawPixel(s32 x, s32 y, u8 pen, int type, bool collide, u8 collision_id, bool pipeline_timing, int literal_bpp);
@@ -371,6 +380,8 @@ private:
     std::vector<GLYNX_Sprite_Bounding_Box> m_sprite_bounding_box_list_display;
     std::vector<GLYNX_SCB_Info> m_frame_scb_list;
     std::vector<GLYNX_SCB_Info> m_frame_scb_list_display;
+    std::vector<u8> m_frame_scb_data;
+    std::vector<u8> m_frame_scb_data_display;
     bool m_scb_accumulation_enabled;
 #endif
 };

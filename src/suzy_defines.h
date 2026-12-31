@@ -101,6 +101,10 @@ static const u32 k_suzy_horizontal_clip_ticks               = 46;
 static const u32 k_suzy_skip_scb_ticks                      = 14;
 static const u32 k_suzy_finish_ticks                        = 4;
 
+static const int k_suzy_scb_max_lines                       = 512;
+static const u32 k_suzy_scb_max_sprite_data                 = 0x10000;
+static const u32 k_suzy_scb_max_frame_data                  = 0x40000;
+
 #include "m6502.h"
 
 //#define GLYNX_DEBUG_SUZY

@@ -84,6 +84,8 @@ static const char* scb_status_name(Debug_SCB_Status status)
             return "offscreen";
         case Debug_SCB_Status_NoPixels:
             return "no_pixels";
+        case Debug_SCB_Status_NotCaptured:
+            return "not_captured";
         default:
             return "invalid";
     }
